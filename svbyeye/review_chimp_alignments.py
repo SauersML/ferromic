@@ -20,7 +20,7 @@ from urllib.parse import unquote, urlparse
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = REPO_ROOT / "web/figures-site/public/inversions/data.json"
 IMAGE_DIR = REPO_ROOT / "web/figures-site/public/inversions/img"
-INVERSION_PATH = REPO_ROOT / "inv_properties.tsv"
+INVERSION_PATH = REPO_ROOT / "data/inv_properties.tsv"
 DEFAULT_RESPONSES_PATH = REPO_ROOT / "data/chimp_alignment_responses.json"
 ALLOWED_CLASSIFICATIONS = {"direct", "inverted", "na"}
 WRITE_LOCK = threading.Lock()
