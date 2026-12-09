@@ -68,7 +68,10 @@ def _resolve_input(name: str) -> str:
 
 
 OUTPUT_CSV   = _resolve_input("output.csv")
-INVINFO_TSV  = _resolve_input("inv_properties.tsv")
+# Always data/inv_properties.tsv, the file Table S6 is built from. The repo-root
+# inv_properties.tsv is a stale copy whose Inverted_AF is 1 - x at 122 rows (25 of
+# the 62 loci analysed here), and _resolve_input would prefer it when run from the root.
+INVINFO_TSV  = os.path.join(DATA_DIR, "inv_properties.tsv")
 PHYMETA_TSV  = _resolve_input("phy_metadata.tsv")
 
 OUT_SUMMARY  = os.path.join(DATA_DIR, "recurrence_controls_summary.tsv")
