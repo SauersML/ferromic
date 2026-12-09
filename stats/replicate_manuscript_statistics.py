@@ -1668,6 +1668,7 @@ def summarize_frf() -> List[str]:
     # --- New Method (Precision-Weighted Meta-Analysis) ---
     lines.append("  [Precision-Weighted Meta-Analysis]")
     
+    usable = usable[usable["recurrence_flag"].isin([0, 1])]  # Permutation pool: only inversions with a recurrence class (single-event or recurrent).
     y = usable["edge_minus_middle"].to_numpy(dtype=float)
     s2 = usable["frf_var_delta"].to_numpy(dtype=float)
     group = usable["recurrence_flag"].to_numpy(dtype=int)
