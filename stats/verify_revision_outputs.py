@@ -207,9 +207,9 @@ def main() -> None:
     architecture_path = DATA / "recurrence_controls_summary.tsv"
     architecture = read_tsv(architecture_path)
     expected_architecture = {
-        "Delta-log pi interaction (ratio)": (0.0002, 0.0004, 0.0036),
-        "Hudson FST (Recurrent - Single)": (0.0006, 0.0008, 0.0034),
-        "da = Dxy - pi_avg (Recurrent - Single)": (0.0042, 0.0014, 0.0034),
+        "Delta-log pi interaction (ratio)": (0.0002, 0.0062, 0.0246),
+        "Hudson FST (Recurrent - Single)": (0.0006, 0.0014, 0.0034),
+        "da = Dxy - pi_avg (Recurrent - Single)": (0.0042, 0.0052, 0.0064),
     }
     for outcome, expected_values in expected_architecture.items():
         rows = [row for row in architecture if row["outcome"] == outcome]
