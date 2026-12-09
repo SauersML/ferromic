@@ -23,6 +23,7 @@ inputs, and commits its outputs back. Nothing needs a local machine or a cluster
 | R1 — circularity of the recurrence calls | `stats/recurrence_sd_architecture.py` | `data/recurrence_sd_{calls,summary}.tsv` |
 | R1 — 4-fold degenerate diversity | `stats/four_fold_pi.py --from-table`, `stats/four_fold_pi_correlations.py` | `data/four_fold_pi_{tests,correlations}.tsv` |
 | R1 — π<sub>N</sub>/π<sub>S</sub> | `stats/pin_pis.py --from-table` | `data/pin_pis_tests.tsv` |
+| R1 — classifier FPR and power at gene flux 0 to 10<sup>-4</sup> | `simulations/gene_flux_sweep/` (steps in the `flux_sweep.py` docstring) | Supplemental Table S23 (`make_table_s23.py`; per-locus CSVs not committed) |
 | R2 #1 — CDS conservation inference | `stats/robust_cds_reanalysis.py`, `stats/cds_conservation_calibration.py` | `data/robust_cds_reanalysis_*`, `data/cds_conservation_calibration.tsv` |
 | R2 #2 — extreme clade-model ω | `stats/paml_extreme_omega_check.py` | `data/paml_extreme_omega_check.tsv` |
 | R2 #3 — external PheWAS replication | `stats/finngen_replication.py` | `data/finngen_replication.tsv` |
