@@ -64,14 +64,15 @@ def test_resimulated_sample_matches_rows():
 
 
 def test_table_s23_builds(tmp_path):
-    """Supplemental Table S23 builds from the committed flux table with the expected rows."""
+    """Table S23 cells recompute from the committed rows to the committed cells, and the xlsx builds."""
     pytest.importorskip("xlsxwriter")
+    pytest.importorskip("scipy")
     import make_table_s23
-    J = json.load(open(TABLE))
-    main, per_x = make_table_s23.frames(J)
-    assert len(main) == 80 and len(per_x) == 360
-    pooled = main[main.iloc[:, 1] == "all"]
-    assert int(pooled[pooled.iloc[:, 2] == "all"].iloc[:, 4].sum()) == 7200
+    rows = make_table_s23.cells(fpr_table.load_rows([ROWS]))
+    ref = json.load(open(os.path.join(GC_DIR, "table_s23_cells.json")))
+    n, bad, mx = make_table_s23.compare(rows, ref)
+    assert n == 560 and bad == 0, (n, bad, mx)
+    assert len(rows) == 16 and rows[-1]["cells"][-1]["k"] == 9 and rows[-1]["cells"][-1]["n"] == 1440
     out = tmp_path / "s23.xlsx"
-    make_table_s23.write(out, main, per_x)
+    make_table_s23.write(out, make_table_s23.frame(rows), "Table S23.")
     assert out.stat().st_size > 0

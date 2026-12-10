@@ -62,7 +62,7 @@ population, so the unit of independence is the population (20 per cell), and
 | `flux_table.json`, `flux_table.md` | FPR by rate × stratum, by age × ρ, by x; truth columns |
 | `reproduction.json` | `check_reproduction.py`: re-simulated sample vs committed rows, committed rows and table vs the validation run |
 | `resim/` | the re-simulated sample's rows (gc_run.py output) |
-| `make_table_s23.py` | builds Supplemental_Table_S23.xlsx (this sweep) from `flux_table.json`; the legend is the paper's, passed with `--legend` |
+| `make_table_s23.py`, `Supplemental_Table_S23.xlsx`, `table_s23_cells.json`, `table_s23_legend.txt` | Supplemental Table S23: rows age × ρ, then pooled rows; columns the five rates; cells k/n, %, Korn–Graubard clustered Clopper–Pearson 95% interval, computed from `gc_rows.csv.gz` (identical to the validation run's tableS23_kg.json, `--check`). The legend file is the approved paper legend (G4 v3), verbatim |
 | `gene_conversion_model.{png,pdf}`, `gene_conversion_fpr.{png,pdf}`, `gene_conversion_caption.txt` | model diagram and FPR figure (`make_figures.py`); repository figures and description, not numbered supplementary figures or paper text |
 
 The rows are the validation run's own (`import_validation_rows.py`, values
@@ -84,7 +84,7 @@ python fpr_table.py gc_rows.csv.gz --out-json flux_table.json --out-md flux_tabl
 python check_reproduction.py --new gc_rows.csv.gz --ref VALIDATION/data_final/gc*_s*.csv \
     --resim resim/*.csv --ref-tables VALIDATION/analysis/tables.json --out reproduction.json
 python make_figures.py                        # model diagram, FPR figure
-python make_table_s23.py Supplemental_Table_S23.xlsx --legend LEGEND.txt
+python make_table_s23.py Supplemental_Table_S23.xlsx --legend table_s23_legend.txt --cells-json table_s23_cells.json
 pytest tests -q                               # engine + table tests, seconds, no IQ-TREE
 ```
 

@@ -23,7 +23,7 @@ inputs, and commits its outputs back. Nothing needs a local machine or a cluster
 | R1 — circularity of the recurrence calls | `stats/recurrence_sd_architecture.py` | `data/recurrence_sd_{calls,summary}.tsv` |
 | R1 — 4-fold degenerate diversity | `stats/four_fold_pi.py --from-table`, `stats/four_fold_pi_correlations.py` | `data/four_fold_pi_{tests,correlations}.tsv` |
 | R1 — π<sub>N</sub>/π<sub>S</sub> | `stats/pin_pis.py --from-table` | `data/pin_pis_tests.tsv` |
-| R1 — classifier FPR under exchange between arrangements | `simulations/gene_conversion/` (gene-conversion tracts in heterokaryotypes, g = 10<sup>-6</sup> to 10<sup>-4</sup> incl. the literature rates 6×10<sup>-6</sup>, 1.4×10<sup>-5</sup>; see its README) | Supplemental Table S23 (`simulations/gene_conversion/make_table_s23.py` from `flux_table.json`); `gc_rows.csv.gz`, `reproduction.json` |
+| R1 — classifier FPR under exchange between arrangements | `simulations/gene_conversion/` (gene-conversion tracts in heterokaryotypes, g = 10<sup>-6</sup> to 10<sup>-4</sup> incl. the literature rates 6×10<sup>-6</sup>, 1.4×10<sup>-5</sup>; see its README) | Supplemental Table S23 (`simulations/gene_conversion/Supplemental_Table_S23.xlsx`, built by `make_table_s23.py` from `gc_rows.csv.gz`); `reproduction.json` |
 | R2 #1 — CDS conservation inference | `stats/robust_cds_reanalysis.py`, `stats/cds_conservation_calibration.py` | `data/robust_cds_reanalysis_*`, `data/cds_conservation_calibration.tsv` |
 | R2 #2 — extreme clade-model ω | `stats/paml_extreme_omega_check.py` | `data/paml_extreme_omega_check.tsv` |
 | R2 #3 — external PheWAS replication | `stats/finngen_replication.py` | `data/finngen_replication.tsv` |
