@@ -4,12 +4,18 @@
 Manuscript and sensitivity grids scored by the upstream classifier (IQ-TREE ML
 tree + Fitch parsimony on the orientation trait, ``minMutHomoplasy >= 2`` = recurrent):
 
-``gene_flux`` is the reported gene-flux analysis. It uses the historical
-single-event topology with upstream's N_a/100 inverted deme and the public recurrent generator, four time depths,
-three recombination rates, four flux rates, six
-inversion frequencies, 20 replicates per cell, 240 haplotypes, and seeds starting
-at 9,000,000. ``replicate`` is the corresponding zero-flux power grid. ``growth``
-and ``rgrowth`` are separate frequency-trajectory sensitivity analyses.
+``replicate`` is the manuscript's power and false-positive grid (historical
+single-event topology with upstream's N_a/100 inverted deme and the public
+recurrent generator; four time depths, three recombination rates, six inversion
+frequencies, 240 haplotypes). ``growth`` and ``rgrowth`` are separate
+frequency-trajectory sensitivity analyses.
+
+There is no migration between orientations. Exchange between arrangements is
+gene conversion in heterokaryotypes, simulated forward and scored with the same
+classifier in ``simulations/gene_conversion``. The whole-block migration model
+(``m_flux`` > 0) was removed; it lives in git history (tag pre-gc-cutover-1210).
+Rows keep an ``m_flux`` column (always 0) so downstream schemas are unchanged;
+``trainset`` runs only the m = 0 rows of its historical grid, with their seeds.
 
 Sharding: ``--shard k --nshards N`` takes grid rows with ``index % N == k``, so a
 SLURM array covers the grid exactly once. Within a shard ``--procs`` replicates
@@ -31,44 +37,19 @@ import refsim  # noqa: E402
 
 TIME_DEPTHS = refsim.TIME_DEPTHS
 RHOS = [0.0, 1e-8, 1e-6]
-FLUX = [0.0, 1e-9, 1e-8, 1e-7, 1e-6]
 SCENARIOS = ["single", "recurrent"]
 M_WITHIN = 1e-8
 
-FLUX_SAMPLE_HAP = 240
-FLUX_INV_FREQ = 0.1
-FLUX_REPS = 60
-FLUX_SEED0 = 10_000
+SAMPLE_HAP = 240
 
+# The trainset grid once crossed a whole-block flux axis (0, 1e-9, 1e-8, 1e-7,
+# 1e-6). Only its m = 0 rows run now; the axis is kept in the cell enumeration so
+# every m = 0 row keeps the seed it had (recurrence/data/sim_features.csv.gz).
+TRAIN_HISTORICAL_FLUX = [0.0, 1e-9, 1e-8, 1e-7, 1e-6]
 TRAIN_SAMPLE_HAP = 88
 TRAIN_FREQS = [0.05, 0.10, 0.20, 0.35, 0.50]
 TRAIN_REPS = 25
 TRAIN_SEED0 = 1_000_000
-
-# Extreme-flux extension: push m two orders of magnitude past the sweep's top
-# value to locate where the classifier actually breaks down. Restricted to the
-# rho = 1e-8 cells at the two shallower depths, which have the best baseline
-# power (recurrent) and the lowest baseline FPR (single).
-EXTREME_FLUX = [1e-6, 3e-6, 1e-5, 3e-5, 1e-4]
-EXTREME_DEPTHS = ["young", "recent"]
-EXTREME_RHO = 1e-8
-EXTREME_REPS = 60
-EXTREME_SEED0 = 500_000
-
-# Gene-flux sweep for Reviewer 1. This is the ``replicate`` grid exactly -- same
-# two arms, same four depths, same three recombination rates, same six
-# frequencies -- with one axis added: a symmetric between-orientation migration
-# rate laid over both models. m_flux = 0 reproduces the replication itself, so
-# every flux level is read against a baseline generated under identical
-# conditions rather than against a previous run.
-#
-# The ladder is in multiples of the model's own within-orientation gene flow
-# (``M_WITHIN`` = 1e-8): none, 1x, 10x, 100x.
-GENE_FLUX_RATES = [0.0, 1e-8, 1e-7, 1e-6]
-GENE_FLUX_SEED0 = 9_000_000
-# Generous; the run is bounded by --max-seconds, not by this. Replicate is the
-# outer loop, so whatever the wall clock allows is a balanced grid.
-GENE_FLUX_REPS = 20
 
 # Frequency-trajectory comparison for Reviewer 1. Same axes as the replication,
 # minus the flux ladder, run twice: once on the published constant-size
@@ -104,19 +85,12 @@ REPL_SEED0 = 2_000_000
 def build_grid(task, reps=None):
     """Deterministic ordered grid of job dicts (index order is the shard key)."""
     rows = []
-    if task == "flux":
-        reps = reps or FLUX_REPS
-        for cell, (sc, depth, rho, m) in enumerate(
-                itertools.product(SCENARIOS, TIME_DEPTHS, RHOS, FLUX)):
-            for r in range(reps):
-                rows.append(dict(scenario=sc, depth=depth, rho=rho, m_flux=m,
-                                 inv_freq=FLUX_INV_FREQ,
-                                 sample_size=FLUX_SAMPLE_HAP,
-                                 seed=FLUX_SEED0 + cell * reps + r))
-    elif task == "trainset":
+    if task == "trainset":
         reps = reps or TRAIN_REPS
         for cell, (sc, depth, rho, m, freq) in enumerate(
-                itertools.product(SCENARIOS, TIME_DEPTHS, RHOS, FLUX, TRAIN_FREQS)):
+                itertools.product(SCENARIOS, TIME_DEPTHS, RHOS, TRAIN_HISTORICAL_FLUX, TRAIN_FREQS)):
+            if m != 0.0:
+                continue
             base = TRAIN_SEED0 + cell * 10_000
             for r in range(reps):
                 rows.append(dict(scenario=sc, depth=depth, rho=rho, m_flux=m,
@@ -128,27 +102,8 @@ def build_grid(task, reps=None):
                 itertools.product(REPL_SCENARIOS, TIME_DEPTHS, RHOS, REPL_FREQS)):
             for r in range(reps):
                 rows.append(dict(scenario=sc, depth=depth, rho=rho, m_flux=0.0,
-                                 inv_freq=freq, sample_size=FLUX_SAMPLE_HAP,
+                                 inv_freq=freq, sample_size=SAMPLE_HAP,
                                  seed=REPL_SEED0 + cell * reps + r))
-    elif task == "gene_flux":
-        reps = reps or GENE_FLUX_REPS
-        if not 1 <= reps <= GENE_FLUX_REPS:
-            raise ValueError(
-                f"gene_flux reps must be between 1 and {GENE_FLUX_REPS}"
-            )
-        # Replicate is the OUTER loop so the grid is swept a full replicate at a
-        # time. A run cut short by the wall clock then loses whole replicates
-        # spread evenly over every cell, rather than whole cells off the end.
-        # The seed stride stays fixed at the production replicate count so a
-        # validation run is an exact prefix of the production seeds.
-        cells = list(itertools.product(REPL_SCENARIOS, TIME_DEPTHS, RHOS,
-                                       GENE_FLUX_RATES, REPL_FREQS))
-        for r in range(reps):
-            for cell, (sc, depth, rho, m, freq) in enumerate(cells):
-                rows.append(dict(scenario=sc, depth=depth, rho=rho,
-                                 m_flux=m, inv_freq=freq,
-                                 sample_size=FLUX_SAMPLE_HAP,
-                                 seed=GENE_FLUX_SEED0 + cell * GENE_FLUX_REPS + r))
     elif task == "growth":
         reps = reps or GROWTH_REPS
         cells = list(itertools.product(GROWTH_SCENARIOS, TIME_DEPTHS, RHOS,
@@ -156,7 +111,7 @@ def build_grid(task, reps=None):
         for r in range(reps):
             for cell, (sc, depth, rho, freq) in enumerate(cells):
                 rows.append(dict(scenario=sc, depth=depth, rho=rho, m_flux=0.0,
-                                 inv_freq=freq, sample_size=FLUX_SAMPLE_HAP,
+                                 inv_freq=freq, sample_size=SAMPLE_HAP,
                                  seed=GROWTH_SEED0 + cell * reps + r))
     elif task == "rgrowth":
         reps = reps or RGROWTH_REPS
@@ -165,17 +120,8 @@ def build_grid(task, reps=None):
         for r in range(reps):
             for cell, (sc, depth, rho, freq) in enumerate(cells):
                 rows.append(dict(scenario=sc, depth=depth, rho=rho, m_flux=0.0,
-                                 inv_freq=freq, sample_size=FLUX_SAMPLE_HAP,
+                                 inv_freq=freq, sample_size=SAMPLE_HAP,
                                  seed=RGROWTH_SEED0 + cell * reps + r))
-    elif task == "extreme":
-        reps = reps or EXTREME_REPS
-        for cell, (sc, depth, m) in enumerate(
-                itertools.product(SCENARIOS, EXTREME_DEPTHS, EXTREME_FLUX)):
-            for r in range(reps):
-                rows.append(dict(scenario=sc, depth=depth, rho=EXTREME_RHO,
-                                 m_flux=m, inv_freq=FLUX_INV_FREQ,
-                                 sample_size=FLUX_SAMPLE_HAP,
-                                 seed=EXTREME_SEED0 + cell * reps + r))
     else:
         raise ValueError(task)
     return rows
@@ -217,7 +163,7 @@ def _run_one(job):
             job["scenario"], times["t01_23"], times["t0_1"], times["t2_3"],
             job["sample_size"], job["inv_freq"], job["rho"],
             job.get("m_const", M_WITHIN),
-            job["seed"], m_flux=job["m_flux"], t_inv_years=times.get("t_inv"))
+            job["seed"], t_inv_years=times.get("t_inv"))
         mapping = refsim.mapping_hap_SV(sample_ids)
         aln = os.path.join(workdir, "locus.fa")
         n_sites = refsim.write_fasta(aln, mts, sample_ids, _BACKBONE)
@@ -265,7 +211,7 @@ def _run_one(job):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--task", required=True, choices=["flux", "trainset", "extreme", "replicate", "gene_flux", "growth", "rgrowth"])
+    ap.add_argument("--task", required=True, choices=["trainset", "replicate", "growth", "rgrowth"])
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshards", type=int, default=1)
     ap.add_argument("--procs", type=int, default=int(os.environ.get("SLURM_CPUS_PER_TASK", 8)))
@@ -275,10 +221,6 @@ def main(argv=None):
                          "The legacy manifest's panmixia rows use 1, which "
                          "collapses each same-orientation pair into one "
                          "population and makes the sample single-origin.")
-    ap.add_argument("--flux", default=None,
-                    help="comma-separated subset of m_flux values to run (the "
-                         "grid and its seeds are unchanged; other rows are "
-                         "skipped). Use to get the no-flux baseline first.")
     ap.add_argument("--scenarios", default=None,
                     help="comma-separated subset of scenarios to run "
                          "(the grid and its seeds are unchanged; other rows are skipped)")
@@ -310,10 +252,6 @@ def main(argv=None):
         keep = [float(x) for x in args.rhos.split(",")]
         mine = [j for j in mine
                 if any(abs(j["rho"] - r) < 1e-30 for r in keep)]
-    if args.flux:
-        keep = [float(x) for x in args.flux.split(",")]
-        mine = [j for j in mine
-                if any(abs(j["m_flux"] - m) < 1e-30 for m in keep)]
     print(f"[shard {args.shard}/{args.nshards}] {len(mine)}/{len(grid)} jobs, "
           f"{args.procs} procs", flush=True)
 

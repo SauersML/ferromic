@@ -94,7 +94,7 @@ def main() -> None:
         "scenarios": sorted({row[0] for row in observed}),
         "depths": sorted({row[1] for row in observed}),
         "recombination_rates": sorted({row[2] for row in observed}),
-        "gene_flux_rates": sorted({row[3] for row in observed}),
+        "m_flux_values": sorted({row[3] for row in observed}),
         "inversion_frequencies": sorted({row[4] for row in observed}),
         "sample_sizes": sorted({row[5] for row in observed}),
         "upstream": {

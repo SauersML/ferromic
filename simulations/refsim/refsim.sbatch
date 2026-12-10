@@ -9,10 +9,10 @@
 #SBATCH --time=6:00:00
 #SBATCH --output=logs/refsim_%A_%a.out
 # Reference recurrence pipeline (simulations/refsim) over a sharded grid.
-# Submit with:  sbatch --array=0-7 --export=TASK=gene_flux refsim.sbatch
+# Submit with:  sbatch --array=0-7 --export=TASK=replicate refsim.sbatch
 #
-# Gene flux acts between opposite orientations throughout every interval in
-# which both populations exist. TAG optionally names the output files.
+# No migration between orientations (gene conversion between arrangements is
+# simulated in ../gene_conversion). TAG optionally names the output files.
 set -euo pipefail
 
 ROOT=${SLURM_SUBMIT_DIR:?SLURM_SUBMIT_DIR is required}

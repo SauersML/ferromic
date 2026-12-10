@@ -1,0 +1,252 @@
+{
+ "description": "Per-locus rows of the gene-conversion grid, imported from the 9-10 Dec 2026 validation run (heterokaryotype arm R only; its validation-only arms M and W are not imported).",
+ "engine": "fwd_gc.py sha256 b08a83eacc5c6a22d85dec36be63df3ffdc388e008cadfc4cb8a2551884830a0 (validation run); this directory's fwd_gc.py is that engine minus arms M and W, identical draws for R",
+ "driver": "gc_run.py sha256 59694cdc046c4f3860351a6fc432dbe013c1774eb8d54c92a626c7c66ac3083e (literature-rate shards) and gc_run_v1.py 9537c731259017e9 (original-rate shards), identical units for R",
+ "classifier": "refsim.py sha256 d091e67f29eb5e406457a6dc77e79d61bdb908cac669f166c211d1dfec880543 (= simulations/refsim/refsim.py at pre-gc-cutover-1210), IQ-TREE 2.1.2",
+ "environment": "Python 3.12.3, numpy 2.5.5, msprime 1.4.2, tskit 1.0.4; run on cluster CPU nodes 9 Dec 2026",
+ "n_rows": 7200,
+ "n_populations": 1200,
+ "gc_rows_sha256": "b732cbf654848bfd206114862816a683d310f4477ed126e06c85cb828c742eae",
+ "sources": [
+  {
+   "file": "gc_s0.csv",
+   "sha256": "cc34f530371cfe8e88b6e7f0e523a41aa4506f1d3d967204d63ef1cdcbae138d",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s1.csv",
+   "sha256": "9d9d1a7bcbd5ce5696c0412784d305e8f0f61b130b7de929efab3edb3397e55c",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s2.csv",
+   "sha256": "c2f6dfca63b84cfc6e7deac44aeb0eb88f879d3d1b19548521e5b8de23e19d4d",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s3.csv",
+   "sha256": "618748f55f74a0b7d6ca822fd48f955d9101c71902c3727e42fc7fa6c5218164",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s4.csv",
+   "sha256": "3ab5901828301c12f813e375ed220f059e76ced8506fab3356cfb7606b06c55c",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s5.csv",
+   "sha256": "7b112dc15e59771a4a7aa004c9268a9d211514d8fdf658d12605d4ee4a642619",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s6.csv",
+   "sha256": "91ebc8ef8661261d6879d77dbdf848e5f6f46117f6775ac369e48c9beca512f0",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s7.csv",
+   "sha256": "348af70aaeed24c218a2a20b28f2226687df06e69c6957d4576178f10c286d33",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s8.csv",
+   "sha256": "dcd746a950ca8c564d895c6d0dfb5a69ed97a4a80b4e76361e07805c0be75199",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s9.csv",
+   "sha256": "f50e2bce19e24ae902f3558313e838bed4af87a11bad511d1ac8a30357f86759",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s10.csv",
+   "sha256": "7e3481fd70fe4372489b03356593088f48a7b807e18a6e26f6e1aa3dca8b0f21",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s11.csv",
+   "sha256": "3ec23350a8b80e641a226abaefafa44640c069cbf3779fe3eefe6a048cce46af",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s12.csv",
+   "sha256": "dd144c3aebd7a26cbbe2d5010057084dd289c2b88ab65d89b786b39174dfc941",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s13.csv",
+   "sha256": "6350086f7852ec7c4dcf244f9185fbf5a20ef700eb0ae62de036afe616ed5f44",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s14.csv",
+   "sha256": "f89394b3cc03252e6fdf0f72cb68beb42caef353d281d72078dfa815ff9da58e",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s15.csv",
+   "sha256": "4cc77c73cc53af5347849b765173231066fcdb8c141c8d1b47aab915eb29fceb",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s16.csv",
+   "sha256": "c07328dc84e8032d70d1277d59a70fff83be6b92b7dd565dd6f30008303c6773",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s17.csv",
+   "sha256": "570586859ff52f6d37855d17de31c27a89f0fccdb8283f4dce5e9d183087fac3",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s18.csv",
+   "sha256": "a5835d571b222a9f7a27e6b11893332087f86089dd41fde70bc00bca27d41587",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s19.csv",
+   "sha256": "d02df76cc30d29ae796157e9e00440b8b7e11ce44df1195d7df67d6c86109dcf",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s20.csv",
+   "sha256": "63578d981f530d56067442e12e67320be560f845a84819171b5e6ade037d619e",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s21.csv",
+   "sha256": "266ba857138a2e7ab99a912e79f41460a11f9f9b77543f460b20d6069c0d559a",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s22.csv",
+   "sha256": "058127155aa756fa802bf9c65fd7c28395748190789716f36b6cba0e7dcc4701",
+   "r_rows": 180
+  },
+  {
+   "file": "gc_s23.csv",
+   "sha256": "965bc214fd71e958801eed93b7c3582278d34bdb1b64389be07eccf954f68d20",
+   "r_rows": 180
+  },
+  {
+   "file": "gclit_s0.csv",
+   "sha256": "c7bf2c4fb30c3814fce5a81cd6e6ff8e7dd883fccbe5dc3a908e5e33b762be06",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s1.csv",
+   "sha256": "51529839ca850eb9de673c0e8b3417fb655f3003ecf961fa48ca26785f779281",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s2.csv",
+   "sha256": "e405c9ee3c073c9b8869c64a4f55fdfc8acf2bbfd9c8d7c3daca65cd0432c4c0",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s3.csv",
+   "sha256": "a6f84a45b074586fe7840819a95bbad925a6cebca3bd5fd235d57b91d88d37f1",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s4.csv",
+   "sha256": "51a91254aa048fd462aa653b6019d48bef0238f3466d1cf5de00009a1f8147b1",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s5.csv",
+   "sha256": "15545579b92b6055d86e6a6168a40b0e045bc7f190c66e62300a41622f7f47bd",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s6.csv",
+   "sha256": "b7adb1b519873703f0e5b95ca9a72519e00eb3d84329f57ac5c40711d0d64624",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s7.csv",
+   "sha256": "0faa507ab28accef79705ee39c3cade2d55971c79851f0dcb3d7ad6c6f7a8597",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s8.csv",
+   "sha256": "4b6908d228cae3b188bd8cdae1e63aa001a9600a791eb45b0c25b04aa920d322",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s9.csv",
+   "sha256": "4b2e1877efb38213bcf2cb886391a18ddea4ff142d6dafa539fb48fd9707bacc",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s10.csv",
+   "sha256": "22782ff55806e891d03338330cf463e73aa84e9faaf3c5e1d073c932a8579e76",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s11.csv",
+   "sha256": "6bcc7f64e9b584122c874f917970251f6ba689682b2726b15e9c9d737ff3cdf8",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s12.csv",
+   "sha256": "e56823ac305c87aa36afb6b7e9974a7918d8cc1dc99ffe2e4b9bafdbb8f73237",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s13.csv",
+   "sha256": "00e15bd91d64980b7e3a0021866d0dd845db0a0c5064a9ef8f29c52b42be6c0f",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s14.csv",
+   "sha256": "f2874e40c8a2f31e367118efd4512077e107fff798f9dc1ebb8e29b8a0038ead",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s15.csv",
+   "sha256": "9bda75ad4d6b2922603dfe6819277bb270b9855dca936ce36f951a9bb7813da5",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s16.csv",
+   "sha256": "f580c6110d5d6821e3e90e8796a0e559db29e39a12f8b9bbe796315c7f8206a0",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s17.csv",
+   "sha256": "59b0834378ed49afeb5f0dcd810cb5e1d7ac6e34aa513390f94684c6deeb4378",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s18.csv",
+   "sha256": "3dc951db6a75d12fe4d166352632b4b93ee366e543cbd8ee57c606afab3296f1",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s19.csv",
+   "sha256": "62211fc9da2affadedb993e38b002afb74d479e60b3e24d34e200b0f7249bb70",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s20.csv",
+   "sha256": "7f8e878fe15a953daac0c2cb2e256b1d23e0d5d7a627cf2b4a67eae28953286a",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s21.csv",
+   "sha256": "670c4774b8dd84d4d15bf9452b7d425a092e7b00e0427606dccef6b2afd37656",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s22.csv",
+   "sha256": "4ea367674f5efefca298d313bd3cf8047598b340080e057f8e905235df548fe2",
+   "r_rows": 120
+  },
+  {
+   "file": "gclit_s23.csv",
+   "sha256": "c2016ee71d43698b746ca04f5ab78868129c0a92933716b6fb4adfb79716cd63",
+   "r_rows": 120
+  }
+ ]
+}

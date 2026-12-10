@@ -54,12 +54,6 @@
         10000
       ]
     ],
-    "gene_flux_rates": [
-      0.0,
-      1e-08,
-      1e-07,
-      1e-06
-    ],
     "replicates_per_frequency": 20
   }
 }

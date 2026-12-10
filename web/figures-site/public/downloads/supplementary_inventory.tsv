@@ -3,8 +3,8 @@ Figure	S1	Power analysis under scenarios of old recurrent inversion events	origi
 Figure	S2	Power analysis under scenarios of younger recurrent inversion events	original Figure S2
 Figure	S3	Power analysis under scenarios of recent recurrent inversion events	original Figure S3
 Figure	S4	Power analysis under scenarios of very recent recurrent inversion events	original Figure S4
-Figure	S5	Models for partial isolation between orientations with gene flux	revision figure
-Figure	S6	Simulation results with gene flux: performance of the evolutionary approach for detecting recurrent inversions	revision figure
+Figure	S5	Model of gene conversion between orientations	revision figure
+Figure	S6	Simulation results with gene conversion: false-positive rate of the evolutionary approach for single-event inversions	revision figure
 Figure	S7	Nucleotide diversity at whole inversion loci and at 4-fold-degenerate sites	revision figure
 Figure	S8	Comparison of nucleotide diversity between Porubsky et al. (2022) consensus- and SD-based recurrence classifications	revision figure
 Figure	S9	Comparison of nucleotide diversity by ancestral and derived orientation	revision figure
@@ -26,7 +26,7 @@ Table	S1	Old recurrent events	stats/generate_tables.py
 Table	S2	Young recurrent events	stats/generate_tables.py
 Table	S3	Recent recurrent events	stats/generate_tables.py
 Table	S4	Very recent recurrent events	stats/generate_tables.py
-Table	S5	Gene-flux simulation sweep	stats/generate_tables.py
+Table	S5	Gene-conversion simulation sweep	stats/generate_tables.py
 Table	S6	Inversion catalog	stats/generate_tables.py
 Table	S7	Coding-site diversity	stats/generate_tables.py
 Table	S8	4-fold diversity concordance	stats/generate_tables.py

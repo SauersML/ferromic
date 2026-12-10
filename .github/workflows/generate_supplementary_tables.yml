@@ -37,7 +37,7 @@ jobs:
           test -s data/imputation_results_merged.tsv
           test -s data/per_gene_cds_permutation.tsv
           test -s data/cds_permutation_joint_control.tsv
-          test -s simulations/refsim/gene_flux_summary.tsv
+          test -s simulations/gene_conversion/flux_table.json
 
       - name: Verify and export final supplementary ordering
         run: |

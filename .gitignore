@@ -22,12 +22,10 @@ env/
 *.bed
 *.png
 *.pdf
-!simulations/refsim/gene_flux_model.png
-!simulations/refsim/gene_flux_model.pdf
-!simulations/refsim/gene_flux_fpr_power.png
-!simulations/refsim/gene_flux_fpr_power.pdf
-!simulations/refsim/gene_flux_10pct_fpr_power.png
-!simulations/refsim/gene_flux_10pct_fpr_power.pdf
+!simulations/gene_conversion/gene_conversion_model.png
+!simulations/gene_conversion/gene_conversion_model.pdf
+!simulations/gene_conversion/gene_conversion_fpr.png
+!simulations/gene_conversion/gene_conversion_fpr.pdf
 !data/cds_permutation_calibration_power.png
 !data/cds_permutation_calibration_power.pdf
 .DS_Store

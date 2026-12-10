@@ -1,0 +1,41 @@
+name: Gene-conversion flux model tests
+
+# Engine fixtures, exchange accounting, the pinned random draws, and the check
+# that the committed flux table is what fpr_table.py computes from the committed
+# rows. Seconds; no IQ-TREE. Regenerating the grid itself is a cluster job
+# (simulations/gene_conversion/README.md).
+
+on:
+  push:
+    paths:
+      - 'simulations/gene_conversion/**'
+      - 'simulations/refsim/refsim.py'
+      - 'simulations/refsim/requirements.txt'
+      - '.github/workflows/gene_conversion.yml'
+  pull_request:
+    paths:
+      - 'simulations/gene_conversion/**'
+      - 'simulations/refsim/refsim.py'
+      - 'simulations/refsim/requirements.txt'
+      - '.github/workflows/gene_conversion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --requirement simulations/refsim/requirements.txt pytest
+      - name: Run tests
+        run: pytest simulations/gene_conversion/tests -q

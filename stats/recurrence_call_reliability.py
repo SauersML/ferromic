@@ -1,6 +1,6 @@
 """How trustworthy is a recurrence call at each real locus?
 
-The gene-flux sweep measures the reference classifier's false-positive rate over a
+The zero-flux simulation grid measures the reference classifier's false-positive rate over a
 grid of recombination rates, divergence depths and inversion frequencies. Two of
 those axes are observable at the real loci: the local recombination rate and the
 inverted allele frequency. This script projects each of the 93 analysed
@@ -19,7 +19,8 @@ observed recurrent calls concentrated in the part of parameter space where the
 classifier is unreliable? If they were, the recurrent/single-event contrasts would
 be partly an artefact of where the classifier fails.
 
-Inputs:  simulations/refsim/gene_flux_results.csv
+Inputs:  simulations/refsim/no_flux_results.csv (m = 0 cells of the reported grid, taken from
+         gene_flux_results.csv at tag pre-gc-cutover-1210)
          data/inversion_architecture_covariates.tsv
          data/inv_properties.tsv
 Outputs: data/recurrence_call_reliability.tsv
@@ -42,7 +43,7 @@ _REPO = os.path.dirname(_STATS)
 _DATA = os.path.join(_REPO, "data")
 _SIM = os.path.join(_REPO, "simulations", "refsim")
 
-SWEEP = os.path.join(_SIM, "gene_flux_results.csv")
+SWEEP = os.path.join(_SIM, "no_flux_results.csv")
 ARCH = os.path.join(_DATA, "inversion_architecture_covariates.tsv")
 INVPROPS = os.path.join(_DATA, "inv_properties.tsv")
 OUT_TSV = os.path.join(_DATA, "recurrence_call_reliability.tsv")
@@ -80,15 +81,15 @@ def cm_per_mb_to_rho(cm_per_mb):
 def main():
     sweep_path = SWEEP
     if not os.path.exists(sweep_path):
-        sys.exit("gene_flux_results.csv is missing; run the production sweep")
+        sys.exit("no_flux_results.csv is missing")
     print(f"sweep: {os.path.basename(sweep_path)}")
     sw = pd.read_csv(sweep_path)
     single = sw[sw["scenario"].str.startswith(SINGLE_SCENARIO_PREFIX)]
     if single.empty:
         sys.exit("no single-origin scenario in the sweep")
 
-    # False-positive rate by recombination rate, marginalised over depth,
-    # inversion frequency and flux (flux has no effect; see the sweep report).
+    # False-positive rate by recombination rate, marginalised over depth and
+    # inversion frequency.
     by_rho = single.groupby("rho").agg(n=("reps", "sum"), k=("n_called", "sum"))
     by_rho["fpr"] = by_rho["k"] / by_rho["n"]
     by_rho[["lo", "hi"]] = [wilson(r.k, r.n) for r in by_rho.itertuples()]

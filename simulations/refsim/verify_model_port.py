@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit the port against the latest resolved public source and flux contract."""
+"""Audit the port against the latest resolved public source."""
 
 from __future__ import annotations
 
@@ -7,16 +7,13 @@ import argparse
 import csv
 import json
 import re
-from itertools import combinations
 from pathlib import Path
 
 import refsim
-import run_grid
 
 
 HERE = Path(__file__).resolve().parent
 LEDGER = HERE / "source_model_manifest.json"
-HISTORICAL = {"P0_D", "P1_I", "P2_I", "P3_D", "Pa_I", "Pa_D"}
 
 
 def public_source_checks(root: Path, ledger: dict) -> None:
@@ -69,11 +66,11 @@ def public_single_checks(root: Path, ledger: dict) -> None:
 
 def structural_checks(single_ledger: dict) -> None:
     depth = refsim.TIME_DEPTHS["young"]
-    no_flux = refsim.demography(
-        depth["t01_23"], depth["t0_1"], depth["t2_3"], 1e-8, 0.3, 0.7, 0.0
+    recurrent = refsim.demography(
+        depth["t01_23"], depth["t0_1"], depth["t2_3"], 1e-8, 0.3, 0.7
     )
     sizes = {population.name: population.initial_size
-             for population in no_flux.populations}
+             for population in recurrent.populations}
     expected_sizes = {
         "P_I": 600, "P_D": 6000, "P0_D": 60, "P1_I": 600,
         "P2_I": 600, "P3_D": 6000, "Pa_I": 600, "Pa_D": 6000,
@@ -82,7 +79,7 @@ def structural_checks(single_ledger: dict) -> None:
     if sizes != expected_sizes:
         raise SystemExit(f"recurrent effective sizes differ: {sizes}")
 
-    single = refsim.demography_single(depth["t_inv"], 0.0)
+    single = refsim.demography_single(depth["t_inv"])
     single_sizes = {population.name: population.initial_size
                     for population in single.populations}
     expected_single = {
@@ -101,59 +98,6 @@ def structural_checks(single_ledger: dict) -> None:
         )
 
 
-def continuous_flux_checks() -> None:
-    depth = refsim.TIME_DEPTHS["young"]
-    rate = 1e-7
-    demography = refsim.demography(
-        depth["t01_23"], depth["t0_1"], depth["t2_3"], 1e-8, 0.3, 0.7, rate
-    )
-    names = [population.name for population in demography.populations]
-    orientation = {name: name.rsplit("_", 1)[-1]
-                   for name in HISTORICAL}
-    checked_active_sets = set()
-    for epoch in demography.debug().epochs:
-        active = {population.name for population in epoch.active_populations}
-        historical = sorted(active & HISTORICAL)
-        opposite = [(a, b) for a, b in combinations(historical, 2)
-                    if orientation[a] != orientation[b]]
-        if not opposite:
-            continue
-        checked_active_sets.add(tuple(historical))
-        for a, b in opposite:
-            observed = epoch.migration_matrix[names.index(a), names.index(b)]
-            if observed != rate:
-                raise SystemExit(
-                    f"gene flux is absent for {a}<->{b} in epoch "
-                    f"{epoch.start_time:g}-{epoch.end_time:g}: {observed}"
-                )
-    if len(checked_active_sets) != 3:
-        raise SystemExit(
-            "expected three historical population configurations; saw "
-            f"{len(checked_active_sets)}"
-        )
-
-    single = refsim.demography_single(depth["t_inv"], rate)
-    for epoch in single.debug().epochs:
-        active = {population.name for population in epoch.active_populations}
-        if {"P_I", "P_D"} <= active:
-            names = [population.name for population in single.populations]
-            if epoch.migration_matrix[names.index("P_I"), names.index("P_D")] != rate:
-                raise SystemExit("single-event gene flux is not continuous")
-
-
-def grid_checks(ledger: dict) -> None:
-    rows = run_grid.build_grid("gene_flux")
-    if len(rows) != 11_520:
-        raise SystemExit(f"production grid has {len(rows)} rows, not 11,520")
-    if {row["scenario"] for row in rows} != {"single", "recurrent"}:
-        raise SystemExit("production scenarios changed")
-    if sorted({row["m_flux"] for row in rows}) != ledger["gene_flux_rates"]:
-        raise SystemExit("production flux ladder changed")
-    validation_rows = run_grid.build_grid("gene_flux", reps=1)
-    if validation_rows != rows[:len(validation_rows)]:
-        raise SystemExit("validation grid is not a prefix of production seeds")
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--upstream-root", type=Path, required=True)
@@ -162,11 +106,8 @@ def main() -> None:
     public_source_checks(args.upstream_root, ledger["public_recurrent"])
     public_single_checks(args.upstream_root, ledger["public_single_event"])
     structural_checks(ledger["public_single_event"])
-    continuous_flux_checks()
-    grid_checks(ledger["response_grid"])
     print("Verified public recurrent source, public N_a/100 single-event model, "
-          "unconstrained sampling grid, "
-          "and continuous all-interval gene flux.")
+          "and unconstrained sampling grid.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,296 @@
+{
+ "ok": true,
+ "report": {
+  "absent_in_new": [],
+  "differing": 0,
+  "entries": 827,
+  "first_differing": [],
+  "first_only": [],
+  "keys_only_in_one": 0,
+  "max_abs_diff": 0.0,
+  "not_bit_identical": 0,
+  "rtol": 1e-12,
+  "validation_entries": 104
+ },
+ "resim": {
+  "coverage": {
+   "cells": 60,
+   "cells_covered": 60,
+   "loci": 786,
+   "min_per_cell": 2,
+   "per_cell": {
+    "0.0001|old|0": 2,
+    "0.0001|old|1e-06": 2,
+    "0.0001|old|1e-08": 2,
+    "0.0001|recent|0": 3,
+    "0.0001|recent|1e-06": 2,
+    "0.0001|recent|1e-08": 2,
+    "0.0001|very_recent|0": 4,
+    "0.0001|very_recent|1e-06": 2,
+    "0.0001|very_recent|1e-08": 3,
+    "0.0001|young|0": 2,
+    "0.0001|young|1e-06": 2,
+    "0.0001|young|1e-08": 2,
+    "1.4e-05|old|0": 2,
+    "1.4e-05|old|1e-06": 2,
+    "1.4e-05|old|1e-08": 2,
+    "1.4e-05|recent|0": 3,
+    "1.4e-05|recent|1e-06": 2,
+    "1.4e-05|recent|1e-08": 3,
+    "1.4e-05|very_recent|0": 3,
+    "1.4e-05|very_recent|1e-06": 2,
+    "1.4e-05|very_recent|1e-08": 2,
+    "1.4e-05|young|0": 2,
+    "1.4e-05|young|1e-06": 2,
+    "1.4e-05|young|1e-08": 2,
+    "1e-05|old|0": 2,
+    "1e-05|old|1e-06": 3,
+    "1e-05|old|1e-08": 2,
+    "1e-05|recent|0": 2,
+    "1e-05|recent|1e-06": 2,
+    "1e-05|recent|1e-08": 2,
+    "1e-05|very_recent|0": 3,
+    "1e-05|very_recent|1e-06": 2,
+    "1e-05|very_recent|1e-08": 2,
+    "1e-05|young|0": 2,
+    "1e-05|young|1e-06": 2,
+    "1e-05|young|1e-08": 2,
+    "1e-06|old|0": 2,
+    "1e-06|old|1e-06": 2,
+    "1e-06|old|1e-08": 2,
+    "1e-06|recent|0": 2,
+    "1e-06|recent|1e-06": 2,
+    "1e-06|recent|1e-08": 2,
+    "1e-06|very_recent|0": 3,
+    "1e-06|very_recent|1e-06": 2,
+    "1e-06|very_recent|1e-08": 2,
+    "1e-06|young|0": 2,
+    "1e-06|young|1e-06": 2,
+    "1e-06|young|1e-08": 2,
+    "6e-06|old|0": 2,
+    "6e-06|old|1e-06": 2,
+    "6e-06|old|1e-08": 2,
+    "6e-06|recent|0": 2,
+    "6e-06|recent|1e-06": 2,
+    "6e-06|recent|1e-08": 2,
+    "6e-06|very_recent|0": 2,
+    "6e-06|very_recent|1e-06": 2,
+    "6e-06|very_recent|1e-08": 2,
+    "6e-06|young|0": 2,
+    "6e-06|young|1e-06": 3,
+    "6e-06|young|1e-08": 2
+   },
+   "populations": 131
+  },
+  "extra_in_new": 0,
+  "first_differing": [],
+  "first_missing": [],
+  "matched": 786,
+  "max_abs_diff": 0.0,
+  "missing_in_new": 0,
+  "n_new": 786,
+  "n_ref": 786,
+  "per_field": {
+   "call_recurrent": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "depth": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "dxy": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "g": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "gens": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "inv_freq": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "iqtree_seed": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "mutation_seed": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "n_dir_hap": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "n_inv_hap": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "n_sites": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "n_trees": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "pi_dir": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "pi_inv": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "pop_root": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "popcell": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "rep": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "rho": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "sample_seed": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "tree_n_events": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "true_pars_mid": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "true_pars_wmean": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   }
+  },
+  "rows_differing": 0
+ },
+ "rows": {
+  "extra_in_new": 0,
+  "first_differing": [],
+  "first_missing": [],
+  "matched": 7200,
+  "max_abs_diff": 0.0,
+  "missing_in_new": 0,
+  "n_new": 7200,
+  "n_ref": 7200,
+  "per_field": {
+   "call_recurrent": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "depth": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "dxy": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "g": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "gens": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "inv_freq": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "iqtree_seed": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "mutation_seed": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "n_dir_hap": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "n_inv_hap": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "n_sites": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "n_trees": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "pi_dir": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "pi_inv": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "pop_root": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "popcell": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "rep": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "rho": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "sample_seed": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "tree_n_events": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "true_pars_mid": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   },
+   "true_pars_wmean": {
+    "differing": 0,
+    "max_abs_diff": 0.0
+   }
+  },
+  "rows_differing": 0
+ },
+ "table": {
+  "differing": 0,
+  "entries": 2924,
+  "first_differing": [],
+  "first_only": [],
+  "keys_only_in_one": 0,
+  "max_abs_diff": 0.0,
+  "not_bit_identical": 0,
+  "rtol": 0.0
+ }
+}

@@ -4,12 +4,14 @@
 The models come straight from ``refsim.demography`` (upstream's 9-deme
 recurrent model) and ``refsim.demography_single`` (the one-divergence
 single-event model), so the picture cannot drift from the simulated model.
-Tube widths are N_e, arrows are the model's own migration rates.
+Tube widths are N_e, arrows are the model's own (within-orientation)
+migration rates. The models have no migration between orientations; exchange
+between arrangements is gene conversion in heterokaryotypes, simulated
+forward in ``simulations/gene_conversion``.
 
 The recurrent panel omits ``P_I`` / ``P_D``: they exist for the 1e-5 generations
 of the sampling pulse and carry no history, only the admixture proportions
-f_I / f_D. Gene flux is drawn between opposite-orientation populations for
-every interval in which both exist.
+f_I / f_D.
 
     python make_demography_fig.py [-o demography_model.png] [--depth young]
 """
@@ -41,14 +43,11 @@ except Exception:                                          # pragma: no cover
         pass
 
 M_CONST = 1e-8         # upstream's within-orientation migration
-M_FLUX = 1e-7          # a mid-sweep flux rate, drawn so the term is visible
 ANCESTRAL = "#BBBBBB"
 
 # The model's deme names are positional; these are what they mean.
 # Every deme carries an orientation except the root: upstream's P_a_I / P_a_D
-# are its "Ancestral INV / DIR group". Between-orientation flux moves lineages
-# between the two, so orientation is a state a lineage can leave, not a label
-# fixed at birth.
+# are its "Ancestral INV / DIR group".
 NAMES = {
     "P0_D": "direct_1", "P1_I": "inverted_1",
     "P2_I": "inverted_2", "P3_D": "direct_2",
@@ -125,15 +124,15 @@ def _drop(graph, names):
     return demes.Graph.fromdict(d)
 
 
-def graphs(depth_name, single_model="constant", inv_freq=0.10, m_flux=M_FLUX):
+def graphs(depth_name, single_model="constant", inv_freq=0.10):
     depth = refsim.TIME_DEPTHS[depth_name]
     if single_model == "growth":
         de = refsim.demography_recurrent_growth(
             depth["t01_23"], depth["t0_1"], depth["t2_3"], inv_freq, 0.5, 0.5,
-            m_const=M_CONST, m_flux=m_flux)
+            m_const=M_CONST)
     else:
         de = refsim.demography(depth["t01_23"], depth["t0_1"], depth["t2_3"],
-                               M_CONST, 0.5, 0.5, m_flux=m_flux)
+                               M_CONST, 0.5, 0.5)
     # demes rejects migration over the pulse demes' 1e-5-generation lifetime.
     de.set_symmetric_migration_rate(["P_I", "P_D"], 0)
     recurrent = _relabel(_drop(de.to_demes(), {"P_I", "P_D"}))
@@ -145,17 +144,17 @@ def graphs(depth_name, single_model="constant", inv_freq=0.10, m_flux=M_FLUX):
     # a property of the demography rather than of the sampling.
     if single_model == "growth":
         single = _relabel(refsim.demography_growth(
-            depth["t_inv"], inv_freq, m_flux=m_flux).to_demes())
+            depth["t_inv"], inv_freq).to_demes())
     else:
         single = _relabel(
-            refsim.demography_single(depth["t_inv"], m_flux=m_flux).to_demes())
+            refsim.demography_single(depth["t_inv"]).to_demes())
     return recurrent, single
 
 
 def make_figure(path, depth_name="young", single_model="constant",
-                inv_freq=0.10, panels="both", m_flux=M_FLUX):
+                inv_freq=0.10, panels="both"):
     _apply_style()
-    recurrent, single = graphs(depth_name, single_model, inv_freq, m_flux)
+    recurrent, single = graphs(depth_name, single_model, inv_freq)
 
     if single_model == "growth":
         single_title = "Single-event, frequency trajectory"
@@ -228,12 +227,9 @@ def main(argv=None):
     ap.add_argument("--panels", default="both",
                     choices=["both", "single", "recurrent"],
                     help="draw both demographies, or one on its own")
-    ap.add_argument("--m-flux", type=float, default=M_FLUX,
-                    help="between-orientation flux drawn as arrows; 0 leaves "
-                         "them off, for a figure about the demography alone")
     args = ap.parse_args(argv)
     make_figure(args.out, args.depth, args.single_model, args.inv_freq,
-                args.panels, args.m_flux)
+                args.panels)
 
 
 if __name__ == "__main__":

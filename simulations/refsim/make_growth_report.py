@@ -405,7 +405,7 @@ def _draw_recurrent_demography(ax, depth="young", inv_freq=0.10):
     import make_demography_fig as mdf
 
     graph, _single = mdf.graphs(depth, single_model="growth",
-                                inv_freq=inv_freq, m_flux=0.0)
+                                inv_freq=inv_freq)
     demesdraw.tubes(graph, ax=ax, colours=mdf._colours(graph),
                     positions=dict(mdf.POS_RECURRENT),
                     num_lines_per_migration=0, labels="xticks-mid",

@@ -125,45 +125,14 @@ def load_reference(path=REF_FASTA, length=SEQ_LENGTH):
 # ---------------------------------------------------------------------------
 # 1. Demography -- recurrentINV_m1.2pop.py
 # ---------------------------------------------------------------------------
-def _flux_pairs(Tsp_p01_p23, Tsp_p0_p1, Tsp_p2_p3):
-    """Every opposite-orientation deme pair that is ever simultaneously active.
-
-    Yields ``(deme_a, deme_b, t_start)`` in generations, where ``t_start`` is the
-    oldest-going time at which both demes of the pair exist. A population's
-    orientation is the state it carries during that interval: the first event
-    creates ``Pa_I`` and ``Pa_D``; the later events create the four descendant
-    populations. Enumerating overlapping lifetimes keeps flux on continuously
-    as population splits replace ancestors with descendants.
-    """
-    spans = {                          # name: (orientation, start, end)
-        "P0_D": ("D", 0.0, Tsp_p0_p1), "P1_I": ("I", 0.0, Tsp_p0_p1),
-        "P2_I": ("I", 0.0, Tsp_p2_p3), "P3_D": ("D", 0.0, Tsp_p2_p3),
-        "Pa_I": ("I", Tsp_p0_p1, Tsp_p01_p23),
-        "Pa_D": ("D", Tsp_p2_p3, Tsp_p01_p23),
-    }
-    names = list(spans)
-    pairs = []
-    for i, a in enumerate(names):
-        for b in names[i + 1:]:
-            (oa, sa, ea), (ob, sb, eb) = spans[a], spans[b]
-            if oa == ob:
-                continue
-            lo, hi = max(sa, sb), min(ea, eb)
-            if hi > lo:
-                pairs.append((a, b, lo))
-    return pairs
-
-
 def demography(t01_23_years, t0_1_years, t2_3_years, m_const, frac_admix_i,
-               frac_admix_d, m_flux=0.0):
-    """The upstream 9-deme structured-coalescent model.
+               frac_admix_d):
+    """The upstream 9-deme structured-coalescent model, unchanged.
 
-    ``m_flux`` is this repository's *only* addition: symmetric migration between
-    opposite-orientation demes (the gene-conversion / double-crossover analogue).
-    At ``m_flux = 0`` the demography is upstream's, unchanged.
-
-    Flux acts between every opposite-orientation pair for the entire interval in
-    which both demes exist, including ancestral demes (see ``_flux_pairs``).
+    There is no migration between opposite-orientation demes: moving whole
+    segments between arrangements would be re-inversion. Exchange between
+    arrangements is modelled as gene-conversion tracts in heterokaryotypes by the
+    forward simulator in ``simulations/gene_conversion``.
     """
     import msprime
 
@@ -185,17 +154,6 @@ def demography(t01_23_years, t0_1_years, t2_3_years, m_const, frac_admix_i,
     de.set_symmetric_migration_rate(["P0_D", "P3_D"], m_const)
     de.set_symmetric_migration_rate(["P1_I", "P2_I"], m_const)
 
-    # --- this repository's flux extension (upstream has no between-orientation
-    # --- migration; m_flux = 0 reproduces upstream exactly) ---
-    if m_flux > 0:
-        for a, b, t_start in _flux_pairs(Tsp_p01_p23, Tsp_p0_p1, Tsp_p2_p3):
-            if t_start <= 0:
-                de.set_symmetric_migration_rate([a, b], m_flux)
-            else:
-                de.add_symmetric_migration_rate_change(
-                    time=t_start, populations=[a, b], rate=m_flux)
-        de.set_symmetric_migration_rate(["P_I", "P_D"], m_flux)
-
     de.add_admixture(time=0.00001, derived="P_I", ancestral=["P1_I", "P2_I"],
                      proportions=[frac_admix_i, 1 - frac_admix_i])
     de.add_admixture(time=0.00001, derived="P_D", ancestral=["P0_D", "P3_D"],
@@ -209,7 +167,7 @@ def demography(t01_23_years, t0_1_years, t2_3_years, m_const, frac_admix_i,
 
 def demography_recurrent_growth(t01_23_years, t0_1_years, t2_3_years,
                                 inv_freq, frac_admix_i, frac_admix_d,
-                                m_const=0.0, m_flux=0.0, n_steps=96):
+                                m_const=0.0, n_steps=96):
     """Recurrent model in which each of the three events starts as one haplotype.
 
     The published recurrent model gives every deme a fixed size -- 0.1 N_a for
@@ -289,14 +247,6 @@ def demography_recurrent_growth(t01_23_years, t0_1_years, t2_3_years,
 
     de.set_symmetric_migration_rate(["P0_D", "P3_D"], m_const)
     de.set_symmetric_migration_rate(["P1_I", "P2_I"], m_const)
-    if m_flux > 0:
-        for a, b, t_start in _flux_pairs(T1, T2, T3):
-            if t_start <= 0:
-                de.set_symmetric_migration_rate([a, b], m_flux)
-            else:
-                de.add_symmetric_migration_rate_change(
-                    time=t_start, populations=[a, b], rate=m_flux)
-        de.set_symmetric_migration_rate(["P_I", "P_D"], m_flux)
 
     de.add_admixture(time=0.00001, derived="P_I", ancestral=["P1_I", "P2_I"],
                      proportions=[frac_admix_i, 1 - frac_admix_i])
@@ -321,7 +271,7 @@ def draw_admixture(rng):
 SINGLE_INV_FRACTION = 1 / 100
 
 
-def demography_single(t_inv_years, m_flux=0.0):
+def demography_single(t_inv_years):
     """The manuscript's single-event model: one divergence, nothing else.
 
     Methods: "an inversion event creates a subpopulation (e.g., inverted
@@ -343,8 +293,6 @@ def demography_single(t_inv_years, m_flux=0.0):
                       initial_size=N_A * SINGLE_INV_FRACTION)
     de.add_population(name="P_D", description="DIR group", initial_size=N_A)
     de.add_population(name="P00", description="Ancestral group", initial_size=N_A)
-    if m_flux > 0:
-        de.set_symmetric_migration_rate(["P_I", "P_D"], m_flux)
     de.add_population_split(time=t_inv_years / GENERATION_TIME,
                             derived=["P_I", "P_D"], ancestral="P00")
     de.sort_events()
@@ -370,7 +318,7 @@ def growth_rate(t_inv_years, inv_freq, n_anc=None):
     return math.log(2 * n_anc * float(inv_freq)) / t_gen
 
 
-def demography_growth(t_inv_years, inv_freq, m_flux=0.0, n_steps=64):
+def demography_growth(t_inv_years, inv_freq, n_steps=64):
     """Single-event model in which the inversion actually rises to ``inv_freq``.
 
     The published model gives the inverted class a constant size of ``N_a / 100``
@@ -413,8 +361,6 @@ def demography_growth(t_inv_years, inv_freq, m_flux=0.0, n_steps=64):
         x = x0 * math.exp(-alpha * t)
         de.add_population_parameters_change(
             time=t, population="P_D", initial_size=N_A * (1.0 - x))
-    if m_flux > 0:
-        de.set_symmetric_migration_rate(["P_I", "P_D"], m_flux)
     de.add_population_split(time=t_gen, derived=["P_I", "P_D"], ancestral="P00")
     de.sort_events()
     return de
@@ -424,7 +370,7 @@ def demography_growth(t_inv_years, inv_freq, m_flux=0.0, n_steps=64):
 # 2. Simulation -- recurrentINV_m1.2pop.py
 # ---------------------------------------------------------------------------
 def simulate(scenario, t01_23_years, t0_1_years, t2_3_years, sample_size,
-             inv_freq, rho, m_const, seed, m_flux=0.0, seq_length=SEQ_LENGTH,
+             inv_freq, rho, m_const, seed, seq_length=SEQ_LENGTH,
              t_inv_years=None):
     """Return ``(tree_sequence, sample_ids, meta)``.
 
@@ -435,9 +381,6 @@ def simulate(scenario, t01_23_years, t0_1_years, t2_3_years, sample_size,
     ``t_inv_years`` (see ``demography_single``). ``scenario="recurrent"`` uses
     the public nine-deme generator and preserves both independent random mixture
     draws exactly.
-
-    In every model, gene flux acts for the full interval during which opposite
-    orientations coexist.
     """
     import random
 
@@ -454,9 +397,9 @@ def simulate(scenario, t01_23_years, t0_1_years, t2_3_years, sample_size,
         if t_inv_years is None:
             raise ValueError(f"scenario {scenario!r} requires t_inv_years")
         if scenario == "single_growth":
-            de = demography_growth(t_inv_years, inv_freq, m_flux=m_flux)
+            de = demography_growth(t_inv_years, inv_freq)
         else:
-            de = demography_single(t_inv_years, m_flux=m_flux)
+            de = demography_single(t_inv_years)
         frac_i, frac_d = 1.0, 0.0
     else:
         if scenario not in ("recurrent", "recurrent_growth"):
@@ -465,10 +408,10 @@ def simulate(scenario, t01_23_years, t0_1_years, t2_3_years, sample_size,
         if scenario == "recurrent_growth":
             de = demography_recurrent_growth(
                 t01_23_years, t0_1_years, t2_3_years, inv_freq, frac_i, frac_d,
-                m_const=m_const, m_flux=m_flux)
+                m_const=m_const)
         else:
             de = demography(t01_23_years, t0_1_years, t2_3_years, m_const,
-                            frac_i, frac_d, m_flux=m_flux)
+                            frac_i, frac_d)
 
     sample_ids = []
     for i, v in enumerate([num_inv_sample, num_direct_sample]):
@@ -629,7 +572,7 @@ def min_mutations(treefile, mapping_rows, outgroup=OUTGROUP):
 # One locus, end to end
 # ---------------------------------------------------------------------------
 def classify_locus(scenario, times, sample_size, inv_freq, rho, m_const, seed,
-                   m_flux=0.0, workdir=None, backbone=None, keep=False,
+                   workdir=None, backbone=None, keep=False,
                    iqtree_binary=None):
     """Simulate one locus and return the upstream recurrence result.
 
@@ -640,7 +583,7 @@ def classify_locus(scenario, times, sample_size, inv_freq, rho, m_const, seed,
     backbone = backbone if backbone is not None else load_reference()
     mts, sample_ids, meta = simulate(
         scenario, times["t01_23"], times["t0_1"], times["t2_3"], sample_size,
-        inv_freq, rho, m_const, seed, m_flux=m_flux,
+        inv_freq, rho, m_const, seed,
         t_inv_years=times.get("t_inv"))
     mapping = mapping_hap_SV(sample_ids)
 
@@ -656,7 +599,7 @@ def classify_locus(scenario, times, sample_size, inv_freq, rho, m_const, seed,
         if workdir is None and not keep:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    return dict(scenario=scenario, seed=seed, rho=rho, m_flux=m_flux,
+    return dict(scenario=scenario, seed=seed, rho=rho,
                 inv_freq=inv_freq, n_sites=n_sites, n_events=int(n_events),
                 call_recurrent=bool(n_events >= 2), **meta)
 
@@ -694,14 +637,13 @@ def main(argv=None):
     ap.add_argument("--inv-freq", type=float, default=0.1)
     ap.add_argument("--rho", type=float, default=0.0)
     ap.add_argument("--m-const", type=float, default=1e-8)
-    ap.add_argument("--m-flux", type=float, default=0.0)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--keep", action="store_true")
     args = ap.parse_args(argv)
 
     res = classify_locus(args.scenario, TIME_DEPTHS[args.depth],
                          args.sample_size, args.inv_freq, args.rho,
-                         args.m_const, args.seed, m_flux=args.m_flux,
+                         args.m_const, args.seed,
                          keep=args.keep)
     print(res)
 
