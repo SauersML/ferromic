@@ -14,22 +14,23 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-_GENE_CONVERSION_CAPTION_PATH = (
+_GENE_FLUX_CAPTION_PATH = (
     Path(__file__).resolve().parents[1]
-    / "simulations/gene_conversion/gene_conversion_caption.txt"
+    / "simulations/refsim/gene_flux_caption.txt"
 )
 
-# The caption is written from the flux table by
-# ``simulations/gene_conversion/make_figures.py``. Importing this module must not
-# fail when that file is absent, so fall back to a placeholder that is obvious in
-# any assembled document rather than raising at import time.
+# Figure S6's caption is a frozen round-1 output (simulations/refsim/README.md:
+# its generating code, make_report.py, is at git tag pre-gc-cutover-1210).
+# Importing this module must not fail if the file is absent, so fall back to a
+# placeholder that is obvious in any assembled document.
 try:
-    GENE_CONVERSION_CAPTION = _GENE_CONVERSION_CAPTION_PATH.read_text(
+    GENE_FLUX_CAPTION = _GENE_FLUX_CAPTION_PATH.read_text(
         encoding="utf-8"
     ).strip()
 except FileNotFoundError:  # pragma: no cover - depends on checkout contents
-    GENE_CONVERSION_CAPTION = (
-        "[gene-conversion caption unavailable: run simulations/gene_conversion/make_figures.py]"
+    GENE_FLUX_CAPTION = (
+        "[gene-flux caption unavailable: run simulations/refsim/make_report.py "
+        "to regenerate simulations/refsim/gene_flux_caption.txt]"
     )
 
 
@@ -117,21 +118,21 @@ FINAL_SUPPLEMENTARY_FIGURES = (
     SupplementaryFigure(4, "very_recent_recurrent", "Power analysis under scenarios of very recent recurrent inversion events", "original Figure S4", 4, None, None),
     SupplementaryFigure(
         5,
-        "gene_conversion_model",
-        "Model of gene conversion between orientations",
+        "gene_flux_model",
+        "Models for partial isolation between orientations with gene flux",
         "revision figure",
         None,
-        "simulations/gene_conversion/gene_conversion_model.png",
-        "Orange and blue indicate inverted and direct haplotypes, respectively. Each generation, haplotypes pair at random. In homokaryotypes (direct × direct, inverted × inverted) crossovers occur at the recombination rate. In heterokaryotypes (inverted × direct) there is no crossover within the inversion; instead, short gene-conversion tracts (Palsson et al. 2025 length distribution, mean 0.43 kb) are copied from the partner haplotype. This is the only exchange between orientations.",
+        "simulations/refsim/gene_flux_model.png",
+        "Orange and blue indicate inverted and direct orientation populations, respectively. Gray indicates the ancestral population. The vertical axis is time before present in thousands of years (25 years per generation). Gene flow within an orientation occurs at m = 10^{-8} per lineage per generation, and gene flux between orientations at m = 10^{-7} per lineage per generation is shown with arrows. Left: recurrent inversion simulation method. The inversion event happens three times. Right: single-event inversion simulation method. A single event leads to divergence between orientations.",
     ),
     SupplementaryFigure(
         6,
-        "gene_conversion_performance",
-        "Simulation results with gene conversion: false-positive rate of the evolutionary approach for single-event inversions",
+        "gene_flux_performance",
+        "Simulation results with gene flux: performance of the evolutionary approach for detecting recurrent inversions",
         "revision figure",
         None,
-        "simulations/gene_conversion/gene_conversion_fpr.png",
-        GENE_CONVERSION_CAPTION,
+        "simulations/refsim/gene_flux_fpr_power.png",
+        GENE_FLUX_CAPTION,
     ),
     SupplementaryFigure(
         7,
@@ -259,7 +260,7 @@ FINAL_SUPPLEMENTARY_TABLE_ORDER = (
     "Young recurrent events",
     "Recent recurrent events",
     "Very recent recurrent events",
-    "Gene-conversion simulation sweep",
+    "Gene-flux simulation sweep",
     "Inversion catalog",
     "Coding-site diversity",
     "4-fold diversity concordance",
@@ -276,6 +277,28 @@ FINAL_SUPPLEMENTARY_TABLE_ORDER = (
     "Within-ancestry PC PheWAS",
     "Phenotype categories",
     "17q21 tagging PheWAS",
+)
+
+
+@dataclass(frozen=True)
+class SeparateSupplementaryTable:
+    """A supplementary table shipped as its own file, outside the S1-S21 workbook."""
+    number: int
+    title: str
+    source: str
+
+
+SEPARATE_SUPPLEMENTARY_TABLES = (
+    SeparateSupplementaryTable(
+        22,
+        "Diversity ratio, inversion frequency, and a rare-allele null",
+        "separate file Supplemental_Table_S22.xlsx (not generated in this repository)",
+    ),
+    SeparateSupplementaryTable(
+        23,
+        "Gene-conversion simulation sweep",
+        "simulations/gene_conversion/make_table_s23.py",
+    ),
 )
 
 

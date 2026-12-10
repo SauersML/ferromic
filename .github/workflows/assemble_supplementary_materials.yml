@@ -39,10 +39,10 @@ on:
       - 'data/imputation_benchmark_HsInv0284_summary.tsv'
       - 'data/phewas_results.tsv'
       - 'data/within_ancestry_pc_phewas_results.tsv'
-      - 'simulations/gene_conversion/gene_conversion_model.png'
+      - 'simulations/refsim/gene_flux_model.png'
       - 'simulations/refsim/refsim.py'
-      - 'simulations/gene_conversion/gene_conversion_fpr.png'
-      - 'simulations/gene_conversion/gene_conversion_fpr.pdf'
+      - 'simulations/refsim/gene_flux_fpr_power.png'
+      - 'simulations/refsim/gene_flux_fpr_power.pdf'
       - 'output/pdf/svbyeye/Supplemental_Figure_SVbyEye_orientation_examples.png'
       - 'output/pdf/svbyeye/Supplemental_File_SVbyEye_consensus_93_loci.pdf'
       - 'output/pdf/svbyeye/svbyeye_locus_index.tsv'
@@ -66,10 +66,10 @@ on:
       - 'svbyeye/bin/plot_chimp_hires.R'
       - 'data/inv_properties.tsv'
       - 'data/chimp_alignment_responses.json'
-      - 'simulations/gene_conversion/gene_conversion_model.png'
+      - 'simulations/refsim/gene_flux_model.png'
       - 'simulations/refsim/refsim.py'
-      - 'simulations/gene_conversion/gene_conversion_fpr.png'
-      - 'simulations/gene_conversion/gene_conversion_fpr.pdf'
+      - 'simulations/refsim/gene_flux_fpr_power.png'
+      - 'simulations/refsim/gene_flux_fpr_power.pdf'
 
 permissions:
   contents: read
@@ -155,10 +155,9 @@ jobs:
           python stats/phewas_within_ancestry_figures.py
           python stats/tag_vs_imputed_concordance.py
           python stats/svbyeye_supplement.py
-          # Figures S5 and S6 are committed outputs of
-          # simulations/gene_conversion/make_figures.py.
-          test -s simulations/gene_conversion/gene_conversion_model.png
-          test -s simulations/gene_conversion/gene_conversion_fpr.png
+          # Figures S5-S6 and Table S5 are frozen round-1 outputs; their generating
+          # code is at git tag pre-gc-cutover-1210 (simulations/refsim/README.md).
+          test -s simulations/refsim/gene_flux_model.png
 
       - name: Verify every figure input and the 47-page paired alignment source
         run: |
@@ -265,8 +264,8 @@ jobs:
           from supplementary_inventory import FINAL_SUPPLEMENTARY_FIGURES
 
           vector = {
-              'gene_conversion_model': 'simulations/gene_conversion/gene_conversion_model.pdf',
-              'gene_conversion_performance': 'simulations/gene_conversion/gene_conversion_fpr.pdf',
+              'gene_flux_model': 'simulations/refsim/gene_flux_model.pdf',
+              'gene_flux_performance': 'simulations/refsim/gene_flux_fpr_power.pdf',
               'four_fold_diversity': 'data/four_fold_pi.pdf',
               'ancestral_derived_diversity':
                   'results/figure2a_repolarized/figure2a_repolarized.pdf',

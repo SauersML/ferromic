@@ -23,14 +23,14 @@ inputs, and commits its outputs back. Nothing needs a local machine or a cluster
 | R1 — circularity of the recurrence calls | `stats/recurrence_sd_architecture.py` | `data/recurrence_sd_{calls,summary}.tsv` |
 | R1 — 4-fold degenerate diversity | `stats/four_fold_pi.py --from-table`, `stats/four_fold_pi_correlations.py` | `data/four_fold_pi_{tests,correlations}.tsv` |
 | R1 — π<sub>N</sub>/π<sub>S</sub> | `stats/pin_pis.py --from-table` | `data/pin_pis_tests.tsv` |
-| R1 — classifier FPR under exchange between arrangements | `simulations/gene_conversion/` (gene-conversion tracts in heterokaryotypes, g = 10<sup>-6</sup> to 10<sup>-4</sup> incl. the literature rates 6×10<sup>-6</sup>, 1.4×10<sup>-5</sup>; see its README) | `simulations/gene_conversion/{flux_table.{json,md},gc_rows.csv.gz,reproduction.json}` |
+| R1 — classifier FPR under exchange between arrangements | `simulations/gene_conversion/` (gene-conversion tracts in heterokaryotypes, g = 10<sup>-6</sup> to 10<sup>-4</sup> incl. the literature rates 6×10<sup>-6</sup>, 1.4×10<sup>-5</sup>; see its README) | Supplemental Table S23 (`simulations/gene_conversion/make_table_s23.py` from `flux_table.json`); `gc_rows.csv.gz`, `reproduction.json` |
 | R2 #1 — CDS conservation inference | `stats/robust_cds_reanalysis.py`, `stats/cds_conservation_calibration.py` | `data/robust_cds_reanalysis_*`, `data/cds_conservation_calibration.tsv` |
 | R2 #2 — extreme clade-model ω | `stats/paml_extreme_omega_check.py` | `data/paml_extreme_omega_check.tsv` |
 | R2 #3 — external PheWAS replication | `stats/finngen_replication.py` | `data/finngen_replication.tsv` |
 | R2 #5 — why 93 of 292 | `stats/table_s5_exclusion_reasons.py` | `data/table_s5_exclusion_reasons.tsv` |
 | R2 #9 — AGES beyond one tagging SNP | `stats/ages_multi_tag_snps.py` | `data/ages_multi_tag_snps.tsv` |
 | R2 #11 — consistent inversion naming | `stats/generate_tables.py` | canonical `inversion` column in every locus-bearing sheet |
-| R3 #2 — robustness of the classifier to exchange between arrangements | `simulations/gene_conversion/` (same grid as the R1 row, up to g = 10<sup>-4</sup>) | `simulations/gene_conversion/flux_table.{json,md}`, Table S5, Figures S5–S6 |
+| R3 #2 — robustness of the classifier to exchange between arrangements | `simulations/gene_conversion/` (same grid as the R1 row, up to g = 10<sup>-4</sup>) | `simulations/gene_conversion/flux_table.{json,md}`, Table S23 |
 | per-gene power context | `stats/cds_haplotype_counts.py` | `data/cds_haplotype_counts.tsv` |
 | expression evidence at the loci | `stats/inversion_eqtl_lookup.py` | `data/inversion_eqtl.tsv` |
 | number reconciliations | `stats/decay_spearman_variants.py`, `stats/imputation_threshold_summary.py` | `data/decay_spearman_variants.tsv`, `data/imputation_threshold_summary.tsv` |

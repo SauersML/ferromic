@@ -62,7 +62,8 @@ population, so the unit of independence is the population (20 per cell), and
 | `flux_table.json`, `flux_table.md` | FPR by rate × stratum, by age × ρ, by x; truth columns |
 | `reproduction.json` | `check_reproduction.py`: re-simulated sample vs committed rows, committed rows and table vs the validation run |
 | `resim/` | the re-simulated sample's rows (gc_run.py output) |
-| `gene_conversion_model.{png,pdf}`, `gene_conversion_fpr.{png,pdf}`, `gene_conversion_caption.txt` | Supplementary Figures S5 and S6 and S6's caption (`make_figures.py`); Table S5 is built from `flux_table.json` by `stats/generate_tables.py` |
+| `make_table_s23.py` | builds Supplemental_Table_S23.xlsx (this sweep) from `flux_table.json`; the legend is the paper's, passed with `--legend` |
+| `gene_conversion_model.{png,pdf}`, `gene_conversion_fpr.{png,pdf}`, `gene_conversion_caption.txt` | model diagram and FPR figure (`make_figures.py`); repository figures and description, not numbered supplementary figures or paper text |
 
 The rows are the validation run's own (`import_validation_rows.py`, values
 copied as text), not a second full run (~530 CPU-hours). What makes them this
@@ -82,7 +83,8 @@ python import_validation_rows.py VALIDATION        # or: use your own out/gc_s*.
 python fpr_table.py gc_rows.csv.gz --out-json flux_table.json --out-md flux_table.md
 python check_reproduction.py --new gc_rows.csv.gz --ref VALIDATION/data_final/gc*_s*.csv \
     --resim resim/*.csv --ref-tables VALIDATION/analysis/tables.json --out reproduction.json
-python make_figures.py                        # Figures S5, S6 and S6's caption
+python make_figures.py                        # model diagram, FPR figure
+python make_table_s23.py Supplemental_Table_S23.xlsx --legend LEGEND.txt
 pytest tests -q                               # engine + table tests, seconds, no IQ-TREE
 ```
 

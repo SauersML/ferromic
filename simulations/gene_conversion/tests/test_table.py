@@ -61,3 +61,17 @@ def test_resimulated_sample_matches_rows():
     assert res["rows_differing"] == 0 and res["missing_in_new"] == 0 and res["extra_in_new"] == 0, res
     cov = check_reproduction.resim_coverage(rs)
     assert cov["cells_covered"] == cov["cells"] == 60, cov
+
+
+def test_table_s23_builds(tmp_path):
+    """Supplemental Table S23 builds from the committed flux table with the expected rows."""
+    pytest.importorskip("xlsxwriter")
+    import make_table_s23
+    J = json.load(open(TABLE))
+    main, per_x = make_table_s23.frames(J)
+    assert len(main) == 80 and len(per_x) == 360
+    pooled = main[main.iloc[:, 1] == "all"]
+    assert int(pooled[pooled.iloc[:, 2] == "all"].iloc[:, 4].sum()) == 7200
+    out = tmp_path / "s23.xlsx"
+    make_table_s23.write(out, main, per_x)
+    assert out.stat().st_size > 0

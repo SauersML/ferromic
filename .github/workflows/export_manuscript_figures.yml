@@ -21,9 +21,9 @@ on:
       - 'data/per_gene_cds_permutation.tsv'
       - 'data/phewas_results.tsv'
       - 'data/within_ancestry_pc_phewas_results.tsv'
-      - 'simulations/gene_conversion/gene_conversion_model.pdf'
+      - 'simulations/refsim/gene_flux_model.pdf'
       - 'simulations/refsim/refsim.py'
-      - 'simulations/gene_conversion/gene_conversion_fpr.pdf'
+      - 'simulations/refsim/gene_flux_fpr_power.pdf'
   pull_request:
     paths:
       - '.github/workflows/export_manuscript_figures.yml'
@@ -42,9 +42,9 @@ on:
       - 'data/per_gene_cds_permutation.tsv'
       - 'data/phewas_results.tsv'
       - 'data/within_ancestry_pc_phewas_results.tsv'
-      - 'simulations/gene_conversion/gene_conversion_model.pdf'
+      - 'simulations/refsim/gene_flux_model.pdf'
       - 'simulations/refsim/refsim.py'
-      - 'simulations/gene_conversion/gene_conversion_fpr.pdf'
+      - 'simulations/refsim/gene_flux_fpr_power.pdf'
 
 permissions:
   contents: read
@@ -143,12 +143,12 @@ jobs:
           cp "$RUNNER_TEMP/Figure_5.axes/Figure_5C.pdf" \
             "$RUNNER_TEMP/Figure_5.axes/Figure_5C.png" \
             output/manuscript_figures/response_figures/
-          # Figures S5 and S6: committed outputs of simulations/gene_conversion/make_figures.py
-          test -s simulations/gene_conversion/gene_conversion_model.pdf
-          test -s simulations/gene_conversion/gene_conversion_fpr.pdf
-          cp simulations/gene_conversion/gene_conversion_model.pdf \
+          # Figures S5-S6 are frozen round-1 outputs (code at tag pre-gc-cutover-1210)
+          test -s simulations/refsim/gene_flux_model.pdf
+          test -s simulations/refsim/gene_flux_fpr_power.pdf
+          cp simulations/refsim/gene_flux_model.pdf \
             output/manuscript_figures/all_figures_pdf/Figure_S5.pdf
-          cp simulations/gene_conversion/gene_conversion_fpr.pdf \
+          cp simulations/refsim/gene_flux_fpr_power.pdf \
             output/manuscript_figures/all_figures_pdf/Figure_S6.pdf
           mv output/manuscript_figures/all_figures_pdf/Figure_S15.pdf \
             "$RUNNER_TEMP/Figure_S15.population_frequencies.pdf"

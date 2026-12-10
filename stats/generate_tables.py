@@ -17,7 +17,6 @@ public directory so the web site can link to it directly.
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import sys
 import re
@@ -680,7 +679,6 @@ def _load_fourfold_correlations() -> pd.DataFrame:
 # workbook stays reproducible from the repository alone.
 
 REFSIM_DIR = REPO_ROOT / "simulations" / "refsim"
-GENE_CONVERSION_DIR = REPO_ROOT / "simulations" / "gene_conversion"
 
 
 def _load_coding_site_diversity() -> pd.DataFrame:
@@ -778,48 +776,66 @@ def _load_imputation_benchmarks() -> pd.DataFrame:
     return out
 
 
-def _load_gene_conversion_sweep() -> pd.DataFrame:
-    """Classifier false-positive rate under gene conversion between orientations.
+def _load_flux_sweep() -> pd.DataFrame:
+    """Load the complete sweep's pooled counts and derive display statistics.
 
-    Reads ``simulations/gene_conversion/flux_table.json`` (built by that
-    directory's ``fpr_table.py``): one row per conversion rate and recombination
-    rate, plus one pooled row per conversion rate (5 x 4 = 20 rows). Each
-    recombination-rate row pools 4 inversion ages x 20 independent simulated
-    populations x 6 inversion frequencies (480 loci); intervals are clustered by
-    population.
+    The full grid contains 12 depth-by-recombination cells per scenario and
+    flux value, with 120 deterministic replicate loci per cell.  Keeping the
+    eight pooled rows is sufficient for the reviewer-response claims while
+    avoiding an otherwise redundant 96-row expansion of the same counts.
     """
-    path = GENE_CONVERSION_DIR / "flux_table.json"
-    if not path.exists():
-        raise SupplementaryTablesError(f"Gene-conversion flux table is missing: {path}")
-    table = json.loads(path.read_text(encoding="utf-8"))
-    rows = []
-    for rate in (1e-6, 6e-6, 1e-5, 1.4e-5, 1e-4):
-        for rho in ("0", "1e-08", "1e-06", "all"):
-            key = f"{rate:g}|rho={'all (summary)' if rho == 'all' else rho}"
-            truth_key = f"{rate:g}" if rho == "all" else f"{rate:g}|{rho}"
-            cell = table["rate_rho"].get(key)
-            truth = (table["truth"] if rho == "all" else table["truth_rho"]).get(truth_key)
-            if cell is None or truth is None:
-                raise SupplementaryTablesError(f"Gene-conversion flux table lacks {key}.")
-            rows.append({
-                "conversion_rate": rate,
-                "recombination_rate": "all" if rho == "all" else float(rho),
-                "populations": int(cell["populations"]),
-                "loci": int(cell["n"]),
-                "n_called": int(cell["k"]),
-                "false_positive_rate": cell["k"] / cell["n"],
-                "ci_low": float(cell["ci"][0]),
-                "ci_high": float(cell["ci"][1]),
-                "true_discordant": int(truth["true2"][0]),
-            })
-    df = pd.DataFrame(rows)
-    pooled = df[df["recombination_rate"] == "all"]
-    if len(df) != 20 or int(pooled["loci"].sum()) != 7_200 or int(pooled["populations"].sum()) != 1_200:
+    df = _load_tsv(REFSIM_DIR / "gene_flux_summary.tsv", "Gene-flux sweep")
+    required = {
+        "scenario", "m_flux", "n_cells", "replicates_per_cell", "reps",
+        "n_called", "trend_p",
+    }
+    missing = required - set(df.columns)
+    if missing:
         raise SupplementaryTablesError(
-            "Gene-conversion sweep must have 20 rows and 7,200 loci from 1,200 populations; observed "
-            f"{len(df)} rows, {int(pooled['loci'].sum())} loci."
+            "Gene-flux summary is missing columns: " + ", ".join(sorted(missing))
         )
-    return df
+    numeric = ["m_flux", "n_cells", "replicates_per_cell", "reps", "n_called", "trend_p"]
+    for col in numeric:
+        df[col] = pd.to_numeric(df[col], errors="raise")
+    if len(df) != 8 or int(df["reps"].sum()) != 11_520:
+        raise SupplementaryTablesError(
+            f"Gene-flux summary must contain 8 pooled rows and 11,520 loci; observed {len(df)} rows and {int(df['reps'].sum())} loci."
+        )
+    if not (df["reps"] == df["n_cells"] * df["replicates_per_cell"]).all():
+        raise SupplementaryTablesError("Gene-flux replicate totals do not equal cells x replicates per cell.")
+    expected_keys = {(scenario, flux)
+                     for scenario in ("single-event", "recurrent")
+                     for flux in (0.0, 1e-8, 1e-7, 1e-6)}
+    observed_keys = set(zip(df["scenario"], df["m_flux"]))
+    if observed_keys != expected_keys:
+        raise SupplementaryTablesError(
+            "Gene-flux summary does not contain the complete two-scenario by four-flux grid."
+        )
+    if not df.groupby("scenario")["trend_p"].nunique().eq(1).all():
+        raise SupplementaryTablesError(
+            "Each gene-flux arm must report one trend p-value across its four rows."
+        )
+    df["recurrent_call_rate"] = df["n_called"] / df["reps"]
+
+    def wilson(row: pd.Series) -> tuple[float, float]:
+        z = 1.96
+        n = float(row["reps"])
+        p = float(row["recurrent_call_rate"])
+        denominator = 1.0 + z * z / n
+        centre = (p + z * z / (2.0 * n)) / denominator
+        half = z * math.sqrt(p * (1.0 - p) / n + z * z / (4.0 * n * n)) / denominator
+        return max(0.0, centre - half), min(1.0, centre + half)
+
+    intervals = df.apply(wilson, axis=1)
+    df["ci_low"] = [value[0] for value in intervals]
+    df["ci_high"] = [value[1] for value in intervals]
+    df["metric"] = df["scenario"].map({
+        "single-event": "False-positive rate",
+        "recurrent": "Power",
+    })
+    if df["metric"].isna().any():
+        raise SupplementaryTablesError("Gene-flux summary contains an unknown scenario label.")
+    return df.sort_values(["scenario", "m_flux"], kind="mergesort").reset_index(drop=True)
 
 
 CODING_DIVERSITY_COLUMN_DEFS = {
@@ -910,16 +926,18 @@ IMPUTATION_BENCHMARK_COLUMN_DEFS = {
     "inverted_allele_freq_external": "Inverted allele frequency from the external genotypes.",
 }
 
-GENE_CONVERSION_COLUMN_DEFS = {
-    "conversion_rate": "Gene-conversion rate g: per-site conversion probability per heterokaryotypic meiosis.",
-    "recombination_rate": "Recombination rate (per bp per generation) in homokaryotypes; 'all' pools the three rates.",
-    "populations": "Independent simulated populations in this row (20 per inversion age and recombination rate).",
-    "loci": "Simulated single-event loci in this row (6 inversion frequencies per population).",
+FLUX_SWEEP_COLUMN_DEFS = {
+    "scenario": "Simulated locus class: single-event or recurrent.",
+    "metric": "Metric reported: false-positive rate for single-event loci, power for recurrent loci.",
+    "m_flux": "Gene flux between orientations, per lineage per generation.",
+    "n_cells": "Number of inversion age and recombination rate combinations combined in this row.",
+    "replicates_per_cell": "Simulated loci per combination.",
+    "reps": "Total simulated loci in this row.",
     "n_called": "Loci called recurrent by the reference classifier.",
-    "false_positive_rate": "Proportion of single-event loci called recurrent.",
-    "ci_low": "Lower bound of the 95% interval, clustered by population.",
-    "ci_high": "Upper bound of the 95% interval, clustered by population.",
-    "true_discordant": "Loci whose true simulated genealogy needs two or more orientation changes at the locus midpoint.",
+    "recurrent_call_rate": "Proportion of loci called recurrent (false-positive rate for single-event loci, power for recurrent loci).",
+    "ci_low": "Lower bound of the Wilson 95% interval.",
+    "ci_high": "Upper bound of the Wilson 95% interval.",
+    "trend_p": "Two-sided Cochran–Armitage trend p-value across the four gene flux levels, for this scenario.",
 }
 
 FOURFOLD_CORR_COLUMN_DEFS = {
@@ -1090,7 +1108,7 @@ EXPECTED_SUPPLEMENTARY_DATA_ROWS = (
     18,    # S2  Young recurrent events
     18,    # S3  Recent recurrent events
     18,    # S4  Very recent recurrent events
-    20,    # S5  Gene-conversion simulation sweep
+    8,     # S5  Gene-flux simulation sweep
     93,    # S6  Inversion catalog
     35,    # S7  Coding-site diversity
     13,    # S8  4-fold diversity concordance
@@ -1295,12 +1313,14 @@ _EXPLICIT_LABELS.update({
     "hard_call_concordance": "Hard-call concordance",
     "inverted_allele_freq_imputed": "Inverted allele frequency, imputed",
     "inverted_allele_freq_external": "Inverted allele frequency, external",
-    "conversion_rate": "Gene-conversion rate (per site per heterokaryotypic meiosis)",
-    "recombination_rate": "Recombination rate (per bp per generation)",
-    "populations": "Simulated populations", "loci": "Simulated loci",
-    "n_called": "Loci called recurrent",
-    "false_positive_rate": "False-positive rate",
-    "true_discordant": "Loci with a discordant true genealogy",
+    "scenario": "Simulated locus class",
+    "metric": "Performance metric",
+    "m_flux": "Gene flux (per lineage per generation)",
+    "n_cells": "Age by recombination combinations",
+    "replicates_per_cell": "Loci per combination",
+    "reps": "Simulated loci", "n_called": "Loci called recurrent",
+    "recurrent_call_rate": "Proportion called recurrent",
+    "trend_p": "Trend-test p-value",
 })
 
 
@@ -2392,17 +2412,15 @@ def build_workbook(output_path: Path) -> None:
 
     register(
         SheetInfo(
-            name="Gene-conversion simulation sweep",
+            name="Gene-flux simulation sweep",
             description=(
-                "False-positive rate of the recurrence classifier for single-event inversions when the orientations exchange "
-                "sequence by gene conversion: tracts (Palsson et al. 2025 length distribution) copied between orientations only "
-                "in heterokaryotypic meioses, simulated forward in time. Each row pools 4 inversion ages (500, 250, 100, 50 kya) "
-                "with 20 independent simulated populations each, sampled at 6 inversion frequencies (480 loci per recombination "
-                "rate, 1,440 per conversion rate; 7,200 in total). 6e-6 and 1.4e-5 are published human conversion rates. "
-                "Intervals are 95% intervals clustered by population."
+                "False-positive rate and power of the recurrence classifier as a function of gene flux between orientations, "
+                "under the structured coalescent model. Each row combines 12 combinations of inversion age and recombination rate "
+                "with 120 simulated loci each (1,440 loci per row; 11,520 in total). Intervals are Wilson 95% intervals. Trend "
+                "p-values are from two-sided Cochran–Armitage tests across the four gene flux levels."
             ),
-            column_defs=GENE_CONVERSION_COLUMN_DEFS,
-            loader=_load_gene_conversion_sweep,
+            column_defs=FLUX_SWEEP_COLUMN_DEFS,
+            loader=_load_flux_sweep,
         )
     )
 

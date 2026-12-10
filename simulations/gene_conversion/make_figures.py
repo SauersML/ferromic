@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Supplementary figures for the gene-conversion flux model, in the paper's style.
+"""Figures for the gene-conversion flux model, in the paper's style (repository
+figures, not numbered supplementary figures; S5-S6 are the frozen round-1 files
+in ../refsim).
 
-  gene_conversion_model.{png,pdf}  (Figure S5) the model: genomes pair at random;
+  gene_conversion_model.{png,pdf}  the model: genomes pair at random;
       homokaryotypic meioses cross over, heterokaryotypic meioses do not cross
       over inside the inversion but copy short gene-conversion tracts from the
       partner.
-  gene_conversion_fpr.{png,pdf}    (Figure S6) single-event false-positive rate
+  gene_conversion_fpr.{png,pdf}    single-event false-positive rate
       of the recurrence classifier against the conversion rate, by inversion age
       (colour, Fig. 1G's palette) and recombination rate (line style), with
       population-clustered 95% intervals, from flux_table.json.
-  gene_conversion_caption.txt      Figure S6's caption, numbers from the table.
+  gene_conversion_caption.txt      a description of the FPR figure with numbers from the
+                                   table (repository documentation, not paper text).
 
 usage: make_figures.py [--table flux_table.json] [--outdir .]
 """
