@@ -9,6 +9,8 @@ from matplotlib.colors import TwoSlopeNorm
 from matplotlib.patches import Patch, Rectangle
 from matplotlib.legend_handler import HandlerPatch
 
+from _inv_common import mask_undefined_pi
+
 # -----------------------------------------------------------------------------
 # Configuration / aesthetics
 # -----------------------------------------------------------------------------
@@ -96,7 +98,7 @@ def _load_and_match(output_csv: Path, invinfo_tsv: Path) -> pd.DataFrame:
     if not invinfo_tsv.exists():
         raise FileNotFoundError(f"Cannot find {invinfo_tsv.resolve()}")
 
-    df  = pd.read_csv(output_csv)
+    df  = mask_undefined_pi(pd.read_csv(output_csv))
     inv = pd.read_csv(invinfo_tsv, sep="\t")
 
     # Standardize chromosomes

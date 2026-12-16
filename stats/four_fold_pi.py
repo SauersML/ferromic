@@ -68,6 +68,7 @@ except Exception:  # style is cosmetic; never let it break a run
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # Single source of truth for codon-aware diversity (shared with pin_pis.py).
+from _inv_common import mask_undefined_pi
 from _codon_diversity import (
     VALID, FOURFOLD_PREFIXES, read_phy, site_pi, locus_pi,
     fourfold_codon_starts as fourfold_columns, class_aware_locus_pi,
@@ -314,7 +315,7 @@ def collect_fourfold_pi(phy_dir):
 
 def attach_whole_locus_pi(df):
     """Add whole-locus pi (output.csv 0_pi_filtered/1_pi_filtered) by +-1 bp match."""
-    out = pd.read_csv(OUTPUT_CSV)
+    out = mask_undefined_pi(pd.read_csv(OUTPUT_CSV))
     out["chr"] = out["chr"].astype(str)
     if not out["chr"].str.startswith("chr").all():
         out["chr"] = "chr" + out["chr"].astype(str).str.replace("chr", "", regex=False)

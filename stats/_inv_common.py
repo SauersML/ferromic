@@ -12,6 +12,7 @@ import os
 from functools import lru_cache
 from typing import Dict
 
+import numpy as np
 import pandas as pd
 
 INV_INFO_PATH = "inv_properties.tsv"
@@ -102,7 +103,22 @@ def map_inversion_series(series: pd.Series, inv_info_path: str = INV_INFO_PATH) 
     return series.apply(convert)
 
 
+def mask_undefined_pi(output: pd.DataFrame) -> pd.DataFrame:
+    """Blank filtered pi in ``output.csv`` rows for groups with < 2 haplotypes.
+
+    Pi needs two haplotypes. The committed output.csv has 0.000000 for groups with
+    none, which would otherwise be read as an observed absence of diversity.
+    """
+    output = output.copy()
+    for group in ("0", "1"):
+        haplotypes = pd.to_numeric(output[f"{group}_num_hap_filter"], errors="coerce")
+        column = f"{group}_pi_filtered"
+        output[column] = output[column].where(haplotypes >= 2, np.nan)
+    return output
+
+
 __all__ = [
+    "mask_undefined_pi",
     "INV_INFO_PATH",
     "load_inv_region_map",
     "map_inversion_value",

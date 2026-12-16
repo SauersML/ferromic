@@ -16,6 +16,11 @@ from statsmodels.stats.contingency_tables import mcnemar
 
 from scipy.stats import wilcoxon
 
+try:
+    from stats._inv_common import mask_undefined_pi
+except ImportError:  # run as a script
+    from _inv_common import mask_undefined_pi
+
 # ------------------------- FILE PATHS -------------------------
 
 OUTPUT_CSV  = "./output.csv"
@@ -122,7 +127,7 @@ def load_and_match(output_csv: str, invinfo_tsv: str) -> pd.DataFrame:
       - PRINTS a detailed report of exactly which inversions were dropped and why.
     """
     print(f"\n--- LOADING & DIAGNOSING: {output_csv} + {invinfo_tsv} ---")
-    df  = pd.read_csv(output_csv)
+    df  = mask_undefined_pi(pd.read_csv(output_csv))
     inv = pd.read_csv(invinfo_tsv, sep='\t')
 
     # 1. Standardize Chromosomes

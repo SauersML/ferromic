@@ -7,13 +7,16 @@ import io # For handling potential BOM
 import matplotlib.pyplot as plt
 import seaborn as sns
 
+from _inv_common import mask_undefined_pi
+
 # --- Configuration ---
 INV_INFO_FILE = "inv_properties.tsv"
 STATS_FILE = "output.csv"
 
 # Columns to use (Reduced)
 INV_COLS = ['Chromosome', 'Start', 'End', 'Inverted_AF']
-STATS_COLS = ['chr', 'region_start', 'region_end', '0_pi_filtered', '1_pi_filtered']
+STATS_COLS = ['chr', 'region_start', 'region_end', '0_pi_filtered', '1_pi_filtered',
+              '0_num_hap_filter', '1_num_hap_filter']
 
 # Renamed columns for clarity
 INV_RENAME = {'Chromosome': 'chr', 'Start': 'start_inv', 'End': 'end_inv', 'Inverted_AF': 'inv_af'}
@@ -201,7 +204,7 @@ def main():
 
     # --- Load Stats Info ---
     try:
-        df_stats = pd.read_csv(STATS_FILE, usecols=STATS_COLS, low_memory=False)
+        df_stats = mask_undefined_pi(pd.read_csv(STATS_FILE, usecols=STATS_COLS, low_memory=False))
         logger.info(f"Loaded {len(df_stats)} rows from {STATS_FILE}")
         df_stats = df_stats.rename(columns=STATS_RENAME)
         # Ensure columns exist

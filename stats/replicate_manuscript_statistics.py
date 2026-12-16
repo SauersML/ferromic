@@ -32,7 +32,7 @@ from stats import (
     per_inversion_breakpoint_metric,
     rebuild_cds_conservation,
 )  # noqa: E402
-from stats._inv_common import map_inversion_series
+from stats._inv_common import map_inversion_series, mask_undefined_pi
 
 DATA_DIR = REPO_ROOT / "data"
 REPORT_PATH = Path(__file__).with_suffix(".txt")
@@ -688,7 +688,7 @@ def _load_pi_summary(drop_na_pi: bool = True) -> pd.DataFrame:
     if not pi_path.exists():
         raise FileNotFoundError(f"Missing per-inversion diversity summary: {pi_path}")
 
-    pi_df = pd.read_csv(pi_path, low_memory=False)
+    pi_df = mask_undefined_pi(pd.read_csv(pi_path, low_memory=False))
     pi_df["chr"] = pi_df["chr"].astype(str).str.replace("^chr", "", regex=True)
     inv_df = _load_inv_properties()
     merged = pi_df.merge(

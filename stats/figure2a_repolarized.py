@@ -35,6 +35,11 @@ import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
+try:
+    from stats._inv_common import mask_undefined_pi
+except ImportError:  # run as a script
+    from _inv_common import mask_undefined_pi
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = REPO_ROOT / "data" / "output.csv"
@@ -99,7 +104,7 @@ def build_audit(
     polarity_path: Path,
 ) -> tuple[pd.DataFrame, dict[str, object]]:
     """Return one audited row per recurrence-classified manuscript locus."""
-    output = pd.read_csv(output_path)
+    output = mask_undefined_pi(pd.read_csv(output_path))
     properties = pd.read_csv(properties_path, sep="\t")
     calls, polarity_payload = load_polarity(polarity_path)
 

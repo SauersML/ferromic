@@ -28,6 +28,7 @@ from typing import Callable, Dict, Iterable, List, Optional
 
 import pandas as pd
 
+from _inv_common import mask_undefined_pi
 from supplementary_inventory import FINAL_SUPPLEMENTARY_TABLE_ORDER
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -1429,7 +1430,7 @@ def _merge_population_metrics(inv_df: pd.DataFrame) -> pd.DataFrame:
     if not POPULATION_METRICS.exists():
         raise SupplementaryTablesError(f"Population metrics CSV not found: {POPULATION_METRICS}")
 
-    metrics_df = pd.read_csv(POPULATION_METRICS, dtype=str, low_memory=False)
+    metrics_df = mask_undefined_pi(pd.read_csv(POPULATION_METRICS, dtype=str, low_memory=False))
     required_cols = [
         "chr",
         "region_start",

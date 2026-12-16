@@ -53,6 +53,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 
+try:
+    from stats._inv_common import mask_undefined_pi
+except ImportError:  # run as a script
+    from _inv_common import mask_undefined_pi
+
 # ------------------------- PATHS -------------------------
 HERE      = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR  = os.path.abspath(os.path.join(HERE, "..", "data"))
@@ -144,7 +149,7 @@ def load_loci() -> pd.DataFrame:
     Coordinate matching to output.csv uses the same +/-1bp strategy as
     inv_dir_recur_model.py / overall_fst_by_type.py.
     """
-    df  = pd.read_csv(OUTPUT_CSV)
+    df  = mask_undefined_pi(pd.read_csv(OUTPUT_CSV))
     inv = pd.read_csv(INVINFO_TSV, sep="\t")
 
     df["chr_std"]  = df["chr"].apply(_standardize_chr)

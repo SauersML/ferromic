@@ -9,6 +9,7 @@ plt.rcParams['ps.fonttype'] = 42
 
 from statsmodels.nonparametric.smoothers_lowess import lowess
 import statsmodels.api as sm
+from _inv_common import mask_undefined_pi
 from scipy.stats import (
     spearmanr,
     kendalltau,
@@ -180,7 +181,7 @@ def load_and_match(output_csv: str, invinfo_tsv: str) -> pd.DataFrame:
       - Keep only rows with 0/1 in consensus → {'Single-event','Recurrent'}.
       - Extract formation_rate point estimate (may be NaN) and Number_recurrent_events (may be NaN).
     """
-    df  = pd.read_csv(output_csv)
+    df  = mask_undefined_pi(pd.read_csv(output_csv))
     inv = pd.read_csv(invinfo_tsv, sep="\t")
 
     need_df  = ["chr", "region_start", "region_end",

@@ -9,6 +9,8 @@ import re
 import os
 import warnings
 
+from _inv_common import mask_undefined_pi
+
 """
 Each 'InversionRegionID' group contains only a single observation (N=1). This
 data structure prevents the LMM from properly estimating the random effect variance.
@@ -61,7 +63,7 @@ def main():
     # --- Load Data ---
     print(f"Loading data from {PI_DATA_PATH} and {INV_INFO_PATH}...")
     try:
-        pi_data = pd.read_csv(PI_DATA_PATH)
+        pi_data = mask_undefined_pi(pd.read_csv(PI_DATA_PATH))
         inv_info = pd.read_csv(INV_INFO_PATH, sep='\t')
     except FileNotFoundError as e:
         print(f"ERROR: Input file not found: {e}. Exiting.")

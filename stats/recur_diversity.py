@@ -4,6 +4,8 @@ from scipy import stats
 import warnings
 import matplotlib.pyplot as plt
 
+from _inv_common import mask_undefined_pi
+
 warnings.filterwarnings('ignore')
 
 # Load both data files
@@ -11,7 +13,7 @@ output_path = 'output.csv'
 inv_info_path = 'inv_properties.tsv'
 
 # Load output.csv
-output_data = pd.read_csv(output_path)
+output_data = mask_undefined_pi(pd.read_csv(output_path))
 print(f"Loaded {len(output_data)} rows from output.csv")
 print("Output data chromosome format examples:")
 print(output_data['chr'].head().tolist())
