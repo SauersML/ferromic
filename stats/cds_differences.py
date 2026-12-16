@@ -11,8 +11,8 @@ from collections import defaultdict, Counter
 from typing import Dict, List, Tuple, Optional
 import numpy as np
 from tqdm import tqdm
-HAVE_TQDM = True
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 
 # ===========================
 # Config
@@ -41,9 +41,6 @@ def safe_int(x: str) -> Optional[int]:
         return int(str(x).strip())
     except Exception:
         return None
-
-def intervals_overlap(a_start: int, a_end: int, b_start: int, b_end: int) -> bool:
-    return max(a_start, b_start) <= min(a_end, b_end)
 
 def consensus_label(c: int) -> str:
     return "Recurrent" if c == 1 else "Single-event"
@@ -78,11 +75,8 @@ def load_inv_info(path: str):
 
         rows_all = []
         rows_by_cons = {0: [], 1: []}
-        rows_cons_na = []  # rows with consensus not in {0,1} but valid coords
         exact_triplets = set()
-        exact_triplets_na = set()
-        rows_by_chr = defaultdict(list)
-        rows_by_chr_na = defaultdict(list)
+        exact_triplets_na = set()  # valid coords, consensus not in {0,1}
 
         for row in reader:
             chr_raw = row.get(col_chr, "")
@@ -112,18 +106,10 @@ def load_inv_info(path: str):
                 rows_all.append(d)
                 rows_by_cons[cons].append(d)
                 exact_triplets.add((chr_norm, start, end))
-                rows_by_chr[chr_norm].append((start, end))
             else:
-                rows_cons_na.append(d)
                 exact_triplets_na.add((chr_norm, start, end))
-                rows_by_chr_na[chr_norm].append((start, end))
 
-    # Pre-sort per chr for nearest-interval search
-    for chrk in rows_by_chr:
-        rows_by_chr[chrk].sort()
-    for chrk in rows_by_chr_na:
-        rows_by_chr_na[chrk].sort()
-    return rows_all, rows_by_cons, exact_triplets, rows_by_chr, rows_cons_na, exact_triplets_na, rows_by_chr_na
+    return rows_all, rows_by_cons, exact_triplets, exact_triplets_na
 
 # ===========================
 # Filename parsing (STRICT)
@@ -211,7 +197,6 @@ def read_nonstandard_phylip(lines: List[str], n: int, m: int, start_idx: int) ->
         name = mobj.group("name")
         seq = mobj.group("seq").upper()
         if len(seq) != m:
-            _debug_dump_sequences([name], [seq], expected_len=m)
             raise PhylipParseError(f"Sequence length mismatch: expected {m}, got {len(seq)} for {name}")
         out.append((name, seq))
     if len(out) != n:
@@ -265,7 +250,6 @@ def read_standard_phylip(lines: List[str], n: int, m: int, start_idx: int) -> Li
             seqs[i] += seq_chunk
     for i in range(n):
         if len(seqs[i]) != m:
-            _debug_dump_sequences(names, seqs, expected_len=m)
             raise PhylipParseError(f"Length mismatch for '{names[i]}': expected {m}, got {len(seqs[i])}")
     return list(zip(names, seqs))
 
@@ -303,17 +287,6 @@ def read_phylip_sequences_strict(path: str) -> List[Tuple[str,str]]:
 # ===========================
 # Identity / Differences
 # ===========================
-def identical_pair_fraction(seqs: List[str]) -> Tuple[int,int,int,float]:
-    k = len(seqs)
-    if k < 2:
-        return k, 0, 0, float('nan')
-    upper = [s.upper() for s in seqs]
-    counts = Counter(upper)
-    n_ident = sum(c*(c-1)//2 for c in counts.values() if c >= 2)
-    n_pairs = k*(k-1)//2
-    frac = n_ident / n_pairs if n_pairs > 0 else float('nan')
-    return k, n_pairs, n_ident, frac
-
 def encode_ascii_matrix(seqs: List[str]) -> np.ndarray:
     n = len(seqs); m = len(seqs[0])
     X = np.empty((n, m), dtype=np.uint8)
@@ -399,7 +372,7 @@ def main():
     os.makedirs(session_tmp_dir, exist_ok=True)
 
     print(">>> Loading inv_properties.tsv ...")
-    rows_all, rows_by_cons, exact_triplets, inv_by_chr, rows_cons_na, exact_triplets_na, inv_by_chr_na = load_inv_info("inv_properties.tsv")
+    rows_all, rows_by_cons, exact_triplets, exact_triplets_na = load_inv_info("inv_properties.tsv")
     print(f"    Total inv_info rows (consensus in {{0,1}}): {len(rows_all)}")
     print(f"    Recurrent rows: {len(rows_by_cons[1])}")
     print(f"    Single-event rows: {len(rows_by_cons[0])}")
@@ -414,8 +387,7 @@ def main():
     # Parse filenames
     cds_files: List[Dict] = []
     region_files: List[Dict] = []
-    iterable = tqdm(phy_files, desc="Parsing filenames") if HAVE_TQDM else phy_files
-    for fn in iterable:
+    for fn in tqdm(phy_files, desc="Parsing filenames"):
         p = parse_cds_filename(fn)
         if p:
             cds_files.append(p); continue
@@ -517,8 +489,7 @@ def main():
 
     # Map CDS by EXACT inversion coordinates
     print(">>> Mapping CDS files to consensus categories (by EXACT inversion coordinates) ...")
-    it = tqdm(cds_files, desc="CDS mapping") if HAVE_TQDM else cds_files
-    for rec in it:
+    for rec in tqdm(cds_files, desc="CDS mapping"):
         fn = rec["filename"]; chr_ = rec["chr"]; grp = rec["phy_group"]
         inv_s = rec["inv_start"]; inv_e = rec["inv_end"]
 
@@ -554,8 +525,7 @@ def main():
 
     # Regions: exact match only
     print(">>> Mapping Region files to consensus categories (by EXACT match) ...")
-    it = tqdm(region_files, desc="Region mapping") if HAVE_TQDM else region_files
-    for rec in it:
+    for rec in tqdm(region_files, desc="Region mapping"):
         fn = rec["filename"]; chr_ = rec["chr"]; s = rec["start"]; e = rec["end"]; grp = rec["phy_group"]
         if (chr_, s, e) not in exact_triplets:
             if (chr_, s, e) in exact_triplets_na:
@@ -583,14 +553,11 @@ def main():
         if not files:
             return
         desc = f"Computing pairwise ({dataset})"
-        tasks = []
         with ProcessPoolExecutor(max_workers=MAX_WORKERS) as ex:
-            for fn in files:
-                tasks.append(ex.submit(compute_file_metrics_and_pairs, dataset, fn, session_tmp_dir, CHUNK_SITES))
-            it = as_completed(tasks)
-            it = tqdm(it, total=len(tasks), desc=desc) if HAVE_TQDM else it
-            for fut in it:
-                res = fut.result()
+            # map() keeps file order, so skipped_details.tsv is the same on every run.
+            results = ex.map(compute_file_metrics_and_pairs, repeat(dataset), files,
+                             repeat(session_tmp_dir), repeat(CHUNK_SITES))
+            for res in tqdm(results, total=len(files), desc=desc):
                 fn = res["filename"]
                 if "error" in res:
                     # record skip for all categories the file belongs to (this dataset)
@@ -800,67 +767,6 @@ def main():
             shown += 1
 
     # ===========================
-    # CDS inv_start/inv_end sanity investigation
-    # ===========================
-    print("\n=== CDS inv_start/inv_end SANITY INVESTIGATION ===")
-    cds_included = cds_fns_all
-    exact_ok = sum(cds_sanity_exact_match.get(fn, 0) for fn in cds_included)
-    mismatches = [fn for fn in cds_included if cds_sanity_exact_match.get(fn, 0) == 0]
-    print(f"Exact matches: {exact_ok}/{len(cds_included)}; mismatches: {len(mismatches)}")
-
-    # Off-by-one analysis & nearest interval hunt
-    off_by_counts = Counter()
-    nearest_examples = []
-    def nearest_delta(chrk: str, s: int, e: int):
-        # Find nearest (min L1 distance) interval on chr
-        cand = inv_by_chr.get(chrk, [])
-        best = None
-        best_d = None
-        for (ss, ee) in cand:
-            d = abs(ss - s) + abs(ee - e)
-            if best_d is None or d < best_d:
-                best_d = d; best = (ss, ee)
-        return best, best_d
-
-    for fn in mismatches:
-        rec = cds_by_filename[fn]
-        chr_ = rec["chr"]; s = rec["inv_start"]; e = rec["inv_end"]
-        # Check single-position off-by-one combos
-        fixes = {
-            "start-1": (s-1, e) in set(inv_by_chr.get(chr_, [])),
-            "start+1": (s+1, e) in set(inv_by_chr.get(chr_, [])),
-            "end-1":   (s, e-1) in set(inv_by_chr.get(chr_, [])),
-            "end+1":   (s, e+1) in set(inv_by_chr.get(chr_, [])),
-            "both-1":  (s-1, e-1) in set(inv_by_chr.get(chr_, [])),
-            "both+1":  (s+1, e+1) in set(inv_by_chr.get(chr_, [])),
-        }
-        if any(fixes.values()):
-            for k, v in fixes.items():
-                if v:
-                    off_by_counts[k] += 1
-        else:
-            off_by_counts["unexplained"] += 1
-        if len(nearest_examples) < EXAMPLE_CAP:
-            (ns, ne), d = nearest_delta(chr_, s, e)
-            nearest_examples.append({
-                "filename": fn, "chr": chr_,
-                "inv_start": s, "inv_end": e,
-                "nearest_start": ns, "nearest_end": ne, "L1_delta": d,
-                "fixes": ",".join([k for k,v in fixes.items() if v]) if any(fixes.values()) else "none",
-            })
-
-    if mismatches:
-        print("Off-by-one fix summary (counts among mismatches):")
-        for k, v in sorted(off_by_counts.items(), key=lambda kv: (-kv[1], kv[0])):
-            print(f"  {k:>8} : {v}")
-        print("Examples (up to 5):")
-        for ex in nearest_examples:
-            print(f"  {ex['filename']} :: chr{ex['chr']} inv_start={ex['inv_start']} inv_end={ex['inv_end']} "
-                  f"nearest=({ex['nearest_start']},{ex['nearest_end']}) L1_delta={ex['L1_delta']} fixes={ex['fixes']}")
-    else:
-        print("No mismatches to investigate.")
-
-    # ===========================
     # Top-5 slowest files (performance)
     # ===========================
     def print_top5_perf(dataset: str):
@@ -910,24 +816,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ===========================
-# Debug helpers
-# ===========================
-def _debug_dump_sequences(names: List[str], seqs: List[str], expected_len: int, head: int = 100, max_entries: int = 5) -> None:
-    """
-    Emit short diagnostics for a set of sequences to stderr.  Intended for
-    debugging parse failures; errors while printing are swallowed to avoid
-    masking the original exception.
-    """
-    try:
-        print("[DEBUG] PHYLIP sequence snapshot (showing up to {}/{} entries)".format(min(len(seqs), max_entries), len(seqs)), file=sys.stderr)
-        for idx, (name, seq) in enumerate(zip(names, seqs)):
-            if idx >= max_entries:
-                break
-            print(
-                f"  [{idx}] name='{name}' len={len(seq)} expected={expected_len} head='{seq[:head]}'",
-                file=sys.stderr,
-            )
-    except Exception:
-        pass
-

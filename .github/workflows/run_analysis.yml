@@ -3,6 +3,10 @@ name: run-analysis
 on:
   workflow_dispatch:
 
+concurrency:
+  group: run-analysis
+  cancel-in-progress: false
+
 jobs:
   generate-figures:
     runs-on: ubuntu-latest
@@ -25,242 +29,18 @@ jobs:
           pip install numpy scikit-allel scipy pandas statsmodels pyarrow tqdm numba pytest pytest-benchmark patchelf
           pip install seaborn matplotlib adjustText requests
 
-      - name: Download manual VCF workflow artefacts
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-
-          python - <<'PY'
-          import io
-          import os
-          import zipfile
-          from pathlib import Path
-
-          import requests
-
-          repo = os.environ.get("GITHUB_REPOSITORY")
-          token = os.environ.get("GITHUB_TOKEN")
-          if not repo:
-              raise SystemExit("GITHUB_REPOSITORY environment variable is required")
-          if not token:
-              raise SystemExit("GITHUB_TOKEN environment variable is required to download artefacts")
-
-          workflow_file = "manual_run_vcf.yml"
-          session = requests.Session()
-          session.headers.update(
-              {
-                  "Authorization": f"Bearer {token}",
-                  "Accept": "application/vnd.github+json",
-                  "X-GitHub-Api-Version": "2022-11-28",
-              }
-          )
-
-          def api_get(url: str, **params):
-              response = session.get(url, params=params)
-              response.raise_for_status()
-              return response
-
-          runs_url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow_file}/runs"
-          runs = api_get(runs_url, status="success", exclude_pull_requests="true", per_page=1).json().get("workflow_runs", [])
-          if not runs:
-              raise SystemExit("No successful runs found for manual_run_vcf.yml")
-
-          run = runs[0]
-          run_id = run["id"]
-          print(f"Using manual_run_vcf.yml artefacts from run {run_id} ({run['html_url']})")
-
-          artifacts_url = f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts"
-          artifacts = {
-              artifact["name"]: artifact
-              for artifact in api_get(artifacts_url, per_page=100).json().get("artifacts", [])
-          }
-
-          required = {
-              "run-vcf-output-csv": "output.csv",
-              "run-vcf-falsta": None,
-              "run-vcf-hudson-fst": "hudson_fst_results.tsv.gz",
-          }
-
-          missing = [name for name in required if name not in artifacts]
-          if missing:
-              raise SystemExit(f"Missing required artefacts from manual_run_vcf.yml: {', '.join(missing)}")
-
-          repo_root = Path(".").resolve()
-          downloads_root = repo_root / "analysis_downloads"
-          public_root = downloads_root / "public_internet"
-          public_root.mkdir(parents=True, exist_ok=True)
-          download_log = downloads_root / ".downloaded_files"
-          download_log.parent.mkdir(parents=True, exist_ok=True)
-          if not download_log.exists():
-              download_log.touch()
-
-          def download_artifact(artifact):
-              url = artifact["archive_download_url"]
-              print(f"Downloading artefact: {artifact['name']}")
-              resp = session.get(url)
-              resp.raise_for_status()
-              return zipfile.ZipFile(io.BytesIO(resp.content))
-
-          log_entries = []
-          # output.csv
-          with download_artifact(artifacts["run-vcf-output-csv"]) as zf:
-              for member in zf.namelist():
-                  if member.endswith("output.csv"):
-                      target = public_root / "output.csv"
-                      target.parent.mkdir(parents=True, exist_ok=True)
-                      with target.open("wb") as fh:
-                          fh.write(zf.read(member))
-                      log_entries.append(target)
-                      print(f"Wrote {target.relative_to(repo_root)}")
-                      break
-              else:
-                  raise SystemExit("output.csv not found in run-vcf-output-csv artefact")
-
-          # FALSTA files
-          with download_artifact(artifacts["run-vcf-falsta"]) as zf:
-              extracted = False
-              for member in zf.namelist():
-                  if member.endswith(".falsta") or member.endswith(".falsta.gz"):
-                      target = public_root / Path(member).name
-                      target.parent.mkdir(parents=True, exist_ok=True)
-                      with target.open("wb") as fh:
-                          fh.write(zf.read(member))
-                      log_entries.append(target)
-                      print(f"Wrote {target.relative_to(repo_root)}")
-                      extracted = True
-              if not extracted:
-                  raise SystemExit("No .falsta or .falsta.gz files found in run-vcf-falsta artefact")
-
-          # Hudson FST results
-          with download_artifact(artifacts["run-vcf-hudson-fst"]) as zf:
-              for member in zf.namelist():
-                  if member.endswith("hudson_fst_results.tsv") or member.endswith("hudson_fst_results.tsv.gz"):
-                      target_name = Path(member).name
-                      target = public_root / target_name
-                      target.parent.mkdir(parents=True, exist_ok=True)
-                      with target.open("wb") as fh:
-                          fh.write(zf.read(member))
-                      log_entries.append(target)
-                      print(f"Wrote {target.relative_to(repo_root)}")
-                      break
-              else:
-                  raise SystemExit("hudson_fst_results.tsv(.gz) not found in run-vcf-hudson-fst artefact")
-
-          with download_log.open("a", encoding="utf-8") as fh:
-              for path in log_entries:
-                  try:
-                      fh.write(str(path.relative_to(repo_root)) + "\n")
-                  except ValueError:
-                      fh.write(str(path) + "\n")
-          PY
-
-      - name: Download and stage PHYLIP inputs for CDS
+      - name: Fetch and stage PHYLIP inputs for CDS
         if: matrix.group == 'CDS'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-
+          python scripts/fetch_manuscript_sources.py --source cds_phylip_alignments --output-dir data
           python - <<'PY'
-          import gzip
-          import io
-          import os
-          import zipfile
           from pathlib import Path
 
-          import requests
+          from stats.rebuild_cds_conservation import extract_alignments
 
-          repo = os.environ.get("GITHUB_REPOSITORY")
-          token = os.environ.get("GITHUB_TOKEN")
-
-          if not repo:
-              raise SystemExit("GITHUB_REPOSITORY environment variable is required")
-          if not token:
-              raise SystemExit("GITHUB_TOKEN environment variable is required to download artefacts")
-
-          workflow_file = "manual_run_vcf.yml"
-          session = requests.Session()
-          session.headers.update(
-              {
-                  "Authorization": f"Bearer {token}",
-                  "Accept": "application/vnd.github+json",
-                  "X-GitHub-Api-Version": "2022-11-28",
-              }
-          )
-
-          def api_get(url: str, **params):
-              response = session.get(url, params=params)
-              response.raise_for_status()
-              return response
-
-          runs_url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow_file}/runs"
-          runs = api_get(runs_url, status="success", exclude_pull_requests="true", per_page=1).json().get("workflow_runs", [])
-          if not runs:
-              raise SystemExit("No successful runs found for manual_run_vcf.yml")
-
-          run = runs[0]
-          run_id = run["id"]
-          print(f"Using manual_run_vcf.yml artefacts from run {run_id} ({run['html_url']})")
-
-          artifacts_url = f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts"
-          artifacts = {
-              artifact["name"]: artifact
-              for artifact in api_get(artifacts_url, per_page=100).json().get("artifacts", [])
-          }
-
-          if "run-vcf-phy-outputs" not in artifacts:
-              raise SystemExit("Missing required artefact: run-vcf-phy-outputs")
-
-          repo_root = Path(".").resolve()
-          data_dir = repo_root / "data"
-          data_dir.mkdir(parents=True, exist_ok=True)
-
-          phy_zip_path = data_dir / "phy_outputs.zip"
-
-          def download_artifact(artifact):
-              url = artifact["archive_download_url"]
-              print(f"Downloading artefact: {artifact['name']}")
-              resp = session.get(url)
-              resp.raise_for_status()
-              return zipfile.ZipFile(io.BytesIO(resp.content))
-
-          # Extract inner phy_outputs.zip from the artifact
-          with download_artifact(artifacts["run-vcf-phy-outputs"]) as zf:
-              inner_zip_name = None
-              for member in zf.namelist():
-                  if member.endswith("phy_outputs.zip"):
-                      inner_zip_name = member
-                      break
-              if inner_zip_name is None:
-                  raise SystemExit("phy_outputs.zip not found inside run-vcf-phy-outputs artefact")
-
-              with zf.open(inner_zip_name) as src, open(phy_zip_path, "wb") as dst:
-                  dst.write(src.read())
-              print(f"Saved {phy_zip_path.relative_to(repo_root)}")
-
-          # Stage .phy files from the saved archive into the working directory
-          extracted_any = False
-          with zipfile.ZipFile(phy_zip_path) as archive:
-              for member in archive.namelist():
-                  if not (member.endswith(".phy") or member.endswith(".phy.gz")):
-                      continue
-                  extracted_any = True
-                  target_name = Path(member).name
-                  if target_name.endswith(".gz"):
-                      target_name = target_name[:-3]
-                  target_path = repo_root / target_name
-                  with archive.open(member) as zipped_member:
-                      if member.endswith(".gz"):
-                          with gzip.open(zipped_member) as gz_member:
-                              data = gz_member.read()
-                      else:
-                          data = zipped_member.read()
-                  target_path.write_bytes(data)
-                  print(f"Wrote {target_path.relative_to(repo_root)}")
-
-          if not extracted_any:
-              raise SystemExit("No .phy or .phy.gz files found inside phy_outputs.zip")
+          count = extract_alignments(Path("data/phy_outputs.zip"), Path("."))
+          print(f"Staged {count} PHYLIP alignments")
           PY
 
       - name: Run replicate_figures.py
@@ -300,7 +80,7 @@ jobs:
           root = Path('.')
           figures_dest = Path('artifacts/figures')
           figures_dest.mkdir(parents=True, exist_ok=True)
-          skip_dirs = {'analysis_downloads', 'artifacts'}
+          skip_dirs = {'artifacts'}
           for pattern in ('*.png', '*.pdf', '*.svg', '*.txt', '*.tsv', '*.csv'):
               for path in root.rglob(pattern):
                   if path.is_file():
@@ -310,13 +90,6 @@ jobs:
                       target = figures_dest / rel
                       target.parent.mkdir(parents=True, exist_ok=True)
                       shutil.copy2(path, target)
-
-          downloads_src = Path('analysis_downloads')
-          downloads_dest = Path('artifacts/downloads')
-          if downloads_src.exists():
-              if downloads_dest.exists():
-                  shutil.rmtree(downloads_dest)
-              shutil.copytree(downloads_src, downloads_dest)
           PY
 
       - name: Upload partial figures
@@ -336,14 +109,6 @@ jobs:
             data/cds_emm_adjusted.tsv
             data/cds_emm_nocov.tsv
             data/cds_pairwise_nocov.tsv
-          if-no-files-found: warn
-
-      - name: Upload downloaded data artefacts
-        if: always() && matrix.group == 'CDS'
-        uses: actions/upload-artifact@v4
-        with:
-          name: analysis-downloads
-          path: artifacts/downloads
           if-no-files-found: warn
 
   finalize-outputs:
@@ -421,13 +186,6 @@ jobs:
         with:
           name: cds-data
           path: cds-data
-
-      - name: Download analysis downloads
-        uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          name: analysis-downloads
-          path: artifacts/downloads
 
       - name: Restore CDS data into repository
         if: always()

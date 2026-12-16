@@ -9,21 +9,20 @@ import re
 from contextlib import contextmanager
 import gzip
 import shutil
-import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Iterable, List, Tuple
-import tempfile
 
-import shutil
 import numpy as np
 import pandas as pd
-import requests
 from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
+for _path in (REPO_ROOT, REPO_ROOT / "scripts"):
+    if str(_path) not in sys.path:
+        sys.path.insert(0, str(_path))
+
+import fetch_manuscript_sources  # noqa: E402
 
 from stats import (
     CDS_identical_model,
@@ -31,13 +30,11 @@ from stats import (
     inv_dir_recur_model,
     recur_breakpoint_tests,
     per_inversion_breakpoint_metric,
-    cds_differences,
-    per_gene_cds_differences_jackknife,
+    rebuild_cds_conservation,
 )  # noqa: E402
-from stats._inv_common import map_inversion_series, map_inversion_value
+from stats._inv_common import map_inversion_series
 
 DATA_DIR = REPO_ROOT / "data"
-ANALYSIS_DOWNLOAD_DIR = REPO_ROOT / "analysis_downloads"
 REPORT_PATH = Path(__file__).with_suffix(".txt")
 
 
@@ -117,24 +114,6 @@ def _relative_to_repo(path: Path) -> str:
         return str(path)
 
 
-def _resolve_repo_artifact(basename: str) -> Path | None:
-    """Search common locations for derived analysis artefacts."""
-
-    search_dirs = [
-        REPO_ROOT,
-        DATA_DIR,
-        REPO_ROOT / "cds",
-        REPO_ROOT / "stats",
-        ANALYSIS_DOWNLOAD_DIR,
-        ANALYSIS_DOWNLOAD_DIR / "public_internet",
-    ]
-    for directory in search_dirs:
-        if directory is None or not directory.exists():
-            continue
-        candidate = directory / basename
-        if candidate.exists():
-            return candidate
-    return None
 
 
 @contextmanager
@@ -147,278 +126,19 @@ def _temporary_workdir(path: Path):
         os.chdir(prev)
 
 
-def download_latest_artifacts():
-    """
-    Automatically downloads the required artifacts from the latest successful
-    'Manual Run VCF Pipeline' (manual_run_vcf.yml) execution.
-    """
-    print("\n" + "=" * 80)
-    print(">>> ARTIFACT RETRIEVAL: FETCHING LATEST DATA FROM GITHUB ACTIONS <<<")
-    print("=" * 80)
+def rebuild_cds_tables() -> None:
+    """Rebuild the CDS tables in data/ from the pinned per-CDS alignments.
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    repo = os.environ.get("GITHUB_REPOSITORY")
-    if not token or not repo:
-        print("WARNING: GITHUB_TOKEN or GITHUB_REPOSITORY not set. Skipping auto-download.")
-        print("Ensure you have manually placed the required files in data/ if running locally.")
-        return
-
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
-    api_root = "https://api.github.com"
-    workflow_file = "manual_run_vcf.yml"
-
-    # 1. Find latest successful run
-    print(f"Finding latest successful run of {workflow_file}...")
-    try:
-        url = f"{api_root}/repos/{repo}/actions/workflows/{workflow_file}/runs"
-        params = {"status": "success", "per_page": 1, "exclude_pull_requests": "true"}
-        resp = requests.get(url, headers=headers, params=params)
-        resp.raise_for_status()
-        runs = resp.json().get("workflow_runs", [])
-        if not runs:
-            print("No successful runs found. Skipping download.")
-            return
-        run_id = runs[0]["id"]
-        print(f"Found Run ID: {run_id}")
-    except Exception as e:
-        print(f"Error fetching runs: {e}")
-        return
-
-    # 2. List artifacts
-    print("Listing artifacts...")
-    try:
-        url = f"{api_root}/repos/{repo}/actions/runs/{run_id}/artifacts"
-        resp = requests.get(url, headers=headers)
-        resp.raise_for_status()
-        artifacts = resp.json().get("artifacts", [])
-    except Exception as e:
-        print(f"Error fetching artifacts: {e}")
-        return
-
-    # Define mapping: Artifact Name -> (Target Filename in data/, Unzip Logic)
-    # Logic options:
-    #   - 'copy_inner_zip': copy nested zip archive as-is
-    #   - 'extract_file': extract specific file unchanged
-    #   - 'extract_renamed': extract and rename
-    #   - 'extract_and_gunzip': extract gzipped file and store decompressed contents
-    # Since GHA artifacts are ALWAYS zip files, we download the zip and then process.
-    artifact_map = {
-        "run-vcf-phy-outputs": {"target": "phy_outputs.zip", "action": "copy_inner_zip"},
-        "run-vcf-falsta": {"target": "per_site_diversity_output.falsta.gz", "action": "extract_file"},
-        "run-vcf-hudson-fst": {"target": "FST_data.tsv", "action": "extract_and_gunzip"},
-        # IMPORTANT: Do NOT download run-vcf-metadata to inv_properties.tsv.
-        # run-vcf-metadata contains phy_metadata.tsv, which is different from inv_properties.tsv.
-        "run-vcf-metadata": {"target": "phy_metadata.tsv", "action": "extract_renamed"},
-        "run-vcf-output-csv": {"target": "output.csv", "action": "extract_file"},
-    }
-
-    # Specific internal filenames expected inside the artifacts
-    internal_names = {
-        "run-vcf-falsta": "per_site_diversity_output.falsta.gz",
-        "run-vcf-hudson-fst": "hudson_fst_results.tsv.gz",
-        "run-vcf-metadata": "phy_metadata.tsv",
-        "run-vcf-output-csv": "output.csv",
-        "run-vcf-phy-outputs": "phy_outputs.zip"
-    }
-
-    # Ensure DATA_DIR is defined and exists (using global variable defined at module level)
-    DATA_DIR.mkdir(exist_ok=True)
-
-    for artifact in artifacts:
-        name = artifact["name"]
-        if name not in artifact_map:
-            continue
-
-        spec = artifact_map[name]
-        target_path = DATA_DIR / spec["target"]
-        download_url = artifact["archive_download_url"]
-
-        print(f"Downloading {name} -> {target_path.name}...")
-        try:
-            # Stream download to a temporary file to avoid memory issues with large artifacts
-            with tempfile.TemporaryFile() as tmp_file:
-                with requests.get(download_url, headers=headers, stream=True) as r:
-                    r.raise_for_status()
-                    for chunk in r.iter_content(chunk_size=8192):
-                        tmp_file.write(chunk)
-
-                tmp_file.seek(0)
-                with zipfile.ZipFile(tmp_file) as z:
-                    # Perform action
-                    if spec["action"] == "copy_inner_zip":
-                        # The artifact contains a zip file (e.g. phy_outputs.zip)
-                        # We extract that inner zip to data/
-                        inner_name = internal_names[name]
-                        with z.open(inner_name) as src, open(target_path, "wb") as dst:
-                            shutil.copyfileobj(src, dst)
-
-                    elif spec["action"] == "extract_file":
-                        # Extract specific file as is
-                        inner_name = internal_names[name]
-                        with z.open(inner_name) as src, open(target_path, "wb") as dst:
-                            shutil.copyfileobj(src, dst)
-
-                    elif spec["action"] == "extract_renamed":
-                        # Extract file but rename it (e.g. phy_metadata.tsv -> inv_properties.tsv)
-                        inner_name = internal_names[name]
-                        with z.open(inner_name) as src, open(target_path, "wb") as dst:
-                            shutil.copyfileobj(src, dst)
-
-                    elif spec["action"] == "extract_and_gunzip":
-                        # Extract gzipped file, decompress it, and save the decompressed payload
-                        inner_name = internal_names[name]
-                        with z.open(inner_name) as src:
-                            with gzip.open(src) as gz_src:
-                                data = gz_src.read()
-                        target_path.write_bytes(data)
-
-            print(f"  Success: {target_path.name} updated.")
-
-        except Exception as e:
-            print(f"  FAILED to process {name}: {e}")
-            # We don't exit here, try to get other files
-
-
-def _stage_cds_inputs() -> list[Path]:
-    """Prepare required inputs for cds_differences in the working directory."""
-
-    staged_paths: list[Path] = []
-
-    metadata_src = DATA_DIR / "inv_properties.tsv"
-    if not metadata_src.exists():
-        raise FileNotFoundError(
-            "Missing metadata: expected data/inv_properties.tsv to stage inv_properties.tsv"
-        )
-
-    metadata_dest = Path("inv_properties.tsv")
-    shutil.copy2(metadata_src, metadata_dest)
-    staged_paths.append(metadata_dest)
-
-    zip_archives = sorted(DATA_DIR.glob("*.zip"))
-    if not zip_archives:
-        raise FileNotFoundError("No .zip archives found in data/ for PHYLIP extraction")
-
-    extracted_any = False
-    for archive_path in zip_archives:
-        try:
-            with zipfile.ZipFile(archive_path) as archive:
-                members = [
-                    name
-                    for name in archive.namelist()
-                    if name.endswith(".phy") or name.endswith(".phy.gz")
-                ]
-                if not members:
-                    continue
-                extracted_any = True
-                for member in members:
-                    target_name = Path(member).name
-                    if target_name.endswith(".gz"):
-                        target_name = target_name[:-3]
-                    target_path = Path(target_name)
-                    with archive.open(member) as zipped_member:
-                        if member.endswith(".gz"):
-                            with gzip.open(zipped_member) as gz_member:
-                                data = gz_member.read()
-                        else:
-                            data = zipped_member.read()
-                    target_path.write_bytes(data)
-                    staged_paths.append(target_path)
-        except zipfile.BadZipFile:
-            print(f"WARNING: '{archive_path.name}' is not a valid zip file. Skipping.")
-            continue
-
-    if not extracted_any:
-        raise FileNotFoundError(
-            "No .phy or .phy.gz files found inside data/*.zip archives"
-        )
-
-    return staged_paths
-
-
-def run_fresh_cds_pipeline():
-    """
-    Force regeneration of CDS statistics from raw .phy files.
+    The alignments (1.3 GB) are the only input that is not committed. They are a
+    checksum-pinned release asset, unlike workflow artifacts, which expire.
     """
 
-    # Always start from a clean slate for CDS summary outputs
-    for filename in [
-        "cds_identical_proportions.tsv",
-        "gene_inversion_direct_inverted.tsv",
-        "region_identical_proportions.tsv",
-        "skipped_details.tsv",
-    ]:
-        target = DATA_DIR / filename
-        if target.exists():
-            target.unlink()
-
-    print("\n" + "=" * 80)
-    print(">>> PIPELINE: REGENERATING CDS DATA FROM RAW .PHY FILES <<<")
-    print("=" * 80)
-
-    with _temporary_workdir(REPO_ROOT):
-        # 1. Clean up old intermediate files to ensure we are using raw data
-        print("... Cleaning old summary tables to ensure fresh run ...")
-        for f in Path(".").glob("cds_identical_proportions.tsv"):
-            f.unlink()
-        for f in Path(".").glob("pairs_CDS__*.tsv"):
-            f.unlink()
-        for f in Path(".").glob("gene_inversion_direct_inverted.tsv"):
-            f.unlink()
-
-        staged_paths: list[Path] = []
-        try:
-            # 2. Stage required inputs for cds_differences.py
-            print("... Staging metadata and PHYLIP archives from data/ ...")
-            staged_paths = _stage_cds_inputs()
-
-            # 3. Run the Raw Processor (equivalent to running stats/cds_differences.py)
-            print("\n[Step 1/2] Parsing raw PHYLIP files (cds_differences.py)...")
-            try:
-                cds_differences.main()
-            except Exception as e:
-                print(f"FATAL: Raw .phy processing failed: {e}")
-                sys.exit(1)
-
-            # 4. Run the Jackknife Analysis (equivalent to stats/per_gene_cds_differences_jackknife.py)
-            print("\n[Step 2/2] Running Jackknife statistics (per_gene_cds_differences_jackknife.py)...")
-            try:
-                per_gene_cds_differences_jackknife.main()
-            except Exception as e:
-                print(f"FATAL: Jackknife analysis failed: {e}")
-                sys.exit(1)
-
-            print("... Copying generated TSV files to data/ ...")
-            for filename in [
-                "cds_identical_proportions.tsv",
-                "gene_inversion_direct_inverted.tsv",
-                "region_identical_proportions.tsv",
-                "skipped_details.tsv",
-            ]:
-                src = Path(filename)
-                if src.exists():
-                    shutil.copy2(src, DATA_DIR / filename)
-                    print(f"  Copied {filename} to data/")
-                else:
-                    print(f"  WARNING: {filename} not found, skipping copy.")
-
-            print("\n>>> PIPELINE: GENERATION COMPLETE. Proceeding to manuscript report...\n")
-
-        except Exception as e:
-            print(f"FATAL: CDS generation pipeline failed: {e}")
-            sys.exit(1)
-
-        finally:
-            if staged_paths:
-                print("... Cleaning staged metadata and PHYLIP files ...")
-                for path in staged_paths:
-                    try:
-                        path.unlink()
-                    except FileNotFoundError:
-                        pass
+    source = fetch_manuscript_sources.load_manifest(
+        fetch_manuscript_sources.DEFAULT_MANIFEST
+    )["cds_phylip_alignments"]
+    archive = DATA_DIR / str(source["filename"])
+    fetch_manuscript_sources.download(source, archive)
+    rebuild_cds_conservation.rebuild(archive, DATA_DIR / "inv_properties.tsv", DATA_DIR)
 
 
 # ---------------------------------------------------------------------------
@@ -1438,9 +1158,9 @@ def summarize_cds_conservation_glm() -> List[str]:
     source_label: str | None = None
     errors: List[str] = []
 
-    cds_input = _resolve_repo_artifact("cds_identical_proportions.tsv")
+    cds_input = DATA_DIR / "cds_identical_proportions.tsv"
 
-    if cds_input and cds_input.exists():
+    if cds_input.exists():
         try:
             with _temporary_workdir(cds_input.parent):
                 cds_df = CDS_identical_model.load_data()
@@ -2215,8 +1935,7 @@ def build_report() -> List[str]:
 
 
 def main() -> None:
-    download_latest_artifacts()
-    run_fresh_cds_pipeline()
+    rebuild_cds_tables()
     lines = build_report()
     text = "\n".join(lines).strip() + "\n"
     print(text)

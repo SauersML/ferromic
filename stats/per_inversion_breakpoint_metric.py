@@ -14,8 +14,7 @@ for _env_var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "
     os.environ.setdefault(_env_var, "1")
 
 import re
-import io
-import zipfile
+import gzip
 import hashlib
 import math
 from pathlib import Path
@@ -27,7 +26,6 @@ import multiprocessing as mp
 from multiprocessing import shared_memory
 import numpy as np
 import pandas as pd
-import requests
 from tqdm import tqdm
 
 try:
@@ -44,12 +42,9 @@ log = logging.getLogger("frf_meta_analysis")
 
 # ------------------------- CONFIG -------------------------
 
-GITHUB_REPO = "SauersML/ferromic"
-WORKFLOW_NAME = "manual_run_vcf.yml"
-ARTIFACT_NAME_FALSTA = "run-vcf-falsta"
-
 OUTDIR = Path("per_inversion_breakpoint_tests")
 FALSTA_CACHE = Path("per_site_fst_output.falsta")
+FALSTA_COMMITTED = Path(__file__).resolve().parents[1] / "data" / "per_site_fst_output.falsta.gz"
 
 INV_PROPERTIES_PATH = Path("inv_properties.tsv")
 CHR_COL_INV = "Chromosome"
@@ -107,91 +102,6 @@ _RE_HUD = re.compile(
 def stable_seed_from_key(key: str) -> int:
     h = hashlib.md5(key.encode("utf-8")).hexdigest()
     return int(h[:8], 16)
-
-# ------------------------- GITHUB ARTIFACT DOWNLOAD -------------------------
-
-def download_latest_artifact(
-    repo: str,
-    workflow_name: str,
-    artifact_name: str,
-    output_dir: Path
-) -> Optional[Path]:
-    log.info(f"Fetching latest artifact '{artifact_name}' from {repo}/{workflow_name}...")
-
-    token = os.environ.get("GITHUB_TOKEN")
-    if not token:
-        log.error("GITHUB_TOKEN environment variable required to download artifacts")
-        return None
-
-    session = requests.Session()
-    session.headers.update({
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    })
-
-    runs_url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow_name}/runs"
-    response = session.get(
-        runs_url,
-        params={
-            "status": "success",
-            "per_page": 1,
-        },
-    )
-    if not response.ok:
-        log.error("Failed to fetch workflow runs")
-        return None
-
-    runs = response.json().get("workflow_runs", [])
-    if not runs:
-        log.error(f"No successful runs found for workflow {workflow_name}")
-        return None
-
-    run = runs[0]
-    run_id = run["id"]
-    log.info(f"Using artifacts from run {run_id} ({run.get('html_url', '')})")
-
-    artifacts_url = f"https://api.github.com/repos/{repo}/actions/runs/{run_id}/artifacts"
-    response = session.get(artifacts_url, params={"per_page": 100})
-    if not response.ok:
-        log.error("Failed to list artifacts")
-        return None
-
-    artifacts = {a["name"]: a for a in response.json().get("artifacts", [])}
-    if artifact_name not in artifacts:
-        log.error(f"Artifact '{artifact_name}' not found in run {run_id}")
-        return None
-
-    artifact = artifacts[artifact_name]
-    download_url = artifact["archive_download_url"]
-
-    response = session.get(download_url)
-    if not response.ok:
-        log.error("Failed to download artifact archive")
-        return None
-
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    with zipfile.ZipFile(io.BytesIO(response.content)) as zf:
-        extracted_files: List[Path] = []
-        for member in zf.namelist():
-            if member.endswith(".falsta"):
-                target = output_dir / Path(member).name
-                with target.open("wb") as fh:
-                    fh.write(zf.read(member))
-                extracted_files.append(target)
-                log.info(f"Extracted {target.name}")
-
-    if not extracted_files:
-        log.error("No .falsta files found in artifact")
-        return None
-
-    for f in extracted_files:
-        if "fst" in f.name.lower():
-            log.info(f"Using FST file {f}")
-            return f
-
-    return extracted_files[0]
 
 # ------------------------- DATA STRUCTURES -------------------------
 
@@ -432,7 +342,8 @@ def load_hudson_data(falsta_path: Path) -> List[Inversion]:
     pairs_by_coords: Dict[Tuple[str, int, int], Dict[str, np.ndarray]] = {}
     current_header: Optional[str] = None
     current_data_lines: List[str] = []
-    with falsta_path.open("r") as f:
+    opener = gzip.open if falsta_path.suffix == ".gz" else open
+    with opener(falsta_path, "rt") as f:
         for raw in f:
             line = raw.strip()
             if not line:
@@ -2494,10 +2405,10 @@ def main():
         log.info(f"Found FST data: {falsta_path}")
 
     if falsta_path is None:
-        log.info("FST data not found locally, attempting download from GitHub Actions...")
-        falsta_path = download_latest_artifact(GITHUB_REPO, WORKFLOW_NAME, ARTIFACT_NAME_FALSTA, OUTDIR)
+        falsta_path = FALSTA_COMMITTED
+        log.info(f"Using committed FST data: {falsta_path}")
 
-    if falsta_path is None or not falsta_path.exists():
+    if not falsta_path.exists():
         log.error("")
         log.error("=" * 80)
         log.error("FST DATA NOT FOUND")

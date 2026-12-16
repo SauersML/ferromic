@@ -26,6 +26,7 @@ on:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
+  actions: write # start run-analysis when its figures have expired
   contents: write
   pages: write
   id-token: write
@@ -131,17 +132,24 @@ jobs:
               --jq '.[] | select(.conclusion == "success") | .databaseId' | head -n 1 || true)
           fi
 
-          if [ -z "$RUN_ID" ]; then
-            echo "No successful run-analysis workflow runs found; cannot build site without figure artifacts."
-            exit 1
-          fi
-
-          echo "Downloading artifacts from run-analysis run $RUN_ID"
           WORK_DIR=$(mktemp -d)
-          if ! gh run download "$RUN_ID" --name figure-outputs --dir "$WORK_DIR"; then
-            echo "Failed to download figure-outputs artifact for run $RUN_ID"
-            exit 1
+          if [ -z "$RUN_ID" ] || ! gh run download "$RUN_ID" --name figure-outputs --dir "$WORK_DIR"; then
+            # Artifacts expire after 90 days. Rebuild the figures; the finished
+            # run-analysis triggers this workflow again and deploys them.
+            if [ "$TRIGGER_WORKFLOW" = 'run-analysis' ]; then
+              echo "run-analysis run $RUN_ID has no figure-outputs artifact" >&2
+              exit 1
+            fi
+            echo "restored=false" >> "$GITHUB_OUTPUT"
+            if [ "${{ github.event_name }}" = 'pull_request' ]; then
+              echo "::warning::The run-analysis figures have expired, so the site was not built."
+            else
+              echo "::warning::The run-analysis figures have expired. Starting run-analysis; the site deploys when it finishes."
+              gh workflow run run_analysis.yml --ref main
+            fi
+            exit 0
           fi
+          GENERATED_AT=$(gh run view "$RUN_ID" --json createdAt --jq .createdAt)
 
           SEARCH_ROOT="$WORK_DIR"
 
@@ -203,6 +211,7 @@ jobs:
             --figures-root "$FIGURES_ROOT" \
             --public-root "$FIGURES_DEST" \
             --manifest-path "$MANIFEST_PATH" \
+            --generated-at "$GENERATED_AT" \
             --required-figures-config "$APP_PATH/data/special-figures.json" \
             --required-figures-config "$APP_PATH/data/phewas-figures.json"
 
@@ -263,6 +272,12 @@ jobs:
           set -euo pipefail
           APP_PATH="${{ env.NEXT_APP_PATH }}"
           MANIFEST="$APP_PATH/data/figures.json"
+
+          if [ "${{ steps.restore-figures.outputs.restored }}" != 'true' ]; then
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+            echo "Figures were not restored; skipping deployment."
+            exit 0
+          fi
 
           if [ ! -f "$MANIFEST" ]; then
             echo "generated=false" >> "$GITHUB_OUTPUT"

@@ -43,7 +43,6 @@ LOCAL_DATA_DIRECTORIES: Sequence[Path] = (
 )
 
 DEPENDENCY_ALIASES: Dict[str, Sequence[str]] = {
-    "imputation_results.tsv": ("phewas_results.tsv", "data/phewas_results.tsv"),
     "inv_properties.tsv": ("inv_properties.tsv", "data/inv_properties.tsv"),
     "cds_identical_proportions.tsv": ("data/cds_identical_proportions.tsv",),
     "gene_inversion_direct_inverted.tsv": ("data/gene_inversion_direct_inverted.tsv",),
@@ -61,7 +60,6 @@ RemoteResource = Union[str, Tuple[str, str]]
 REMOTE_PATHS: Sequence[RemoteResource] = [
     "public_internet/paml_results.checkpoint.tsv",
     "public_internet/hudson_fst_results.tsv.gz",
-    "data/imputation_results.tsv",
     "public_internet/inversion_fst_estimates.tsv",
     "public_internet/inv_info.csv",
     "public_internet/output.csv",

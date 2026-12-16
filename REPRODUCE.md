@@ -90,7 +90,8 @@ resolve inclusively, which is the conservative choice for an exact test.
   found exactly eleven that produce committed data without a workflow, and the
   other two (`divergence_da_dxy_by_type.py`, `divergence_edge_decay.py`) did run
   from committed inputs and are now wired in.
-* **The per-CDS PHYLIP alignments** (`phy_outputs.zip`, 1.2 GB) were pruned from
-  the tree. `four_fold_pi.py` and `pin_pis.py` recover them from the git-LFS object
-  when it is present, and otherwise run with `--from-table`, which regenerates the
-  downstream tests exactly from the committed per-inversion tables.
+* **The per-CDS PHYLIP alignments** (`phy_outputs.zip`, 1.2 GB) are too large for
+  the tree. They are a checksum-pinned release asset; fetch them with
+  `python scripts/fetch_manuscript_sources.py --source cds_phylip_alignments --output-dir data`.
+  Without them, run `four_fold_pi.py` and `pin_pis.py` with `--from-table`, which
+  regenerates the downstream tests exactly from the committed per-inversion tables.
