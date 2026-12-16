@@ -28,7 +28,9 @@ path = "src/lib.rs"
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
-mimalloc = { version = "0.1.48", default-features = false }
+# local_dynamic_tls: the default TLS model needs space in glibc's small static TLS
+# reserve, so `import ferromic` can fail with "cannot allocate memory in static TLS block".
+mimalloc = { version = "0.1.48", default-features = false, features = ["local_dynamic_tls"] }
 pyo3 = { version = "0.18", features = ["extension-module"] }
 numpy = "0.18"
 clap = { version = "4.5", features = ["derive"] }
