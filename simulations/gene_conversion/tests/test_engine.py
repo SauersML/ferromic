@@ -173,24 +173,24 @@ def test_labels_and_refsim_schema():
         assert all(k in meta for k in ("iqtree_seed", "sample_seed", "mutation_seed"))
 
 
-# sha256 of a small population's edge table and final node ids; pins every random
-# draw of the engine (a change here means the committed flux table no longer
-# reproduces from its seeds). Computed with the 9 Dec validation engine (arm R).
+# A small population's genealogy; pins every random draw of the engine (a change
+# here means the committed flux table no longer reproduces from its seeds). The
+# sha256 covers the edge table and final node ids. Node times are compared with a
+# tolerance: their last bits depend on the platform's math library. Computed where
+# the 9 Dec validation engine's (arm R) hash, which included the times, reproduces.
 GOLDEN = {
-    (0.0, 1e-2): "4cce0b438283a987a32eae9d71f43bc352313b7d3a6b764aeeb0a86866bb3303",
-    (1e-6, 1e-3): "4e3f0e52efab324e0e386ce90935ba71455ad215a85a548e83b15919e4e47106",
+    (0.0, 1e-2): ("48b10e8f8a8e020b49ac273f28de8039ebf4f19db458fc55726c8761174df94d", 93387.65952204535),
+    (1e-6, 1e-3): ("a8a87e58f92a0ae23edd453f6ca5d59bd1dde9f9c2c29154d7c0cd6a97f2adcc", 130929396.73865512),
 }
-
-
-def _pop_hash(rho, g):
-    pop = ft.forward_population(40 * ft.GEN, rho, g, pop_seed=4242, n_inv=40, n_dir=400, simplify_every=17)
-    t = pop["tables"]
-    h = hashlib.sha256()
-    for arr in (t.edges.left, t.edges.right, t.edges.parent, t.edges.child, t.nodes.time, pop["cur"]):
-        h.update(np.ascontiguousarray(arr).tobytes())
-    return h.hexdigest()
 
 
 @pytest.mark.parametrize("key", sorted(GOLDEN))
 def test_golden_population(key):
-    assert _pop_hash(*key) == GOLDEN[key]
+    digest, time_sum = GOLDEN[key]
+    pop = ft.forward_population(40 * ft.GEN, *key, pop_seed=4242, n_inv=40, n_dir=400, simplify_every=17)
+    t = pop["tables"]
+    h = hashlib.sha256()
+    for arr in (t.edges.left, t.edges.right, t.edges.parent, t.edges.child, pop["cur"]):
+        h.update(np.ascontiguousarray(arr).tobytes())
+    assert h.hexdigest() == digest
+    assert float(t.nodes.time.sum()) == pytest.approx(time_sum, rel=1e-9)
