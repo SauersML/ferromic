@@ -402,6 +402,11 @@ jobs:
       - name: Breakpoint-decay Spearman variants
         run: python stats/decay_spearman_variants.py
 
+      - name: Corrected breakpoint FST meta-regression and pi decay (inversion-level)
+        run: |
+          python stats/breakpoint_fst_meta_regression.py
+          python stats/pi_breakpoint_decay.py
+
       # --- reproducibility assertions ---------------------------------------
       # These numbers are quoted in the response letter. If a regeneration moves
       # them, the run must fail rather than silently rewrite the record.
@@ -450,6 +455,8 @@ jobs:
             data/main_figure_3b.pdf
             data/main_figure_3b.png
             data/decay_spearman_variants.tsv
+            data/breakpoint_fst_meta_regression.tsv
+            data/pi_breakpoint_decay.tsv
             data/imputation_threshold_summary.tsv
             data/divergence_middle_vs_flank.tsv
             data/divergence_edge_decay_spearman.tsv

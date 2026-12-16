@@ -293,6 +293,49 @@ def main() -> None:
     audit.number("CDS single-event orientation exact p", cds[primary_key]["p_two_sided"], 0.09375, 5e-9, cds_path)
     audit.number("CDS recurrence-by-orientation exact p", cds[interaction_key]["p_two_sided"], 0.41305564, 5e-9, cds_path)
 
+    fst_meta_path = DATA / "breakpoint_fst_meta_regression.tsv"
+    fst_meta = {
+        (row["subset"], row["outcome"], row["method"]): row
+        for row in read_tsv(fst_meta_path)
+    }
+    fst_reml = fst_meta[("all_39", "frf_delta", "reml_knapp_hartung")]
+    audit.number("breakpoint FST REML+KH diff (frf_delta)", fst_reml["diff_single_minus_recurrent"], 0.0922482319, 5e-7, fst_meta_path)
+    audit.number("breakpoint FST REML+KH SE (frf_delta)", fst_reml["se"], 0.08818555052, 5e-7, fst_meta_path)
+    audit.number("breakpoint FST REML+KH two-sided p (frf_delta)", fst_reml["p_two_sided"], 0.30231487, 5e-6, fst_meta_path)
+    audit.number("breakpoint FST REML tau2 (frf_delta)", fst_reml["tau2_reml"], 0.002250025757, 5e-7, fst_meta_path)
+    fst_unw = fst_meta[("all_39", "frf_delta", "unweighted_label_permutation")]
+    audit.number("breakpoint FST unweighted diff (frf_delta)", fst_unw["diff_single_minus_recurrent"], 0.0831981501, 5e-7, fst_meta_path)
+    audit.number("breakpoint FST unweighted shuffle two-sided p (frf_delta)", fst_unw["p_two_sided"], 0.3962930185, 5e-5, fst_meta_path)
+    fst_reml_c = fst_meta[("all_39", "frf_delta_centered", "reml_knapp_hartung")]
+    audit.number("breakpoint FST REML+KH two-sided p (frf_delta_centered)", fst_reml_c["p_two_sided"], 0.3028232282, 5e-6, fst_meta_path)
+    fst_unw_c = fst_meta[("all_39", "frf_delta_centered", "unweighted_label_permutation")]
+    audit.number("breakpoint FST unweighted shuffle two-sided p (frf_delta_centered)", fst_unw_c["p_two_sided"], 0.3960780196, 5e-5, fst_meta_path)
+
+    pi_decay_path = DATA / "pi_breakpoint_decay.tsv"
+    pi_decay = {(row["group"], row["method"]): row for row in read_tsv(pi_decay_path)}
+    for group, slope, p2, p1 in (
+        ("overall", 1.76578186e-6, 0.03875360654, 0.01937680327),
+        ("single_event_direct", 3.310319284e-6, 0.0266277109, 0.01331385545),
+        ("single_event_inverted", 5.762272995e-7, 0.7740620399, 0.38703102),
+        ("recurrent_direct", 1.088960588e-6, 0.3222310542, 0.1611155271),
+        ("recurrent_inverted", 6.426275799e-7, 0.515448435, 0.2577242175),
+    ):
+        row = pi_decay[(group, "within_inversion_fe_clustered")]
+        audit.number(f"pi breakpoint decay FE slope ({group})", row["estimate"], slope, 5e-12, pi_decay_path)
+        audit.number(f"pi breakpoint decay FE two-sided p ({group})", row["p_two_sided"], p2, 5e-7, pi_decay_path)
+        audit.number(f"pi breakpoint decay FE one-sided p ({group})", row["p_one_sided_rise"], p1, 5e-7, pi_decay_path)
+    for group, rho, p2, p1 in (
+        ("overall", 0.6199759904, 0.03444827759, 0.01439928004),
+        ("single_event_direct", 0.6888355342, 0.03379831008, 0.02194890255),
+        ("single_event_inverted", 0.06079523634, 0.828125, 0.40625),
+        ("recurrent_direct", 0.532484994, 0.2465376731, 0.1176941153),
+        ("recurrent_inverted", 0.2611764706, 0.5350232488, 0.2457877106),
+    ):
+        row = pi_decay[(group, "centered_reversal_spearman")]
+        audit.number(f"pi breakpoint decay centered reversal rho ({group})", row["estimate"], rho, 5e-7, pi_decay_path)
+        audit.number(f"pi breakpoint decay centered reversal two-sided p ({group})", row["p_two_sided"], p2, 5e-5, pi_decay_path)
+        audit.number(f"pi breakpoint decay centered reversal one-sided p ({group})", row["p_one_sided_rise"], p1, 5e-5, pi_decay_path)
+
     audit.write()
 
 
