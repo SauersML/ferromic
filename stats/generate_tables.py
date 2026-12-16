@@ -22,6 +22,7 @@ import sys
 import re
 from collections import OrderedDict
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional
 
@@ -2547,6 +2548,8 @@ def build_workbook(output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(output_path, engine="xlsxwriter") as writer:
         workbook = writer.book
+        # A fixed date keeps the file identical when the tables are.
+        workbook.set_properties({"created": datetime(2026, 1, 1)})
         readme_ws = workbook.add_worksheet("Information")
 
         def base_format(**kwargs: object):

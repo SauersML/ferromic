@@ -45,6 +45,11 @@ concurrency:
   group: revision-analyses-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  # Same bytes from the same inputs: PDF dates, and pypdf's use of set order.
+  PYTHONHASHSEED: "0"
+  SOURCE_DATE_EPOCH: "1767225600"
+
 jobs:
   svbyeye-supplement:
     runs-on: ubuntu-latest
@@ -148,7 +153,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Regenerate SVbyEye supplement"
+          git commit -m "Regenerate SVbyEye supplement [skip ci]"
           git pull https://${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git main \
             --rebase --autostash --strategy=recursive -X ours
 

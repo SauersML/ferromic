@@ -286,7 +286,8 @@ def main(argv=None):
             "nahr_score", "consensus", "sd_call_hard",
             "p_recurrent_insample", "p_recurrent_loo",
             "sd_call_insample", "sd_call_loo"]
-    out[keep].to_csv(OUT_CALLS, sep="\t", index=False)
+    # The last bits of the scores differ between CPUs; 12 digits are stable.
+    out[keep].to_csv(OUT_CALLS, sep="\t", index=False, float_format="%.12g")
     print(f"\nWrote {OUT_CALLS} and {OUT_SUMMARY}")
 
 
