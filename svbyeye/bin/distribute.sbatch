@@ -4,10 +4,11 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --partition=msismall
-#SBATCH -o /projects/standard/hsiehph/sauer354/di/svbyeye/logs/dist_%A_%a.out
-#SBATCH -e /projects/standard/hsiehph/sauer354/di/svbyeye/logs/dist_%A_%a.err
+#SBATCH -o logs/dist_%A_%a.out
+#SBATCH -e logs/dist_%A_%a.err
 set -euo pipefail
-BASE=/projects/standard/hsiehph/sauer354/di/svbyeye
+: "${PROJECT:?set it to the project folder on the cluster}"
+BASE=$PROJECT/di/svbyeye
 MANIFEST=$BASE/inputs/manifest.tab
 INV=$BASE/inputs/inversions.tsv
 OUTROOT=$BASE/stageb

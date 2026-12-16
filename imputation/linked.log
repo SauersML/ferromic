@@ -119,13 +119,13 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:21] [INFO] [[PLS-BOUND] early-stop at iteration=4; returning tightened bound=4]
 [2025-12-04 20:28:21] [INFO] [[chr1-60775308-INV-5023] START: processing locus chr=chr1 start=60776841 end=60778677]
 [2025-12-04 20:28:21] [INFO] [[chr1-81642914-INV-66617] START: processing locus chr=chr1 start=81650508 end=81707447]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:21] [INFO] [[chr1-25338356-INV-24067] EVAL fold 2/5: n_train_real=33 n_test=8 best_ncomp=1 r2=0.0000 rmse=1.1663 dummy_rmse=0.1304]
 [2025-12-04 20:28:21] [INFO] [[PLS-BOUND] start: n=73, p=8, requested_max=72]
@@ -138,9 +138,9 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:21] [INFO] [[chr1-81642914-INV-66617] START: modeling begins (n_samples=41, n_snps=508)]
 [2025-12-04 20:28:21] [INFO] [[PLS-BOUND] start: n=1276, p=272, requested_max=100]
 [2025-12-04 20:28:21] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=272]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 7. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 7. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 7. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 7. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:21] [INFO] [[chr1-25338356-INV-24067] EVAL fold 3/5: n_train_real=33 n_test=8 best_ncomp=1 r2=0.0000 rmse=1.4480 dummy_rmse=0.0959]
 [2025-12-04 20:28:21] [INFO] [[chr1-108311808-INV-57118] START: processing locus chr=chr1 start=108310642 end=108383736]
@@ -156,19 +156,19 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:21] [INFO] [[PLS-BOUND] cap after rank=50]
 [2025-12-04 20:28:21] [INFO] [[PLS-BOUND] requested_max clipped to bound=50]
 [2025-12-04 20:28:21] [INFO] [[chr1-108311808-INV-57118] START: modeling begins (n_samples=40, n_snps=61)]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:21] [INFO] [[PLS-BOUND] start: n=86, p=61, requested_max=85]
 [2025-12-04 20:28:21] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=61]
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] numeric matrix rank=10]
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] cap after rank=10]
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] requested_max clipped to bound=10]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 4. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 4. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 9. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:22] [INFO] [[chr1-81642914-INV-66617] EVAL fold 1/5: skipped (train lacks >=2 classes).]
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] early-stop at iteration=9; returning tightened bound=9]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 49. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:22] [INFO] [[chr1-25338356-INV-24067] EVAL fold 4/5: n_train_real=33 n_test=8 best_ncomp=1 r2=0.0000 rmse=1.2249 dummy_rmse=0.1207]
@@ -183,10 +183,10 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] early-stop at iteration=7; returning tightened bound=7]
 [2025-12-04 20:28:22] [INFO] [[chr1-120299059-INV-301908] START: processing locus chr=chr1 start=120299058 end=120600965]
 [2025-12-04 20:28:22] [WARNING] [[chr1-120299059-INV-301908] SKIPPING: No suitable SNPs from the whitelist were found in the region.]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 6. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 6. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:22] [INFO] [[chr1-120299059-INV-301908] COMPLETE: SKIPPED (No suitable SNPs from the whitelist were found in the region.)]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 6. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 6. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:22] [INFO] [[chr1-25338356-INV-24067] EVAL fold 5/5: n_train_real=33 n_test=8 best_ncomp=1 r2=0.0000 rmse=1.1313 dummy_rmse=0.1077]
 [2025-12-04 20:28:22] [INFO] [[chr1-25338356-INV-24067] EVAL summary (pooled over outer folds): unbiased_r2=0.0000 pooled_rmse=1.2487 p_wilcoxon=1 (PLS vs Dummy)]
@@ -319,9 +319,9 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] requested_max clipped to bound=5]
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 4. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] early-stop at iteration=4; returning tightened bound=4]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   fold_corr, _ = pearsonr(y_test, y_pred_pls_fold)
 [2025-12-04 20:28:22] [INFO] [[chr1-248517894-INV-12881] START: modeling begins (n_samples=40, n_snps=46)]
 [2025-12-04 20:28:22] [INFO] [[PLS-BOUND] numeric matrix rank=45]
@@ -808,7 +808,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] start: n=1228, p=363, requested_max=100]
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=363]
 [2025-12-04 20:28:23] [INFO] [[chr12-75713181-INV-18615] START: processing locus chr=chr12 start=75713180 end=75731794]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 4. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 4. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:23] [INFO] [[chr11-89920625-INV-3224] EVAL fold 2/5: n_train_real=33 n_test=7 best_ncomp=3 r2=0.0000 rmse=0.6782 dummy_rmse=0.6426]
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] start: n=48, p=7, requested_max=47]
@@ -824,7 +824,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:23] [INFO] [[chr12-131333944-INV-289865] START: processing locus chr=chr12 start=131333943 end=131623807]
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] requested_max clipped to bound=48]
 [2025-12-04 20:28:23] [INFO] [[chr12-75713181-INV-18615] START: modeling begins (n_samples=41, n_snps=274)]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] numeric matrix rank=54]
 [2025-12-04 20:28:23] [INFO] [[chr11-89920625-INV-3224] EVAL fold 3/5: n_train_real=33 n_test=7 best_ncomp=1 r2=0.0434 rmse=0.6328 dummy_rmse=0.6504]
@@ -886,11 +886,11 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:23] [INFO] [[chr12-131333944-INV-289865] START: modeling begins (n_samples=41, n_snps=805)]
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] start: n=1832, p=274, requested_max=100]
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=274]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] start: n=1279, p=169, requested_max=100]
 [2025-12-04 20:28:23] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=169]
-/home/hsiehph/sauer354/di/ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   fold_corr, _ = pearsonr(y_test, y_pred_pls_fold)
 [2025-12-04 20:28:23] [INFO] [[chr11-48880392-INV-19590] EVAL fold 2/5: n_train_real=33 n_test=8 best_ncomp=4 r2=0.0011 rmse=0.7531 dummy_rmse=0.7457]
 [2025-12-04 20:28:23] [INFO] [[chr13-48199211-INV-7451] START: modeling begins (n_samples=41, n_snps=217)]
@@ -1003,7 +1003,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] requested_max clipped to bound=35]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 40. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] early-stop at iteration=40; returning tightened bound=40]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 14. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 14. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 34. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] early-stop at iteration=34; returning tightened bound=34]
@@ -1207,7 +1207,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[chr15-32475961-INV-97199] START: processing locus chr=chr15 start=32477828 end=32571283]
 [2025-12-04 20:28:24] [WARNING] [[chr15-32475961-INV-97199] SKIPPING: No suitable SNPs from the whitelist were found in the region.]
 [2025-12-04 20:28:24] [INFO] [[chr15-32475961-INV-97199] COMPLETE: SKIPPED (No suitable SNPs from the whitelist were found in the region.)]
-/home/hsiehph/sauer354/di/ferromic/t.py:466: NearConstantInputWarning: An input array is nearly constant; the computed correlation coefficient may be inaccurate.
+ferromic/t.py:466: NearConstantInputWarning: An input array is nearly constant; the computed correlation coefficient may be inaccurate.
   fold_corr, _ = pearsonr(y_test, y_pred_pls_fold)
 [2025-12-04 20:28:24] [INFO] [[chr15-23295577-INV-22616] EVAL fold 1/5: n_train_real=27 n_test=6 best_ncomp=4 r2=0.3556 rmse=0.4444 dummy_rmse=0.5985]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] start: n=55, p=42, requested_max=54]
@@ -1220,7 +1220,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[chr15-22701128-INV-512754] EVAL fold 1/5: skipped (train lacks >=2 classes).]
 [2025-12-04 20:28:24] [INFO] [[chr13-52310303-INV-10653] SUCCESS: saved model -> final_imputation_models/chr13-52310303-INV-10653.model.joblib | unbiased_r2=0.0026 unbiased_rmse=1.2007 best_ncomp=17 snps=155]
 [2025-12-04 20:28:24] [INFO] [[chr13-52310303-INV-10653] COMPLETE: SUCCESS]
-/home/hsiehph/sauer354/di/ferromic/t.py:466: NearConstantInputWarning: An input array is nearly constant; the computed correlation coefficient may be inaccurate.
+ferromic/t.py:466: NearConstantInputWarning: An input array is nearly constant; the computed correlation coefficient may be inaccurate.
   fold_corr, _ = pearsonr(y_test, y_pred_pls_fold)
 [2025-12-04 20:28:24] [INFO] [[chr15-82330919-INV-26880] START: processing locus chr=chr15 start=82330918 end=82357797]
 [2025-12-04 20:28:24] [INFO] [[chr15-23295577-INV-22616] EVAL fold 2/5: n_train_real=27 n_test=6 best_ncomp=6 r2=0.0417 rmse=0.6217 dummy_rmse=0.5704]
@@ -1274,7 +1274,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] requested_max clipped to bound=42]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] start: n=2213, p=796, requested_max=100]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=796]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 6. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 6. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 53. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] early-stop at iteration=53; returning tightened bound=53]
@@ -1318,15 +1318,15 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] early-stop at iteration=3; returning tightened bound=3]
 [2025-12-04 20:28:24] [INFO] [[chr11-66251212-INV-1252] EVAL fold 1/5: n_train_real=35 n_test=4 best_ncomp=32 r2=0.0281 rmse=0.8652 dummy_rmse=0.5330]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 3. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:24] [INFO] [[chr16-15384483-INV-891665] START: processing locus chr=chr16 start=15384482 end=16276146]
 [2025-12-04 20:28:24] [INFO] [[chr15-23295577-INV-22616] EVAL fold 5/5: n_train_real=27 n_test=6 best_ncomp=6 r2=0.1000 rmse=0.4720 dummy_rmse=0.6111]
 [2025-12-04 20:28:24] [INFO] [[chr16-15028481-INV-133352] EVAL fold 1/3: n_train_real=27 n_test=13 best_ncomp=4 r2=0.1396 rmse=0.6860 dummy_rmse=0.6356]
 [2025-12-04 20:28:24] [INFO] [[chr15-23295577-INV-22616] EVAL summary (pooled over outer folds): unbiased_r2=0.0281 pooled_rmse=0.5833 p_wilcoxon=0.245 (PLS vs Dummy)]
-/home/hsiehph/sauer354/di/ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   fold_corr, _ = pearsonr(y_test, y_pred_pls_fold)
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] start: n=39, p=6, requested_max=38]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=6]
@@ -1355,14 +1355,14 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] numeric matrix rank=42]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] cap after rank=42]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] requested_max clipped to bound=42]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:24] [INFO] [[chr15-30618104-INV-1535102] START: modeling begins (n_samples=41, n_snps=4143)]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 1. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 1. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 1. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 1. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:24] [INFO] [[chr16-14907776-INV-120705] EVAL fold 2/2: n_train_real=29 n_test=5 best_ncomp=1 r2=0.0000 rmse=0.8944 dummy_rmse=0.9076]
 [2025-12-04 20:28:24] [INFO] [[chr16-15028481-INV-133352] EVAL fold 2/3: n_train_real=28 n_test=12 best_ncomp=1 r2=0.1336 rmse=0.7116 dummy_rmse=0.6569]
@@ -1389,7 +1389,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] numeric matrix rank=43]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] cap after rank=43]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] requested_max clipped to bound=43]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 2. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:24] [INFO] [[chr16-15028481-INV-133352] EVAL fold 3/3: n_train_real=28 n_test=12 best_ncomp=2 r2=0.1412 rmse=0.6718 dummy_rmse=0.6544]
 [2025-12-04 20:28:24] [INFO] [[chr16-20506047-INV-15848] START: processing locus chr=chr16 start=20506046 end=20521893]
@@ -1412,7 +1412,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] cap after rank=2]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] requested_max clipped to bound=2]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] returning final bound=2]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 1. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 1. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:24] [INFO] [[chr15-23295577-INV-22616] SUCCESS: saved model -> final_imputation_models/chr15-23295577-INV-22616.model.joblib | unbiased_r2=0.0281 unbiased_rmse=0.5833 best_ncomp=4 snps=42]
 [2025-12-04 20:28:24] [INFO] [[chr15-23295577-INV-22616] COMPLETE: SUCCESS]
@@ -1426,13 +1426,13 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] cap after rank=1]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] requested_max clipped to bound=1]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] bound ≤ 1; returning 1]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:24] [INFO] [[chr16-20506047-INV-15848] EVAL fold 2/5: n_train_real=31 n_test=8 best_ncomp=1 r2=0.0000 rmse=1.0160 dummy_rmse=0.4124]
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] start: n=35, p=2, requested_max=34]
@@ -1444,7 +1444,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:24] [INFO] [[PLS-BOUND] early-stop at iteration=1; returning tightened bound=1]
 [2025-12-04 20:28:24] [INFO] [[chr16-15028481-INV-133352] SUCCESS: saved model -> final_imputation_models/chr16-15028481-INV-133352.model.joblib | unbiased_r2=0.1349 unbiased_rmse=0.6899 best_ncomp=5 snps=6]
 [2025-12-04 20:28:24] [INFO] [[chr16-15028481-INV-133352] COMPLETE: SUCCESS]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:25] [INFO] [[chr16-15384483-INV-891665] START: modeling begins (n_samples=41, n_snps=2017)]
 [2025-12-04 20:28:25] [INFO] [[chr16-20506047-INV-15848] EVAL fold 3/5: n_train_real=31 n_test=8 best_ncomp=1 r2=0.0000 rmse=0.8231 dummy_rmse=0.4124]
@@ -1454,13 +1454,13 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] cap after rank=1]
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] requested_max clipped to bound=1]
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] bound ≤ 1; returning 1]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:25] [INFO] [[chr16-20506047-INV-15848] EVAL fold 4/5: n_train_real=31 n_test=8 best_ncomp=1 r2=0.0000 rmse=0.8789 dummy_rmse=0.6960]
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] start: n=34, p=2, requested_max=33]
@@ -1471,17 +1471,17 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] bound ≤ 1; returning 1]
 [2025-12-04 20:28:25] [INFO] [[chr16-32364221-INV-164223] START: processing locus chr=chr16 start=32364220 end=32528442]
 [2025-12-04 20:28:25] [INFO] [[chr16-28471894-INV-165758] START: processing locus chr=chr16 start=28471892 end=28637651]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:25] [WARNING] [[chr16-32364221-INV-164223] SKIPPING: No suitable SNPs from the whitelist were found in the region.]
 [2025-12-04 20:28:25] [INFO] [[chr16-32364221-INV-164223] COMPLETE: SKIPPED (No suitable SNPs from the whitelist were found in the region.)]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 0. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   fold_corr, _ = pearsonr(y_test, y_pred_pls_fold)
 [2025-12-04 20:28:25] [INFO] [[chr16-20506047-INV-15848] EVAL fold 5/5: n_train_real=32 n_test=7 best_ncomp=1 r2=0.0000 rmse=0.8181 dummy_rmse=0.4240]
 [2025-12-04 20:28:25] [INFO] [[chr16-20506047-INV-15848] EVAL summary (pooled over outer folds): unbiased_r2=0.0897 pooled_rmse=0.8378 p_wilcoxon=0.983 (PLS vs Dummy)]
@@ -1493,7 +1493,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] requested_max clipped to bound=2]
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] returning final bound=2]
 [2025-12-04 20:28:25] [INFO] [[chr16-28471894-INV-165758] START: modeling begins (n_samples=41, n_snps=98)]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 1. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 1. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] start: n=690, p=98, requested_max=100]
 [2025-12-04 20:28:25] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=98]
@@ -1957,7 +1957,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:26] [INFO] [[chr3-195680867-INV-272256] START: processing locus chr=chr3 start=195692124 end=195956606]
 [2025-12-04 20:28:26] [INFO] [[chr2-97168745-INV-1492] START: processing locus chr=chr2 start=97168744 end=97170236]
 [2025-12-04 20:28:26] [INFO] [[chr10-55007454-INV-5370] EVAL fold 2/5: n_train_real=31 n_test=8 best_ncomp=19 r2=0.3998 rmse=0.7899 dummy_rmse=0.7409]
-/home/hsiehph/sauer354/di/ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+ferromic/t.py:466: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
   fold_corr, _ = pearsonr(y_test, y_pred_pls_fold)
 [2025-12-04 20:28:26] [INFO] [[chr16-28709345-INV-67143] EVAL fold 5/5: n_train_real=33 n_test=3 best_ncomp=9 r2=0.0000 rmse=0.4855 dummy_rmse=0.4750]
 [2025-12-04 20:28:26] [INFO] [[chr16-28709345-INV-67143] EVAL summary (pooled over outer folds): unbiased_r2=0.0069 pooled_rmse=0.7732 p_wilcoxon=0.894 (PLS vs Dummy)]
@@ -2147,7 +2147,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:26] [INFO] [[chr2-130138213-INV-1392323] START: processing locus chr=chr2 start=130138212 end=131530534]
 [2025-12-04 20:28:26] [INFO] [[chr4-87925789-INV-11799] START: modeling begins (n_samples=41, n_snps=275)]
 [2025-12-04 20:28:26] [INFO] [[chr1-197787661-INV-1197] EVAL fold 3/5: n_train_real=35 n_test=5 best_ncomp=18 r2=0.0220 rmse=1.1554 dummy_rmse=0.4190]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 40. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 40. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:26] [INFO] [[chr14-34540582-INV-21874] EVAL fold 3/5: n_train_real=33 n_test=8 best_ncomp=14 r2=0.2276 rmse=0.8555 dummy_rmse=0.7171]
 [2025-12-04 20:28:26] [INFO] [[chr17-18677352-INV-146444] EVAL fold 3/5: n_train_real=32 n_test=8 best_ncomp=11 r2=0.0000 rmse=1.0414 dummy_rmse=0.0448]
@@ -2167,7 +2167,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] numeric matrix rank=35]
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] cap after rank=35]
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] requested_max clipped to bound=35]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 40. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 40. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 27. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] early-stop at iteration=27; returning tightened bound=27]
@@ -2181,7 +2181,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] numeric matrix rank=39]
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] cap after rank=39]
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] requested_max clipped to bound=39]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 40. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 40. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 37. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:26] [INFO] [[PLS-BOUND] early-stop at iteration=37; returning tightened bound=37]
@@ -2618,9 +2618,9 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:27] [INFO] [[chr22-21201772-INV-78695] COMPLETE: SKIPPED (No suitable SNPs from the whitelist were found in the region.)]
 [2025-12-04 20:28:27] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 39. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:27] [INFO] [[PLS-BOUND] early-stop at iteration=39; returning tightened bound=39]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:27] [INFO] [[chr6-26736773-INV-2849] START: modeling begins (n_samples=40, n_snps=10)]
 [2025-12-04 20:28:27] [INFO] [[PLS-BOUND] start: n=104, p=10, requested_max=100]
@@ -2633,7 +2633,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:27] [INFO] [[PLS-BOUND] numeric matrix rank=46]
 [2025-12-04 20:28:27] [INFO] [[PLS-BOUND] cap after rank=46]
 [2025-12-04 20:28:27] [INFO] [[PLS-BOUND] requested_max clipped to bound=46]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:27] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 54. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:27] [INFO] [[PLS-BOUND] early-stop at iteration=54; returning tightened bound=54]
@@ -2699,14 +2699,14 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] start: n=771, p=273, requested_max=100]
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=273]
 [2025-12-04 20:28:28] [INFO] [[chr6-123106042-INV-3793] START: processing locus chr=chr6 start=123106049 end=123109821]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 43. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 43. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] numeric matrix rank=61]
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] cap after rank=61]
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] requested_max clipped to bound=61]
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] start: n=805, p=233, requested_max=100]
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=233]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 43. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 43. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] numeric matrix rank=38]
 [2025-12-04 20:28:28] [INFO] [[PLS-BOUND] cap after rank=38]
@@ -3494,14 +3494,14 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:31] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 53. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:31] [INFO] [[PLS-BOUND] early-stop at iteration=53; returning tightened bound=53]
 [2025-12-04 20:28:31] [INFO] [[chr1-227492704-INV-15726] EVAL fold 5/5: n_train_real=33 n_test=7 best_ncomp=8 r2=0.0423 rmse=0.8041 dummy_rmse=0.4594]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:31] [INFO] [[chr1-227492704-INV-15726] EVAL summary (pooled over outer folds): unbiased_r2=0.0045 pooled_rmse=0.8987 p_wilcoxon=0.989 (PLS vs Dummy)]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:31] [INFO] [[PLS-BOUND] start: n=1703, p=284, requested_max=100]
 [2025-12-04 20:28:31] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=284]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 35. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:31] [INFO] [[chr5-17580906-INV-11540] EVAL fold 5/5: n_train_real=38 n_test=1 best_ncomp=15 r2=0.0000 rmse=0.4321 dummy_rmse=0.6205]
 [2025-12-04 20:28:31] [INFO] [[PLS-BOUND] start: n=1467, p=169, requested_max=100]
@@ -4071,7 +4071,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] early-stop at iteration=39; returning tightened bound=39]
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] start: n=905, p=324, requested_max=100]
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=324]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 42. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 42. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] numeric matrix rank=42]
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] cap after rank=42]
@@ -4090,7 +4090,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:33] [INFO] [[chr9-113105213-INV-14149] START: modeling begins (n_samples=40, n_snps=134)]
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 41. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] early-stop at iteration=41; returning tightened bound=41]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 42. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 42. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] start: n=980, p=134, requested_max=100]
 [2025-12-04 20:28:33] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=134]
@@ -4337,7 +4337,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:35] [INFO] [[PLS-BOUND] early-stop at iteration=51; returning tightened bound=51]
 [2025-12-04 20:28:35] [INFO] [[PLS-BOUND] start: n=809, p=252, requested_max=100]
 [2025-12-04 20:28:35] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=252]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 50. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 50. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:35] [INFO] [[PLS-BOUND] numeric matrix rank=39]
 [2025-12-04 20:28:35] [INFO] [[PLS-BOUND] cap after rank=39]
@@ -4346,7 +4346,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:35] [INFO] [[PLS-BOUND] early-stop at iteration=55; returning tightened bound=55]
 [2025-12-04 20:28:35] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 38. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:28:35] [INFO] [[PLS-BOUND] early-stop at iteration=38; returning tightened bound=38]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 50. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 50. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:35] [INFO] [[chr5-181095856-INV-7651] EVAL fold 2/2: n_train_real=26 n_test=14 best_ncomp=41 r2=0.1868 rmse=1.1966 dummy_rmse=0.6315]
 [2025-12-04 20:28:35] [INFO] [[chrX-52880292-INV-93962] START: processing locus chr=chrX start=52921572 end=52934581]
@@ -5618,7 +5618,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:28:48] [INFO] [[PLS-BOUND] early-stop at iteration=55; returning tightened bound=55]
 [2025-12-04 20:28:48] [INFO] [[chr20-24397727-INV-8419] EVAL fold 5/5: n_train_real=33 n_test=8 best_ncomp=53 r2=0.0000 rmse=0.3680 dummy_rmse=0.0390]
 [2025-12-04 20:28:48] [INFO] [[chr20-24397727-INV-8419] EVAL summary (pooled over outer folds): unbiased_r2=0.0000 pooled_rmse=0.4107 p_wilcoxon=0.953 (PLS vs Dummy)]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 54. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 54. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:28:48] [INFO] [[PLS-BOUND] start: n=2145, p=282, requested_max=100]
 [2025-12-04 20:28:48] [INFO] [[PLS-BOUND] dimensional cap min(n,p)=282]
@@ -6774,11 +6774,11 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:29:36] [INFO] [[chr5-112179912-INV-56689] COMPLETE: SUCCESS]
 [2025-12-04 20:29:37] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 81. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:29:37] [INFO] [[PLS-BOUND] early-stop at iteration=81; returning tightened bound=81]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 72. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 72. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 72. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 72. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 72. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 72. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:29:37] [INFO] [[chr1-91666258-INV-840] EVAL fold 3/3: n_train_real=40 n_test=1 best_ncomp=39 r2=0.0000 rmse=0.1480 dummy_rmse=0.8176]
 [2025-12-04 20:29:37] [INFO] [[chr1-91666258-INV-840] EVAL summary (pooled over outer folds): unbiased_r2=0.1318 pooled_rmse=0.6759 p_wilcoxon=0.375 (PLS vs Dummy)]
@@ -7266,11 +7266,11 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:34:03] [INFO] [[chr17-16823491-INV-1560701] COMPLETE: SUCCESS]
 [2025-12-04 20:34:26] [INFO] [[chr2-108527822-INV-1205216] SUCCESS: saved model -> final_imputation_models/chr2-108527822-INV-1205216.model.joblib | unbiased_r2=0.0003 unbiased_rmse=0.2400 best_ncomp=74 snps=2898]
 [2025-12-04 20:34:26] [INFO] [[chr2-108527822-INV-1205216] COMPLETE: SUCCESS]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 81. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 81. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 81. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 81. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 80. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 80. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:35:20] [INFO] [[chr15-30618104-INV-1535102] SUCCESS: saved model -> final_imputation_models/chr15-30618104-INV-1535102.model.joblib | unbiased_r2=0.4031 unbiased_rmse=0.6175 best_ncomp=61 snps=4143]
 [2025-12-04 20:35:20] [INFO] [[chr15-30618104-INV-1535102] COMPLETE: SUCCESS]
@@ -7286,9 +7286,9 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:36:06] [INFO] [[PLS-BOUND] early-stop at iteration=65; returning tightened bound=65]
 [2025-12-04 20:36:06] [INFO] [[chr16-15384483-INV-891665] SUCCESS: saved model -> final_imputation_models/chr16-15384483-INV-891665.model.joblib | unbiased_r2=0.0000 unbiased_rmse=0.2569 best_ncomp=72 snps=2017]
 [2025-12-04 20:36:06] [INFO] [[chr16-15384483-INV-891665] COMPLETE: SUCCESS]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:36:25] [INFO] [[chr15-23345460-INV-5044410] EVAL fold 2/5: n_train_real=33 n_test=8 best_ncomp=52 r2=0.0000 rmse=0.3026 dummy_rmse=0.0316]
 [2025-12-04 20:36:27] [INFO] [[PLS-BOUND] start: n=2213, p=13587, requested_max=100]
@@ -7333,9 +7333,9 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:42:28] [INFO] [[PLS-BOUND] requested_max clipped to bound=66]
 [2025-12-04 20:42:33] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:42:33] [INFO] [[PLS-BOUND] early-stop at iteration=65; returning tightened bound=65]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 63. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 63. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 63. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 63. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:44:39] [INFO] [[chr16-16721274-INV-1352270] SUCCESS: saved model -> final_imputation_models/chr16-16721274-INV-1352270.model.joblib | unbiased_r2=0.4021 unbiased_rmse=0.3208 best_ncomp=65 snps=3897]
 [2025-12-04 20:44:39] [INFO] [[chr16-16721274-INV-1352270] COMPLETE: SUCCESS]
@@ -7370,11 +7370,11 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:50:54] [INFO] [[PLS-BOUND] requested_max clipped to bound=66]
 [2025-12-04 20:50:59] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-04 20:50:59] [INFO] [[PLS-BOUND] early-stop at iteration=65; returning tightened bound=65]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 20:54:25] [INFO] [[chr15-23345460-INV-5044410] EVAL fold 5/5: n_train_real=33 n_test=8 best_ncomp=56 r2=0.0000 rmse=0.3382 dummy_rmse=0.0316]
 [2025-12-04 20:54:25] [INFO] [[chr15-23345460-INV-5044410] EVAL summary (pooled over outer folds): unbiased_r2=0.0000 pooled_rmse=0.3112 p_wilcoxon=1 (PLS vs Dummy)]
@@ -7392,7 +7392,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 20:56:55] [INFO] [[PLS-BOUND] cap after rank=82]
 [2025-12-04 20:56:55] [INFO] [[PLS-BOUND] requested_max clipped to bound=82]
 [2025-12-04 20:57:05] [INFO] [[PLS-BOUND] returning final bound=82]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 21:01:36] [INFO] [[chr2-87987172-INV-23268233] EVAL fold 3/5: n_train_real=33 n_test=8 best_ncomp=52 r2=0.0000 rmse=0.1972 dummy_rmse=0.0316]
 [2025-12-04 21:01:41] [INFO] [[PLS-BOUND] start: n=2213, p=35465, requested_max=100]
@@ -7405,7 +7405,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2957
 [2025-12-04 21:08:32] [INFO] [[chr15-23345460-INV-5044410] COMPLETE: FAILED (Analysis Error: OSError: [Errno 107] Transport endpoint is not connected: '/usr/local/lib/python3.10/dist-packages/zstandard/__init__.py')]
 [2025-12-04 21:11:20] [INFO] [[chr8-7301025-INV-5297356] SUCCESS: saved model -> final_imputation_models/chr8-7301025-INV-5297356.model.joblib | unbiased_r2=0.7897 unbiased_rmse=0.4496 best_ncomp=55 snps=13801]
 [2025-12-04 21:11:20] [INFO] [[chr8-7301025-INV-5297356] COMPLETE: SUCCESS]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-04 21:18:57] [INFO] [[chr2-87987172-INV-23268233] EVAL fold 4/5: n_train_real=33 n_test=8 best_ncomp=65 r2=0.0000 rmse=0.2199 dummy_rmse=0.0316]
 [2025-12-04 21:19:01] [INFO] [[PLS-BOUND] start: n=2213, p=35465, requested_max=100]
@@ -8471,9 +8471,9 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2329
 [2025-12-05 00:03:22] [INFO] [[PLS-BOUND] cap after rank=64]
 [2025-12-05 00:03:22] [INFO] [[PLS-BOUND] requested_max clipped to bound=64]
 [2025-12-05 00:03:34] [INFO] [[PLS-BOUND] returning final bound=64]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-05 00:09:18] [INFO] [[chr15-23345460-INV-5044410] EVAL fold 2/5: n_train_real=33 n_test=8 best_ncomp=52 r2=0.0000 rmse=0.3026 dummy_rmse=0.0316]
 [2025-12-05 00:09:20] [INFO] [[PLS-BOUND] start: n=2213, p=13587, requested_max=100]
@@ -8491,9 +8491,9 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2329
 [2025-12-05 00:15:25] [INFO] [[PLS-BOUND] requested_max clipped to bound=66]
 [2025-12-05 00:15:30] [INFO] [[PLS-BOUND] captured warning during probe-fit: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.]
 [2025-12-05 00:15:30] [INFO] [[PLS-BOUND] early-stop at iteration=65; returning tightened bound=65]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 63. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 63. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 63. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 63. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-05 00:17:26] [INFO] [[chr2-87987172-INV-23268233] EVAL fold 1/5: n_train_real=32 n_test=9 best_ncomp=61 r2=0.0000 rmse=0.2409 dummy_rmse=0.0327]
 [2025-12-05 00:17:30] [INFO] [[chr2-87987172-INV-23268233] EVAL fold 2/5: skipped (train lacks >=2 classes).]
@@ -8510,11 +8510,11 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2329
 [2025-12-05 00:21:28] [INFO] [[PLS-BOUND] cap after rank=66]
 [2025-12-05 00:21:28] [INFO] [[PLS-BOUND] requested_max clipped to bound=66]
 [2025-12-05 00:21:33] [INFO] [[PLS-BOUND] returning final bound=66]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-05 00:27:34] [INFO] [[chr15-23345460-INV-5044410] EVAL fold 5/5: n_train_real=33 n_test=8 best_ncomp=56 r2=0.0000 rmse=0.3382 dummy_rmse=0.0316]
 [2025-12-05 00:27:34] [INFO] [[chr15-23345460-INV-5044410] EVAL summary (pooled over outer folds): unbiased_r2=0.0000 pooled_rmse=0.3112 p_wilcoxon=1 (PLS vs Dummy)]
@@ -8524,7 +8524,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2329
 [2025-12-05 00:27:51] [INFO] [[PLS-BOUND] cap after rank=82]
 [2025-12-05 00:27:51] [INFO] [[PLS-BOUND] requested_max clipped to bound=82]
 [2025-12-05 00:28:00] [INFO] [[PLS-BOUND] returning final bound=82]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-05 00:33:37] [INFO] [[chr2-87987172-INV-23268233] EVAL fold 3/5: n_train_real=33 n_test=8 best_ncomp=52 r2=0.0000 rmse=0.1972 dummy_rmse=0.0316]
 [2025-12-05 00:33:41] [INFO] [[PLS-BOUND] start: n=2213, p=35465, requested_max=100]
@@ -8535,7 +8535,7 @@ Processing Loci: 100%|██████████| 225/225 [00:00<00:00, 2329
 [2025-12-05 00:34:07] [INFO] [[PLS-BOUND] returning final bound=66]
 [2025-12-05 00:41:51] [INFO] [[chr15-23345460-INV-5044410] SUCCESS: saved model -> final_imputation_models/chr15-23345460-INV-5044410.model.joblib | unbiased_r2=0.0000 unbiased_rmse=0.3112 best_ncomp=53 snps=13587]
 [2025-12-05 00:41:51] [INFO] [[chr15-23345460-INV-5044410] COMPLETE: SUCCESS]
-/home/hsiehph/sauer354/di/ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
+ferromic/pls_patch.py:338: ConvergenceWarning: x_scores are null at iteration 65. The algorithm may have stopped before reaching the desired number of components.
   warnings.warn(
 [2025-12-05 00:50:17] [INFO] [[chr2-87987172-INV-23268233] EVAL fold 4/5: n_train_real=33 n_test=8 best_ncomp=65 r2=0.0000 rmse=0.2199 dummy_rmse=0.0316]
 [2025-12-05 00:50:22] [INFO] [[PLS-BOUND] start: n=2213, p=35465, requested_max=100]

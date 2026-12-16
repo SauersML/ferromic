@@ -4,14 +4,15 @@
 #SBATCH --cpus-per-task=12
 #SBATCH --mem=120G
 #SBATCH --partition=msismall
-#SBATCH -o /projects/standard/hsiehph/sauer354/di/svbyeye/logs/align_%A_%a.out
-#SBATCH -e /projects/standard/hsiehph/sauer354/di/svbyeye/logs/align_%A_%a.err
+#SBATCH -o logs/align_%A_%a.out
+#SBATCH -e logs/align_%A_%a.err
 set -euo pipefail
+: "${PROJECT:?set it to the project folder on the cluster}"
 module load minimap2/2.30
 module load samtools/1.21
-MANIFEST=/projects/standard/hsiehph/sauer354/di/svbyeye/inputs/manifest.tab
-IDX=/projects/standard/hsiehph/sauer354/di/svbyeye/ref/hg38.asm20.mmi
-OUTDIR=/projects/standard/hsiehph/sauer354/di/svbyeye/paf
+MANIFEST=$PROJECT/di/svbyeye/inputs/manifest.tab
+IDX=$PROJECT/di/svbyeye/ref/hg38.asm20.mmi
+OUTDIR=$PROJECT/di/svbyeye/paf
 mkdir -p "$OUTDIR"
 # pick the SLURM_ARRAY_TASK_ID-th data line (1-based, skip header)
 line=$(sed -n "$((SLURM_ARRAY_TASK_ID+1))p" "$MANIFEST")

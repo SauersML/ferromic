@@ -5,12 +5,14 @@
 # rendered through render_chimp_consensus.py (the bundle that CI consumes) and
 # the remaining loci through the same renderer for the orientation ledger.
 set -euo pipefail
-D=/projects/standard/hsiehph/sauer354/chimp-t2t-20260909
+: "${PROJECT:?set it to the project folder on the cluster}"
+: "${LAB_SHARED:?set it to the folder with the shared conda environments and pipelines}"
+D=$PROJECT/chimp-t2t-20260909
 cd "$D"
-R=/projects/standard/hsiehph/shared/conda_shared/envs/svbyeye_pipeline/bin/Rscript
-HG=/projects/standard/hsiehph/shared/DIR_homes/caffe029/hg38.no_alt.fa
+R=$LAB_SHARED/conda_shared/envs/svbyeye_pipeline/bin/Rscript
+HG=${HG38_FA:?set it to the GRCh38 reference without alternate contigs}
 # The node python is 3.6; the render helpers need 3.9+.
-PY=/projects/standard/hsiehph/sauer354/.venvs/demesdraw_cli/bin/python
+PY=$PROJECT/.venvs/demesdraw_cli/bin/python
 until grep -q PREP_DONE logs/prep_full.log; do sleep 30; done
 module load minimap2/2.30 samtools/1.21
 # 1. windows for all 292 ledger loci (clipped to chromosome length); reused when already built

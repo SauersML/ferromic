@@ -4,10 +4,11 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --partition=msismall
-#SBATCH -o /projects/standard/hsiehph/sauer354/di/svbyeye/logs/finalize_%j.out
-#SBATCH -e /projects/standard/hsiehph/sauer354/di/svbyeye/logs/finalize_%j.err
+#SBATCH -o logs/finalize_%j.out
+#SBATCH -e logs/finalize_%j.err
 set -uo pipefail
-BASE=/projects/standard/hsiehph/sauer354/di/svbyeye
+: "${PROJECT:?set it to the project folder on the cluster}"
+BASE=$PROJECT/di/svbyeye
 mkdir -p $BASE/qc $BASE/results
 echo "=== orientation QC ==="
 python3 $BASE/bin/orient_qc.py $BASE/inputs/inversions.tsv $BASE/stageb $BASE/qc/orientation_qc.tsv

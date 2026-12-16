@@ -1,7 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=fig2a-repolarized
 #SBATCH --partition=msismall
-#SBATCH --account=hsiehph
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1

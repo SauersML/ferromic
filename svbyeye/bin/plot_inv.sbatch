@@ -4,11 +4,13 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --partition=msismall
-#SBATCH -o /projects/standard/hsiehph/sauer354/di/svbyeye/logs/plot_%A_%a.out
-#SBATCH -e /projects/standard/hsiehph/sauer354/di/svbyeye/logs/plot_%A_%a.err
+#SBATCH -o logs/plot_%A_%a.out
+#SBATCH -e logs/plot_%A_%a.err
 set -euo pipefail
-BASE=/projects/standard/hsiehph/sauer354/di/svbyeye
-RS=/projects/standard/hsiehph/shared/conda_shared/envs/svbyeye_pipeline/bin/Rscript
+: "${PROJECT:?set it to the project folder on the cluster}"
+: "${LAB_SHARED:?set it to the folder with the shared conda environments and pipelines}"
+BASE=$PROJECT/di/svbyeye
+RS=$LAB_SHARED/conda_shared/envs/svbyeye_pipeline/bin/Rscript
 INV=$BASE/inputs/inversions.tsv
 row=$(sed -n "$((SLURM_ARRAY_TASK_ID+1))p" "$INV")
 IFS=$'\t' read -r inv_id chrom start end size af recur disease wstart wend flank <<< "$row"

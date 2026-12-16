@@ -1,6 +1,5 @@
 #!/bin/bash -l
 #SBATCH --job-name=refsim-setup
-#SBATCH --account=hsiehph
 #SBATCH --partition=sioux
 #SBATCH --nodes=1
 #SBATCH --ntasks=1

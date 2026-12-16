@@ -5,7 +5,7 @@
 #SBATCH --mem=16g
 #SBATCH --cpus-per-task=1
 #SBATCH --partition=msismall
-#SBATCH --output=/projects/standard/hsiehph/sauer354/svbyeye-consensus-93/replot/logs/replot_%A_%a.out
+#SBATCH --output=logs/replot_%A_%a.out
 
 # One array task per consensus locus: render the panTro6-vs-GRCh38 page from the
 # per-locus slice of the combined alignment. No realignment; the combined PAF is
@@ -13,9 +13,9 @@
 
 set -euo pipefail
 
-E=${SVBYEYE_DIR:-/projects/standard/hsiehph/sauer354/svbyeye-consensus-93}
+E=${SVBYEYE_DIR:?set it to the folder of the consensus-93 bundle}
 W=$E/replot
-R=${SVBYEYE_RSCRIPT:-/projects/standard/hsiehph/shared/conda_shared/envs/svbyeye_pipeline/bin/Rscript}
+R=${SVBYEYE_RSCRIPT:?set it to an Rscript that has SVbyEye}
 
 # The manifest is CRLF; a trailing carriage return in the label reaches the plot
 # title as a line break.

@@ -4,13 +4,16 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --partition=msismall
-#SBATCH -o /projects/standard/hsiehph/sauer354/di/pav_run/pav_dry_%j.out
-#SBATCH -e /projects/standard/hsiehph/sauer354/di/pav_run/pav_dry_%j.err
+#SBATCH -o pav_dry_%j.out
+#SBATCH -e pav_dry_%j.err
 set -uo pipefail
-PAV=/projects/standard/hsiehph/shared/software/pipelines/pav
-ENV=/projects/standard/hsiehph/shared/conda_shared/envs/pav5
+: "${PROJECT:?set it to the project folder on the cluster}"
+: "${LAB_SHARED:?set it to the folder with the shared conda environments and pipelines}"
+PAV=$LAB_SHARED/software/pipelines/pav
+ENV=$LAB_SHARED/conda_shared/envs/pav5
 export PATH="$ENV/bin:$PAV:$PATH"
-cd /projects/standard/hsiehph/sauer354/di/pav_run
+# config.json and assemblies.tsv there: pav_config.json and pav_assemblies.tsv after envsubst
+cd $PROJECT/di/pav_run
 echo "=== snakemake version ==="; $ENV/bin/snakemake --version
 echo "=== DRY RUN ==="
 $ENV/bin/snakemake -s $PAV/Snakefile --configfile config.json -n -p 2>&1 | tail -40

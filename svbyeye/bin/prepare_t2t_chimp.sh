@@ -2,7 +2,7 @@
 # Prepare the T2T chimpanzee assembly (mPanTro3 hap1, GCA_028858775.2) and the
 # 93 consensus GRCh38 windows for the SVbyEye alignments.
 #
-# Inputs fetched once on the MSI login node (compute nodes have no internet):
+# Inputs fetched once on the login node (compute nodes have no internet):
 #   curl -LO https://hgdownload.soe.ucsc.edu/hubs/GCA/028/858/775/GCA_028858775.2/GCA_028858775.2.2bit
 #   curl -LO https://hgdownload.soe.ucsc.edu/hubs/GCA/028/858/775/GCA_028858775.2/GCA_028858775.2.chromAlias.txt
 #   curl -LO https://hgdownload.soe.ucsc.edu/admin/exe/linux.x86_64/twoBitToFa
@@ -11,7 +11,8 @@
 # what the plots label. manifest.clean.tsv is the manifest from the published
 # consensus-93 bundle.
 set -euo pipefail
-D=/projects/standard/hsiehph/sauer354/chimp-t2t-20260909
+: "${PROJECT:?set it to the project folder on the cluster}"
+D=$PROJECT/chimp-t2t-20260909
 cd "$D"
 module load samtools/1.21
 test -s ref/chromAlias.txt
@@ -35,7 +36,7 @@ out.close()
 PY
 rm ref/mPanTro3.acc.fa
 samtools faidx ref/mPanTro3.fa
-HG=/projects/standard/hsiehph/shared/DIR_homes/caffe029/hg38.no_alt.fa
+HG=${HG38_FA:?set it to the GRCh38 reference without alternate contigs}
 : > win/consensus93.windows.fa
 tail -n +2 manifest.clean.tsv | while IFS=$'\t' read -r inv_id chrom inv_start inv_end ws we rec label; do
   samtools faidx --fai-idx ref/hg38.no_alt.fa.fai "$HG" "$chrom:$((ws+1))-$we" | sed "1s/.*/>$inv_id/" >> win/consensus93.windows.fa
