@@ -141,9 +141,7 @@ def load_and_match(output_csv: str, invinfo_tsv: str) -> pd.DataFrame:
     print(f"DEBUG: Found {len(expected_ids)} target inversions in inv_info (Consensus 0/1).")
 
     # 3. Prepare Output Data (Expand ±1 bp)
-    # output.csv is chimp-polarized on disk: 0_* == ANCESTRAL/direct, 1_* ==
-    # DERIVED/inverted. So pi_inverted is the derived-orientation diversity and
-    # logFC = log(pi_inverted/pi_direct) = log(derived/ancestral).
+    # output.csv is in GRCh38 orientation: 0_* == direct (reference), 1_* == inverted.
     df_small = df[["chr_std", "region_start", "region_end", "0_pi_filtered", "1_pi_filtered"]].rename(
         columns={"0_pi_filtered": "pi_direct", "1_pi_filtered": "pi_inverted"}
     ).copy()
@@ -338,31 +336,6 @@ def run_model_B(matched: pd.DataFrame, eps: float):
 # New output filename for Model C (used by the rewritten main)
 OUT_MODEL_C_TABLE = "modelC_effects.csv"
 
-def _parse_percent_to_prop(val) -> float:
-    """
-    Convert strings like '95%' to 0.95.
-    If already numeric in [0,1] or [0,100], normalize accordingly.
-    Non-parsable -> NaN.
-    """
-    if val is None:
-        return float("nan")
-    s = str(val).strip()
-    if s == "" or s.upper() == "NA":
-        return float("nan")
-    try:
-        if s.endswith("%"):
-            num = float(s[:-1].strip())
-            return num / 100.0
-        # already numeric?
-        x = float(s)
-        if 0.0 <= x <= 1.0:
-            return x
-        if 1.0 < x <= 100.0:
-            return x / 100.0
-        return float("nan")
-    except Exception:
-        return float("nan")
-
 _CI_LEAD_RE = re.compile(r"^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(?:\s|\[|$)", re.IGNORECASE)
 
 def _parse_ci_point(val) -> float:
@@ -384,16 +357,6 @@ def _parse_ci_point(val) -> float:
             return float("nan")
     try:
         return float(s)
-    except Exception:
-        return float("nan")
-
-def _to_float(val) -> float:
-    """Coerce to float; NA on failure."""
-    try:
-        x = float(val)
-        if np.isfinite(x):
-            return x
-        return float("nan")
     except Exception:
         return float("nan")
 
@@ -424,28 +387,6 @@ def _zscore_series(s: pd.Series) -> pd.Series:
         # If constant/degenerate, return zeros (kept so model stays stable but contributes nothing)
         return s.apply(lambda v: 0.0 if np.isfinite(v) else float("nan"))
     return (s - mu) / sd
-
-def _impute_by_recurrence_transformed(df: pd.DataFrame, col: str, rec_col: str = "Recurrence") -> Tuple[pd.Series, pd.Series]:
-    """
-    Impute transformed feature 'col' by Recurrence-class median.
-    Returns (imputed_series, missing_indicator)
-    """
-    miss = df[col].isna().astype(int)
-    # per-class medians in transformed scale
-    meds = df.groupby(rec_col)[col].median()
-    overall = np.nanmedian(df[col].to_numpy(float))
-    def fill_row(row):
-        if not np.isfinite(row[col]):
-            # class median
-            cm = meds.get(row[rec_col], np.nan)
-            if not np.isfinite(cm):
-                cm = overall
-            if not np.isfinite(cm):
-                cm = 0.0
-            return float(cm)
-        return float(row[col])
-    filled = df.apply(fill_row, axis=1).astype(float)
-    return filled, miss
 
 def _prepare_invinfo_covariates(invinfo_path: Optional[str]) -> pd.DataFrame:
     """
@@ -504,7 +445,7 @@ def run_model_C(matched: pd.DataFrame, invinfo_path: Optional[str], eps: float, 
     """
     MODEL C:
       - Outcome: logFC = log(pi_inverted+eps) - log(pi_direct+eps)
-      - Predictors: Recurrent + z-scored covariates from inv_properties.tsv (with missingness dummies)
+      - Predictors: Recurrent + z-scored covariates from inv_properties.tsv
       - SEs: HC3 robust
       - Reporting: rows for SE, RE, Interaction, plus each covariate (per +1 SD)
     Returns:
