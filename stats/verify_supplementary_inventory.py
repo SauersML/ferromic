@@ -63,10 +63,14 @@ def verify_inventory() -> None:
             "Original-to-final supplementary figure mapping is incorrect: "
             f"{ORIGINAL_FIGURE_TO_FINAL!r}."
         )
-    if len(FINAL_SUPPLEMENTARY_TABLE_ORDER) != 21:
-        raise RuntimeError("Workbook table inventory must be exactly S1-S21.")
-    if [table.number for table in SEPARATE_SUPPLEMENTARY_TABLES] != [22, 23]:
-        raise RuntimeError("Separately shipped tables must be exactly S22-S23.")
+    if len(FINAL_SUPPLEMENTARY_TABLE_ORDER) != 22:
+        raise RuntimeError("Workbook table inventory must be exactly S1-S22.")
+    if FINAL_SUPPLEMENTARY_TABLE_ORDER[21] != "Gene-conversion simulation sweep":
+        raise RuntimeError("Table S22 must be the gene-conversion simulation sweep.")
+    if SEPARATE_SUPPLEMENTARY_TABLES:
+        raise RuntimeError(
+            "Every supplementary table is in the workbook; no table ships separately."
+        )
     titles = list(FINAL_SUPPLEMENTARY_TABLE_ORDER) + [t.title for t in SEPARATE_SUPPLEMENTARY_TABLES]
     if len(titles) != len(set(titles)):
         raise RuntimeError("Supplementary table titles are not unique.")
@@ -101,8 +105,8 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     print(
-        "Verified final supplementary inventory: 23 figures and 23 tables "
-        "(S1-S21 in the workbook, S22-S23 as separate files); "
+        "Verified final supplementary inventory: 23 figures and 22 tables "
+        "(S1-S22, all in the workbook); "
         "original Figures S11 and S12 are replaced by the regenerated Figures S20 and S21."
     )
     return 0

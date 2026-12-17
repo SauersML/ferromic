@@ -17,6 +17,8 @@ public directory so the web site can link to it directly.
 from __future__ import annotations
 
 import argparse
+import importlib.util
+import json
 import math
 import sys
 import re
@@ -838,6 +840,51 @@ def _load_flux_sweep() -> pd.DataFrame:
     return df.sort_values(["scenario", "m_flux"], kind="mergesort").reset_index(drop=True)
 
 
+GENE_CONVERSION_DIR = REPO_ROOT / "simulations" / "gene_conversion"
+GENE_CONVERSION_SWEEP = "Gene-conversion simulation sweep"
+
+
+def _gene_conversion_builder():
+    """simulations/gene_conversion/make_table_s23.py, which lays out the table."""
+    path = GENE_CONVERSION_DIR / "make_table_s23.py"
+    spec = importlib.util.spec_from_file_location("make_table_s23", path)
+    if spec is None or spec.loader is None:
+        raise SupplementaryTablesError(f"Cannot load the gene-conversion table builder: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _gene_conversion_sweep_description() -> str:
+    """The table legend kept with the simulation, without its number and title."""
+    path = GENE_CONVERSION_DIR / "table_s23_legend.txt"
+    legend = path.read_text(encoding="utf-8").strip()
+    number = FINAL_SUPPLEMENTARY_TABLE_ORDER.index(GENE_CONVERSION_SWEEP) + 1
+    prefix = f"Table S{number}. {GENE_CONVERSION_SWEEP}. "
+    if not legend.startswith(prefix):
+        raise SupplementaryTablesError(
+            f"{path} must begin with {prefix!r}; it begins {legend[:len(prefix)]!r}."
+        )
+    return legend[len(prefix):]
+
+
+def _load_gene_conversion_sweep() -> pd.DataFrame:
+    """Gene-conversion sweep cells, laid out by the simulation's own table builder.
+
+    The cells are the committed table_s23_cells.json; that they recompute from
+    gc_rows.csv.gz is checked by simulations/gene_conversion/tests/test_table.py.
+    """
+    rows = json.loads((GENE_CONVERSION_DIR / "table_s23_cells.json").read_text(encoding="utf-8"))
+    table = _gene_conversion_builder().frame(rows)
+    last = tuple(table.iloc[-1, :2]) if len(table) else ()
+    if table.shape != (16, 7) or last != ("all four ages", "all three rates"):
+        raise SupplementaryTablesError(
+            "Gene-conversion sweep must have 16 rows (12 age-by-recombination rows, "
+            f"3 pooled over ages, 1 pooled over all) and 7 columns; observed {table.shape}."
+        )
+    return table
+
+
 CODING_DIVERSITY_COLUMN_DEFS = {
     "chr": "Chromosome.",
     "region_start": "Inversion start coordinate (GRCh38).",
@@ -1125,6 +1172,7 @@ EXPECTED_SUPPLEMENTARY_DATA_ROWS = (
     234,   # S19 Within-ancestry PC PheWAS
     112,   # S20 Phenotype categories
     1_097, # S21 17q21 tagging-SNP PheWAS
+    16,    # S22 Gene-conversion simulation sweep
 )
 
 
@@ -2502,6 +2550,17 @@ def build_workbook(output_path: Path) -> None:
         )
     )
 
+    register(
+        SheetInfo(
+            name=GENE_CONVERSION_SWEEP,
+            description=_gene_conversion_sweep_description(),
+            # The legend defines the rows and columns; there is no separate
+            # column-definition text for this table.
+            column_defs={},
+            loader=_load_gene_conversion_sweep,
+        )
+    )
+
     registered = {sheet.name: (sheet, frame)
                   for sheet, frame in zip(sheet_infos, sheet_frames)}
     expected = set(FINAL_SUPPLEMENTARY_TABLE_ORDER)
@@ -2518,9 +2577,9 @@ def build_workbook(output_path: Path) -> None:
     sheet_infos = [sheet for sheet, _ in ordered]
     sheet_frames = [frame for _, frame in ordered]
 
-    if len(sheet_infos) != 21:
+    if len(sheet_infos) != 22:
         raise SupplementaryTablesError(
-            f"The revision defines exactly 21 supplementary tables; observed {len(sheet_infos)}."
+            f"The revision defines exactly 22 supplementary tables; observed {len(sheet_infos)}."
         )
     for index, (sheet, frame) in enumerate(zip(sheet_infos, sheet_frames), start=1):
         expected_rows = EXPECTED_SUPPLEMENTARY_DATA_ROWS[index - 1]
@@ -2573,9 +2632,10 @@ def build_workbook(output_path: Path) -> None:
             readme_ws.merge_range(row, 0, row, 1, sheet_info.description, desc_fmt)
             row += 1
 
-            readme_ws.write(row, 0, "Column", col_name_fmt)
-            readme_ws.write(row, 1, "Definition", col_name_fmt)
-            row += 1
+            if sheet_info.column_defs:
+                readme_ws.write(row, 0, "Column", col_name_fmt)
+                readme_ws.write(row, 1, "Definition", col_name_fmt)
+                row += 1
 
             ancestry_note_written = False
             for col_name, definition in sheet_info.column_defs.items():

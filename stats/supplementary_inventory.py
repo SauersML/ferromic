@@ -277,29 +277,20 @@ FINAL_SUPPLEMENTARY_TABLE_ORDER = (
     "Within-ancestry PC PheWAS",
     "Phenotype categories",
     "17q21 tagging PheWAS",
+    "Gene-conversion simulation sweep",
 )
 
 
 @dataclass(frozen=True)
 class SeparateSupplementaryTable:
-    """A supplementary table shipped as its own file, outside the S1-S21 workbook."""
+    """A supplementary table shipped as its own file, outside the workbook."""
     number: int
     title: str
     source: str
 
 
-SEPARATE_SUPPLEMENTARY_TABLES = (
-    SeparateSupplementaryTable(
-        22,
-        "Diversity ratio, inversion frequency, and a rare-allele null",
-        "separate file Supplemental_Table_S22.xlsx (not generated in this repository)",
-    ),
-    SeparateSupplementaryTable(
-        23,
-        "Gene-conversion simulation sweep",
-        "simulations/gene_conversion/make_table_s23.py",
-    ),
-)
+# Every supplementary table is in the workbook; none ships as a separate file.
+SEPARATE_SUPPLEMENTARY_TABLES: tuple[SeparateSupplementaryTable, ...] = ()
 
 
 RESPONSE_ONLY_FIGURE_TITLES = (

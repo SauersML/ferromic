@@ -64,7 +64,7 @@ def test_resimulated_sample_matches_rows():
 
 
 def test_table_s23_builds(tmp_path):
-    """Table S23 cells recompute from the committed rows to the committed cells, and the xlsx builds."""
+    """Table S22 cells recompute from the committed rows to the committed cells, and the xlsx builds."""
     pytest.importorskip("xlsxwriter")
     pytest.importorskip("scipy")
     import make_table_s23
@@ -73,6 +73,6 @@ def test_table_s23_builds(tmp_path):
     n, bad, mx = make_table_s23.compare(rows, ref)
     assert n == 560 and bad == 0, (n, bad, mx)
     assert len(rows) == 16 and rows[-1]["cells"][-1]["k"] == 9 and rows[-1]["cells"][-1]["n"] == 1440
-    out = tmp_path / "s23.xlsx"
-    make_table_s23.write(out, make_table_s23.frame(rows), "Table S23.")
+    out = tmp_path / "s22.xlsx"
+    make_table_s23.write(out, make_table_s23.frame(rows), "Table S22.")
     assert out.stat().st_size > 0

@@ -91,7 +91,7 @@ def verify(template: Path, assembled: Path) -> None:
     promoted = [title for title in RESPONSE_ONLY_FIGURE_TITLES if title in full_text]
     if promoted:
         raise RuntimeError(f"Response-only figures were promoted into the supplement: {promoted}")
-    if "Figs. S1 to S23" not in texts or "Tables S1 to S21" not in texts:
+    if "Figs. S1 to S23" not in texts or "Tables S1 to S22" not in texts:
         raise RuntimeError("Front-matter figure/table ranges were not updated")
     if "SVbyEye alignments for 93 consensus-classified inversions" not in texts:
         raise RuntimeError("Front matter does not list the SVbyEye appendix")

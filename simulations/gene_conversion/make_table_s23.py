@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""Build Supplemental_Table_S23.xlsx (the gene-conversion simulation sweep) from
-gc_rows.csv.gz.
+"""Build the gene-conversion simulation sweep, Supplemental Table S22, from
+gc_rows.csv.gz. (The file names keep the table's earlier number, S23.)
+
+The paper's copy of the table is the Table S22 sheet of the supplementary
+workbook, which stats/generate_tables.py lays out with frame() from the
+committed table_s23_cells.json and table_s23_legend.txt.
 
 Layout (approved G4): rows = inversion age x recombination rate (12), then pooled
 over the four ages for each recombination rate (3), then pooled over ages and
@@ -17,7 +21,7 @@ the validation run's analysis/tableS23_kg.py; `--check` compares against its
 tableS23_kg.json cell by cell.
 
 The legend is the paper's: pass it with --legend FILE (written after nothing
-else into the title cell); without it the title cell is "Table S23.".
+else into the title cell); without it the title cell is "Table S22.".
 
 usage: make_table_s23.py OUT_XLSX [--rows gc_rows.csv.gz] [--legend FILE]
                          [--cells-json table_s23_cells.json] [--check tableS23_kg.json]
@@ -101,10 +105,10 @@ def frame(rows):
 
 
 def write(out, table, legend=None):
-    title = legend.strip() if legend else "Table S23."
+    title = legend.strip() if legend else "Table S22."
     with pd.ExcelWriter(out, engine="xlsxwriter") as xw:
-        table.to_excel(xw, sheet_name="Table S23", index=False, startrow=1)
-        xw.sheets["Table S23"].write(0, 0, title)
+        table.to_excel(xw, sheet_name="Table S22", index=False, startrow=1)
+        xw.sheets["Table S22"].write(0, 0, title)
 
 
 def compare(mine, ref):
@@ -129,7 +133,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("out")
     ap.add_argument("--rows", default=os.path.join(HERE, "gc_rows.csv.gz"))
-    ap.add_argument("--legend", default=None, help="text file holding the paper's Table S23 legend")
+    ap.add_argument("--legend", default=None, help="text file holding the paper's Table S22 legend")
     ap.add_argument("--cells-json", default=None, help="write the computed cells here")
     ap.add_argument("--check", default=None, help="validation run's tableS23_kg.json to compare against")
     a = ap.parse_args(argv)
