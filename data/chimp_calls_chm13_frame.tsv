@@ -1,0 +1,94 @@
+inv_id	old_call	new_call	changed	chimp_in_chm13	ledger_reason	chm13_vs_R0	frame_group	chm13_group
+chr1-13084312-INV-62181	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	1	1
+chr1-25338356-INV-24067	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr1-81642914-INV-66617	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr1-108311808-INV-57118	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	1	1
+chr1-144376210-INV-224591	na	na	no	na	flank without alignment	NONE		na
+chr1-149842162-INV-9508	na	na	no	inverted	interior reversed relative to both flanks	NONE		na
+chr1-248128774-INV-300084	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr2-45062769-INV-12977	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr2-87987172-INV-23268233	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr2-87995842-INV-184695	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr2-91832041-INV-180624	na	na	no	na	flanks out of order on the chimpanzee contig	MIXED	0	na
+chr2-95800192-INV-224213	direct	na	yes	na	flank anchor not dominant over the opposite strand	MIXED	0	na
+chr2-130138213-INV-1062391	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	0	0
+chr2-130138213-INV-1392323	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	0	0
+chr3-75454478-INV-1238	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr3-195749464-INV-230745	direct	na	yes	inverted	interior reversed relative to both flanks	NONE	0	na
+chr4-33098029-INV-7075	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr5-71009587-INV-84412	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	0	0
+chr5-112179912-INV-56689	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr5-124425561-INV-121098	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr5-177946130-INV-57824	na	na	no	na	flanks out of order on the chimpanzee contig	COLINEAR	0	0
+chr5-179633880-INV-24659	direct	direct	no	inverted	interior reversed relative to both flanks	COLINEAR	1	1
+chr6-76111919-INV-44661	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr6-123106042-INV-3793	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr6-141867315-INV-29159	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr6-167181003-INV-209976	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr7-5989047-INV-746598	inverted	inverted	no	inverted	interior reversed relative to both flanks	COLINEAR	0	0
+chr7-33990522-INV-19762	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr7-54220528-INV-101153	direct	direct	no	direct	interior colinear with both flanks	INVERTED	1	0
+chr7-57835189-INV-284465	na	na	no	na	flank without alignment	NONE		na
+chr7-60911892-INV-666133	na	na	no	na	flanks disagree	NONE		na
+chr7-62290675-INV-72470	na	na	no	na	flank without alignment	NONE		na
+chr7-62408487-INV-47959	na	na	no	na	flank without alignment	NONE		na
+chr7-65219158-INV-312667	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	0	0
+chr7-70955928-INV-18020	direct	na	yes	na	interior without alignment between the flanks	COLINEAR	1	1
+chr7-73113990-INV-1685041	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	0	0
+chr7-74799031-INV-480422	na	na	no	na	flanks disagree	COLINEAR	0	0
+chr7-97445827-INV-13775	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr8-2340295-INV-42058	na	na	no	na	interior without alignment between the flanks	INVERTED	1	0
+chr8-7301025-INV-5297356	direct	na	yes	inverted	interior reversed relative to both flanks	MIXED	0	na
+chr9-12016541-INV-55306	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr9-85796067-INV-6026	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr9-87942698-INV-167577	na	na	no	na	interior strand not a clear majority	COLINEAR	0	0
+chr10-15742645-INV-17942	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr10-46135869-INV-77646	direct	na	yes	direct	interior colinear with both flanks	NONE	0	na
+chr10-46983452-INV-484782	na	na	no	na	flank anchor not dominant over the opposite strand	NONE	0	na
+chr10-55007454-INV-5370	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr10-65465442-INV-4580	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr10-79542902-INV-674513	inverted	inverted	no	inverted	interior reversed relative to both flanks	COLINEAR	0	0
+chr11-18246600-INV-21672	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr11-50136371-INV-206505	inverted	inverted	no	direct	interior colinear with both flanks	INVERTED	0	1
+chr11-71571191-INV-6980	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr11-89920625-INV-3224	na	na	no	na	interior strand not a clear majority	COLINEAR	1	1
+chr12-46897663-INV-16289	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr12-75713181-INV-18615	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr12-131312082-INV-332759	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr13-48199211-INV-7451	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr13-52310303-INV-10653	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr13-53902574-INV-190801	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr13-64598738-INV-17482	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr14-60604531-INV-8718	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr14-85872201-INV-17070	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr15-23295577-INV-22616	na	na	no	na	flanks out of order on the chimpanzee contig	COLINEAR	1	1
+chr15-23345460-INV-5044410	na	na	no	na	interior without alignment between the flanks	COLINEAR	0	0
+chr15-30618104-INV-1535102	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr15-84373376-INV-43322	na	na	no	na	flanks out of order on the chimpanzee contig	COLINEAR	1	1
+chr16-15028481-INV-133352	na	na	no	na	flank anchor not dominant over the opposite strand	MIXED	1	na
+chr16-15384483-INV-891665	na	na	no	na	flanks out of order on the chimpanzee contig	COLINEAR	0	0
+chr16-16721274-INV-1352270	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	0	0
+chr16-28471894-INV-165758	na	na	no	na	flank anchor not dominant over the opposite strand	MIXED	0	na
+chr16-35945424-INV-12423	direct	inverted	yes	direct	interior colinear with both flanks	COLINEAR	1	1
+chr16-75204855-INV-19244	na	na	no	na	interior without alignment between the flanks	MIXED	1	na
+chr17-3052058-INV-200164	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr17-16823491-INV-1560701	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	0	0
+chr17-45573557-INV-11603	na	na	no	na	interior without alignment between the flanks	COLINEAR	0	0
+chr17-45585160-INV-706887	inverted	inverted	no	inverted	interior reversed relative to both flanks	COLINEAR	0	0
+chr20-24397727-INV-8419	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr20-29257747-INV-162005	na	na	no	na	flank without alignment	NONE		na
+chr20-47827034-INV-77611	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr21-13992018-INV-65632	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr21-19877735-INV-192437	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chr21-43821743-INV-13374	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chrX-52040360-INV-173922	inverted	inverted	no	inverted	interior reversed relative to both flanks	COLINEAR	0	0
+chrX-72996081-INV-91407	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	0	0
+chrX-103954976-INV-128112	inverted	na	yes	na	interior support below minimum	COLINEAR	1	1
+chrX-112504687-INV-12274	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chrX-149599491-INV-56477	na	na	no	na	flank anchor not dominant over the opposite strand	NONE	0	na
+chrX-149654273-INV-94882	na	na	no	na	flank anchor not dominant over the opposite strand	COLINEAR	1	1
+chrX-152678163-INV-111649	direct	direct	no	direct	interior colinear with both flanks	COLINEAR	0	0
+chrX-153067814-INV-226118	direct	direct	no	inverted	interior reversed relative to both flanks	COLINEAR	1	1
+chrX-154339398-INV-53354	inverted	inverted	no	inverted	interior reversed relative to both flanks	COLINEAR	0	0
+chrX-154555919-INV-93915	direct	na	yes	inverted	interior reversed relative to both flanks	MIXED	0	na
+chrX-155366835-INV-100636	inverted	inverted	no	inverted	interior reversed relative to both flanks	COLINEAR	0	0

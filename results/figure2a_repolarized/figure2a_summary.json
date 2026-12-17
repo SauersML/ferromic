@@ -8,8 +8,8 @@
   "covariance": "HC3",
   "n_included": 34,
   "n_single_event": 21,
-  "mean_pi_ancestral_single_event": 0.000490952380952381,
-  "mean_pi_derived_single_event": 0.0002140952380952381,
+  "mean_pi_ancestral_single_event": 0.000493952380952381,
+  "mean_pi_derived_single_event": 0.00021109523809523806,
   "median_pi_ancestral_single_event": 0.000377,
   "median_pi_derived_single_event": 6.7e-05,
   "n_recurrent": 13,
@@ -30,22 +30,26 @@
     "one_orientation_missing_pi": 25
   },
   "chimp_calls_in_manuscript_loci": {
-    "direct": 51,
+    "direct": 50,
     "na": 34,
-    "inverted": 8
+    "inverted": 9
   },
   "input_files": {
     "output_csv": {
-      "path": "/home/runner/work/ferromic/ferromic/data/output.csv",
+      "path": "/private/tmp/ferromic/data/output.csv",
       "sha256": "c19cd7af05d9100df4aca76599cfffd7e63ae46b081a67cca2e5d9c1fd8f7737"
     },
     "inv_properties": {
-      "path": "/home/runner/work/ferromic/ferromic/data/inv_properties.tsv",
+      "path": "/private/tmp/ferromic/data/inv_properties.tsv",
       "sha256": "fc6bcb95681737e6b838db8495e730e2e28e74d219f1905a0037dc066b04cc34"
     },
     "polarity_json": {
-      "path": "/home/runner/work/ferromic/ferromic/data/chimp_alignment_responses.json",
+      "path": "/private/tmp/ferromic/data/chimp_alignment_responses.json",
       "sha256": "05dfae8a7d234ea18045b06016fe371f9eefcaf4a033be8647bdf99135aea9ef"
+    },
+    "chm13_frame_calls": {
+      "path": "/private/tmp/ferromic/data/chimp_calls_chm13_frame.tsv",
+      "sha256": "6a02eacb03276195d74c653cbccdc8f95464c43a8819f4f1fe4b17405b418cee"
     }
   }
 }

@@ -33,7 +33,7 @@ chr16-15028481-INV-133352	chr16	14954790	15100859	Recurrent	na		False	False	unre
 chr16-15384483-INV-891665	chr16	15384482	16276146	Single-event	na		False	False	unresolved_chimp_orientation	unresolved_chimp_orientation	0.000567				15384482	16276146
 chr16-16721274-INV-1352270	chr16	16721273	18073542	Recurrent	na		False	False	unresolved_chimp_orientation	unresolved_chimp_orientation	0.000788	0.000602			16721273	18073542
 chr16-28471894-INV-165758	chr16	28471892	28637651	Recurrent	na		False	False	unresolved_chimp_orientation	unresolved_chimp_orientation	7.6e-05	0.000169			28471892	28637651
-chr16-35945424-INV-12423	chr16	35946683	35952382	Single-event	direct	0	True	True			0.0	6.3e-05	0.0	6.3e-05	35946683	35952382
+chr16-35945424-INV-12423	chr16	35946683	35952382	Single-event	inverted	1	True	True			0.0	6.3e-05	6.3e-05	0.0	35946683	35952382
 chr16-75204855-INV-19244	chr16	75206214	75222748	Single-event	na		False	False	unresolved_chimp_orientation	unresolved_chimp_orientation	0.000188	0.000725			75206214	75222748
 chr17-3052058-INV-200164	chr17	3082008	3221835	Single-event	direct	0	True	False		one_orientation_missing_pi	0.00084		0.00084		3082008	3221835
 chr17-16823491-INV-1560701	chr17	16823490	18384190	Single-event	na		False	False	unresolved_chimp_orientation	unresolved_chimp_orientation	0.000469	0.000242			16823490	18384190

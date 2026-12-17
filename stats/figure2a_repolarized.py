@@ -10,6 +10,19 @@ The review ledger identifies which human arrangement is shared with chimp.
 For ``direct`` calls, group 0 is ancestral and group 1 is derived. For
 ``inverted`` calls, the two groups are swapped. ``na`` calls are unresolved
 and are excluded from this polarity-dependent analysis.
+
+Two reference frames give a call. The GRCh38 frame is the ledger in
+``data/chimp_alignment_responses.json`` (mPanTro3 aligned to GRCh38 windows).
+The T2T-CHM13 frame, ``data/chimp_calls_chm13_frame.tsv``, runs the same
+ledger code (svbyeye/bin/build_orientation_ledger.py) on mPanTro3 aligned to
+T2T-CHM13 v2.0 windows, and converts the result to callset coding through
+CHM13's own arrangement, which is assigned from its colinearity with assembled
+human haplotypes genotyped in the callset; GRCh38's interior orientation is
+never read there. Where GRCh38 carries an arrangement rare among human
+haplotypes over a larger block around a locus, the GRCh38-frame call can name
+the wrong arrangement. One rule therefore applies at every locus: the
+T2T-CHM13-frame call where that frame makes one (direct or inverted), and
+otherwise the GRCh38-frame call.
 """
 
 from __future__ import annotations
@@ -40,6 +53,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = REPO_ROOT / "data" / "output.csv"
 DEFAULT_PROPERTIES = REPO_ROOT / "data" / "inv_properties.tsv"
 DEFAULT_POLARITY = REPO_ROOT / "data" / "chimp_alignment_responses.json"
+DEFAULT_CHM13_CALLS = REPO_ROOT / "data" / "chimp_calls_chm13_frame.tsv"
 DEFAULT_OUTDIR = REPO_ROOT / "results" / "figure2a_repolarized"
 
 COLORS = {"Ancestral": "#1f3b78", "Derived": "#8c2d7e"}
@@ -93,15 +107,58 @@ def load_polarity(path: Path) -> tuple[dict[str, str], dict[str, object]]:
     return calls, payload
 
 
+def load_chm13_frame_calls(path: Path, grch38_calls: dict[str, str]) -> dict[str, str]:
+    """Chimp calls made in the T2T-CHM13 frame, in callset coding.
+
+    ``new_call`` is the T2T-CHM13-frame call (direct = group 0 ancestral,
+    inverted = group 1 ancestral, na = no call). ``old_call`` is the
+    GRCh38-frame call the file was made against; it must equal the current
+    GRCh38-frame ledger, so a changed ledger cannot meet a stale frame table.
+    """
+    table = pd.read_csv(path, sep="\t", dtype=str, keep_default_na=False)
+    required = {"inv_id", "old_call", "new_call"}
+    if missing := required - set(table.columns):
+        raise KeyError(f"{path} missing columns: {sorted(missing)}")
+    if table["inv_id"].duplicated().any():
+        raise ValueError(f"Duplicate loci in {path}")
+    bad = sorted(set(table["new_call"]) - {"direct", "inverted", "na"})
+    if bad:
+        raise ValueError(f"Invalid T2T-CHM13-frame calls in {path}: {bad}")
+    stale = [
+        inv_id
+        for inv_id, old in zip(table["inv_id"], table["old_call"])
+        if grch38_calls.get(inv_id) != old
+    ]
+    if stale:
+        raise ValueError(
+            f"{path} was made against a different GRCh38-frame ledger at: {stale}"
+        )
+    return dict(zip(table["inv_id"], table["new_call"]))
+
+
+def combine_frames(
+    grch38_calls: dict[str, str], chm13_calls: dict[str, str]
+) -> dict[str, str]:
+    """The T2T-CHM13-frame call where it is made, otherwise the GRCh38-frame call."""
+    combined = dict(grch38_calls)
+    for inv_id, call in chm13_calls.items():
+        if call != "na":
+            combined[inv_id] = call
+    return combined
+
+
 def build_audit(
     output_path: Path,
     properties_path: Path,
     polarity_path: Path,
+    chm13_calls_path: Path = DEFAULT_CHM13_CALLS,
 ) -> tuple[pd.DataFrame, dict[str, object]]:
     """Return one audited row per recurrence-classified manuscript locus."""
     output = pd.read_csv(output_path)
     properties = pd.read_csv(properties_path, sep="\t")
-    calls, polarity_payload = load_polarity(polarity_path)
+    grch38_calls, polarity_payload = load_polarity(polarity_path)
+    chm13_calls = load_chm13_frame_calls(chm13_calls_path, grch38_calls)
+    calls = combine_frames(grch38_calls, chm13_calls)
 
     required_output = {
         "chr",
@@ -140,6 +197,11 @@ def build_audit(
     if missing_calls:
         raise ValueError(
             f"Polarity ledger lacks {len(missing_calls)} manuscript loci: {missing_calls}"
+        )
+    missing_frame = sorted(set(targets["OrigID"].astype(str)) - set(chm13_calls))
+    if missing_frame:
+        raise ValueError(
+            f"T2T-CHM13-frame calls lack {len(missing_frame)} manuscript loci: {missing_frame}"
         )
 
     rows: list[dict[str, object]] = []
@@ -467,6 +529,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-csv", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--inv-properties", type=Path, default=DEFAULT_PROPERTIES)
     parser.add_argument("--polarity-json", type=Path, default=DEFAULT_POLARITY)
+    parser.add_argument("--chm13-calls", type=Path, default=DEFAULT_CHM13_CALLS)
     parser.add_argument("--outdir", type=Path, default=DEFAULT_OUTDIR)
     return parser.parse_args()
 
@@ -475,7 +538,7 @@ def main() -> None:
     args = parse_args()
     args.outdir.mkdir(parents=True, exist_ok=True)
     audit, source_metadata = build_audit(
-        args.output_csv, args.inv_properties, args.polarity_json
+        args.output_csv, args.inv_properties, args.polarity_json, args.chm13_calls
     )
     # Draw exactly the loci that enter the model: those with pi defined in
     # both the ancestral and the derived orientation. Loci with pi in only one
@@ -529,6 +592,10 @@ def main() -> None:
             "polarity_json": {
                 "path": str(args.polarity_json.resolve()),
                 "sha256": sha256(args.polarity_json),
+            },
+            "chm13_frame_calls": {
+                "path": str(args.chm13_calls.resolve()),
+                "sha256": sha256(args.chm13_calls),
             },
         },
     }
