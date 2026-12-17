@@ -36,19 +36,19 @@
   },
   "input_files": {
     "output_csv": {
-      "path": "/private/tmp/ferromic/data/output.csv",
+      "path": "/home/runner/work/ferromic/ferromic/data/output.csv",
       "sha256": "c19cd7af05d9100df4aca76599cfffd7e63ae46b081a67cca2e5d9c1fd8f7737"
     },
     "inv_properties": {
-      "path": "/private/tmp/ferromic/data/inv_properties.tsv",
+      "path": "/home/runner/work/ferromic/ferromic/data/inv_properties.tsv",
       "sha256": "fc6bcb95681737e6b838db8495e730e2e28e74d219f1905a0037dc066b04cc34"
     },
     "polarity_json": {
-      "path": "/private/tmp/ferromic/data/chimp_alignment_responses.json",
+      "path": "/home/runner/work/ferromic/ferromic/data/chimp_alignment_responses.json",
       "sha256": "05dfae8a7d234ea18045b06016fe371f9eefcaf4a033be8647bdf99135aea9ef"
     },
     "chm13_frame_calls": {
-      "path": "/private/tmp/ferromic/data/chimp_calls_chm13_frame.tsv",
+      "path": "/home/runner/work/ferromic/ferromic/data/chimp_calls_chm13_frame.tsv",
       "sha256": "6a02eacb03276195d74c653cbccdc8f95464c43a8819f4f1fe4b17405b418cee"
     }
   }
