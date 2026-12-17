@@ -43,5 +43,4 @@ Table	S18	PheWAS results	stats/generate_tables.py
 Table	S19	Within-ancestry PC PheWAS	stats/generate_tables.py
 Table	S20	Phenotype categories	stats/generate_tables.py
 Table	S21	17q21 tagging PheWAS	stats/generate_tables.py
-Table	S22	Diversity ratio, inversion frequency, and a rare-allele null	separate file Supplemental_Table_S22.xlsx (not generated in this repository)
-Table	S23	Gene-conversion simulation sweep	simulations/gene_conversion/make_table_s23.py
+Table	S22	Gene-conversion simulation sweep	stats/generate_tables.py
