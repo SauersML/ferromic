@@ -115,6 +115,98 @@ def fix_main_figure_3a_label(payload: bytes) -> bytes:
     return corrected.getvalue()
 
 
+# For each label: its box in the art and whether the text runs bottom to top
+# (the box is then turned clockwise so the text reads left to right), the last
+# column before the "c", the first blank column after it, the last column the
+# label reaches, and where the top-left corner of panel A's "C" box
+# (art[184:207, 4:29], turned the same way) lands, in subpixel frame units.
+MAIN_FIGURE_3_CHR_LABELS = (
+    # panel C title, "8p23.1 (chr8:7.3–12.6 Mb)"
+    ((527, 557, 150, 650), False, 168, 183, 393, (2.023, 167.072)),
+    # panel D title, "12q13.11 (chr12:46.90–46.92 Mb)"
+    ((527, 557, 830, 1350), False, 182, 197, 469, (1.743, 180.721)),
+    # panel C y-axis label, "chr8_9403846_T_A."
+    ((560, 990, 34, 61), True, 88, 107, 343, (0.974, 90.897)),
+    # panel D y-axis label, "chr12:46901666"
+    ((560, 990, 753, 780), True, 114, 132, 319, (1.643, 116.381)),
+)
+CHR_C_ADVANCE_GAIN_PX = 6
+PANEL_CD_TEXT_GRAY = 30.0
+
+
+def fix_main_figure_3cd_chr_labels(payload: bytes) -> bytes:
+    """Capitalize "chr" as "Chr" in the panel C and D titles and y-axis labels.
+
+    The pinned art writes the chromosome prefix in lower case in four places:
+    both panel titles and the second line of both y-axis labels. Panels C and D
+    contain no capital C, but panel A's y-axis label ("Proportion of identical
+    CDS pairs") is set in the same typeface at the same size: its "c" matches
+    each panel C/D "c" after a subpixel shift and a change of ink from black
+    to the panels' dark gray. So the "C" of "CDS" is reused. In each label the
+    "c" is erased, the characters after it move by 6 px (the extra advance
+    width of "C" over "c" at this size; for the rotated y-axis labels this is
+    upward), and the "C" is drawn at the erased letter's pen position, shifted
+    by the same subpixel offset that aligns panel A's "c" with the erased one.
+    Everything else is left as it was. Pixel coordinates are fixed to the
+    sha256-pinned art, which the caller verifies before invoking this function.
+    """
+    from scipy import ndimage
+
+    with Image.open(io.BytesIO(payload)) as image:
+        art = np.array(image.convert("RGB")).astype(float)
+
+    def upright(box, rotated):
+        y0, y1, x0, x1 = box
+        frame = art[y0:y1, x0:x1]
+        return np.rot90(frame, k=-1).copy() if rotated else frame.copy()
+
+    donor_gray = np.rot90(art[184:207, 4:29].mean(axis=2), k=-1)
+    coverage = 1.0 - donor_gray / 255.0
+    if not (
+        coverage.max() > 0.99
+        and coverage[:, [0, -1]].max() < 0.01
+        and coverage[[0, -1], :].max() < 0.01
+    ):
+        raise ValueError("Figure 3A donor glyph is not at the pinned coordinates")
+
+    gain = CHR_C_ADVANCE_GAIN_PX
+    for box, rotated, left, right, end, (row, col) in MAIN_FIGURE_3_CHR_LABELS:
+        frame = upright(box, rotated)
+        ink = 255.0 - frame.min(axis=2)
+        if not (
+            ink[:, right].max() < 8
+            and ink[:, left + 1 : right].max() > 200
+            and ink[:, end + 1 : end + 1 + gain].max() < 8
+        ):
+            raise ValueError("Figure 3C/3D label text is not at the pinned coordinates")
+
+        edited = frame.copy()
+        edited[:, right + gain : end + 1 + gain] = frame[:, right : end + 1]
+        edited[:, left + 1 : right + gain] = frame[:, right : right + 1]
+
+        whole_row, whole_col = int(np.floor(row)), int(np.floor(col))
+        canvas = np.zeros(frame.shape[:2])
+        height, width = coverage.shape
+        canvas[whole_row : whole_row + height, whole_col : whole_col + width] = coverage
+        alpha = ndimage.shift(
+            canvas, (row - whole_row, col - whole_col), order=3, mode="constant"
+        )
+        alpha = np.clip(alpha, 0.0, 1.0)
+        alpha[:, : left + 1] = 0.0
+        alpha[:, right + gain :] = 0.0
+        alpha = alpha[:, :, None]
+        edited = edited * (1.0 - alpha) + PANEL_CD_TEXT_GRAY * alpha
+
+        y0, y1, x0, x1 = box
+        art[y0:y1, x0:x1] = np.rot90(edited, k=1) if rotated else edited
+
+    corrected = io.BytesIO()
+    Image.fromarray(np.rint(art).clip(0, 255).astype(np.uint8)).save(
+        corrected, format="PNG"
+    )
+    return corrected.getvalue()
+
+
 def write_pdf(source: FigureSource, destination: Path) -> tuple[int, int]:
     suffix = Path(source.media_target).suffix.lower()
     if suffix not in SUPPORTED_IMAGE_SUFFIXES:
@@ -172,7 +264,7 @@ def export(
         sources[2].label,
         sources[2].document,
         sources[2].media_target,
-        fix_main_figure_3a_label(sources[2].payload),
+        fix_main_figure_3cd_chr_labels(fix_main_figure_3a_label(sources[2].payload)),
     )
     sources.extend(
         numbered_sources(
